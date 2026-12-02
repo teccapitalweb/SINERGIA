@@ -97,7 +97,8 @@
         '<div class="ck-op"><div><b>Necesarias</b><span>Mantienen tu sesión y hacen funcionar el sitio y los pagos. Siempre activas.</span></div><label class="ck-sw"><input type="checkbox" checked disabled aria-label="Necesarias"><i></i></label></div>' +
         '<div class="ck-op"><div><b>Preferencias</b><span>Recuerdan cosas como tu ruta de cursos sugerida y el tema que elegiste.</span></div><label class="ck-sw"><input type="checkbox" id="ck-pref" aria-label="Preferencias"><i></i></label></div>' +
         '<div class="ck-op"><div><b>Estadísticas</b><span>' + (landingCurso()
-          ? 'Miden visitas, reproducciones, enlaces y pagos del curso. Si ya iniciaste sesión, se asocian a tu cuenta.'
+          ? 'Miden visitas, reproducciones, enlaces y pagos del curso. Si ya iniciaste sesión, se asocian a tu cuenta.' +
+            (document.querySelector('[data-sg-demo]') ? ' El uso y la procedencia aproximada de la demo se registran con un código aleatorio.' : '')
           : 'Un conteo anónimo de visitas por día y página, para mejorar el sitio.') + '</span></div><label class="ck-sw"><input type="checkbox" id="ck-est" aria-label="Estadísticas"><i></i></label></div>' +
       '</div>' +
       '<div class="ck-acc">' +
