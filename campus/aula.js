@@ -151,7 +151,7 @@ function marco(c, activa) {
   const href = (t) => base(c.slug) + (t.id ? '/' + t.id : '');
   const pend = !c.solicitudCertificado;
   const wa = `https://wa.me/${X.WHATSAPP}?text=${encodeURIComponent('Hola, soy alumno de ' + c.titulo + ' en el Campus Sinergia y necesito ayuda')}`;
-  return `<div class="mc" id="mi-curso" data-curso="${esc(c.slug)}">
+  return `<div class="mc" id="mi-curso" data-curso="${esc(c.slug)}"${asistenteDelCurso(c.slug) ? ' data-recursos-curso' : ''}>
     ${d.alumno.esAdmin ? '<div class="mc__equipo">Vista del equipo: ves todo el curso. Tu avance, valoración y solicitudes no se guardan.</div>' : ''}
     <header class="mc__top">
       <div class="mc__brand"><img src="/img/logo-sinergia-256.png" alt=""><div><small>Campus Sinergia · Aula</small><b id="mc-titulo">${esc(c.titulo)}</b></div></div>

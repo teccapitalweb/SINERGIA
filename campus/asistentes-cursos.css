@@ -144,3 +144,7 @@
   .brote-preguntas { padding: 0 10px 8px; }
   .brote-preguntas button { min-height: 44px; }
 }
+
+@media (max-width: 350px) {
+  .mc[data-recursos-curso] .mc__tab { font-size: .57rem; letter-spacing: 0; }
+}
