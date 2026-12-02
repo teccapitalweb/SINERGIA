@@ -1,3 +1,5 @@
+import { medirDemoAgricola } from './medicion-demo-agricola.js?v=1';
+
 const DURACION = 3 * 60 * 1000;
 
 const tarjeta = document.querySelector('[data-sg-demo]');
@@ -30,6 +32,7 @@ function prepararDemo() {
   const tiempo = dialogo.querySelector('[data-sg-demo-tiempo]');
   const finDemo = dialogo.querySelector('[data-sg-demo-final]');
   const clave = 'sinergia:demo-herramienta:' + slug;
+  const medicion = medirDemoAgricola(slug, DURACION);
   let vence = 0;
   let intento = 0;
   let fallos = 0;
@@ -51,6 +54,7 @@ function prepararDemo() {
   }
 
   function terminar() {
+    medicion.cerrar(true);
     detener();
     tiempo.hidden = true;
     contenido.hidden = true;
@@ -107,6 +111,7 @@ function prepararDemo() {
       vence = Date.now() + DURACION;
       try { localStorage.setItem(clave, String(vence)); } catch {}
     }
+    medicion.reanudar(vence);
     tiempo.hidden = false;
     intervalo = setInterval(actualizarTiempo, 1000);
     actualizarTiempo();
@@ -122,12 +127,34 @@ function prepararDemo() {
     dialogo.scrollTop = 0;
     sincronizarVencimiento();
     if (vence && vence <= Date.now()) terminar();
-    else cargar();
+    else {
+      medicion.abrir();
+      cargar();
+    }
+  });
+  contenido.addEventListener('input', evento => {
+    if (evento.isTrusted && evento.target.matches('.sa__form input, .sa__form select')) medicion.usar();
+  });
+  contenido.addEventListener('click', evento => {
+    if (evento.isTrusted && evento.target.closest('.sa__ejemplo, .sa__ver-resultados')) medicion.usar();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!dialogo.open || !desmontar) return;
+    if (vence <= Date.now()) medicion.cerrar(true);
+    else if (document.visibilityState === 'hidden') medicion.pausar();
+    else medicion.reanudar(vence);
+  });
+  window.addEventListener('pagehide', () => medicion.cerrar(Boolean(vence && vence <= Date.now())));
+  window.addEventListener('pageshow', evento => {
+    if (!evento.persisted || !dialogo.open || (vence && vence <= Date.now())) return;
+    medicion.abrir();
+    if (desmontar) medicion.reanudar(vence);
   });
   volver.addEventListener('click', () => dialogo.close());
   finDemo.querySelector('a').addEventListener('click', () => dialogo.close());
   dialogo.addEventListener('close', () => {
     if (dialogo.open) return;
+    medicion.cerrar(Boolean(vence && vence <= Date.now()));
     intento += 1;
     detener();
   });
