@@ -42,7 +42,8 @@ function riego(d) {
   const litrosPorEmisor = d.caudal * d.minutos / 60;
   const litros = litrosPorEmisor * d.emisores;
   const litrosSemana = litros * d.frecuencia;
-  return { litrosPorEmisor, litros, litrosSemana, costoSemana: litrosSemana / 1000 * d.costoAgua };
+  const masaNutriente = d.concentracion === null ? null : d.concentracion * litros / 1000;
+  return { litrosPorEmisor, litros, litrosSemana, costoSemana: litrosSemana / 1000 * d.costoAgua, masaNutriente };
 }
 
 export const herramientasAgricolas = Object.freeze({
@@ -108,15 +109,16 @@ export const herramientasAgricolas = Object.freeze({
     description: 'Calcula el consumo de agua de tu sector y registra tus lecturas de pH y conductividad.',
     course: 'Soluciones Nutritivas',
     theme: 'riego',
-    example: { caudal: 2, emisores: 120, minutos: 60, frecuencia: 7, costoAgua: 22, ph: 6.4, ce: 1.2 },
-    formula: 'Litros por riego = caudal × emisores activos × minutos ÷ 60.',
-    disclaimer: 'Registra lecturas tomadas con tu equipo. El cálculo estima volúmenes y costos con caudal constante. Interpreta tus lecturas con los parámetros de tu cultivo.',
+    example: { caudal: 2, emisores: 120, minutos: 60, frecuencia: 7, costoAgua: 22, concentracion: 150, ph: 6.4, ce: 1.2 },
+    formula: 'Litros por riego = caudal × emisores activos × minutos ÷ 60. Masa teórica (g) = concentración (mg/L) × litros por riego ÷ 1,000.',
+    disclaimer: 'El volumen supone un caudal constante. Registra lecturas de tu equipo y, si la tienes, la concentración indicada en el ejercicio.',
     fields: [
       p('caudal', 'Caudal por emisor (L/h)', .001, 100000),
       p('emisores', 'Emisores activos al mismo tiempo', 1, 1000000, 1),
       p('minutos', 'Duración del riego (min)', .01, 1440),
       p('frecuencia', 'Riegos por semana', 0, 10080, 1),
       p('costoAgua', 'Costo del agua (MXN/m³)', 0, 1000000),
+      { ...p('concentracion', 'Concentración del ejercicio (mg/L)', 0, 1000000), opcional: true },
       { ...p('ph', 'pH medido', 0, 14), opcional: true },
       { ...p('ce', 'Conductividad medida (mS/cm)', 0, 1000000), opcional: true },
     ],
@@ -127,6 +129,7 @@ export const herramientasAgricolas = Object.freeze({
       ['Costo semanal del agua', pesos(r.costoSemana), 'Estimado con tu tarifa'],
     ],
     details: (r, d) => [
+      ['Masa teórica de nutriente por riego', r.masaNutriente === null ? 'Sin concentración' : cantidad(r.masaNutriente, 'g')],
       ['pH registrado', d.ph === null ? 'Sin lectura' : cantidad(d.ph)],
       ['Conductividad registrada', d.ce === null ? 'Sin lectura' : cantidad(d.ce, 'mS/cm')],
     ],

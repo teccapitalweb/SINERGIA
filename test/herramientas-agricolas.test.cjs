@@ -49,11 +49,20 @@ test('Zafra evita viajes sin cosecha, costo de flete duplicado y división por c
 
 test('Mesa de Riego convierte minutos a horas y litros semanales a m³', async () => {
   const ejemplo = await calcular('soluciones-nutritivas');
-  assert.deepEqual(ejemplo, { litrosPorEmisor: 2, litros: 240, litrosSemana: 1680, costoSemana: 36.96 });
+  assert.deepEqual(ejemplo, { litrosPorEmisor: 2, litros: 240, litrosSemana: 1680, costoSemana: 36.96, masaNutriente: 36 });
   const medioRiego = await calcular('soluciones-nutritivas', { minutos: 30, ph: '', ce: null, frecuencia: 3 });
   assert.equal(medioRiego.litros, 120);
   assert.equal(medioRiego.litrosSemana, 360);
   assert.equal(medioRiego.costoSemana, 7.92);
   assert.equal(await calcular('soluciones-nutritivas', { ph: 15 }), null);
   assert.equal(await calcular('soluciones-nutritivas', { emisores: 3.5 }), null);
+});
+
+test('Mesa de Riego convierte mg/L a gramos por riego y admite registros sin esa concentración', async () => {
+  const medioRiego = await calcular('soluciones-nutritivas', { minutos: 30, concentracion: 150 });
+  assert.equal(medioRiego.masaNutriente, 18);
+  assert.equal((await calcular('soluciones-nutritivas', { concentracion: '' })).masaNutriente, null);
+  assert.equal((await calcular('soluciones-nutritivas', { concentracion: undefined })).masaNutriente, null);
+  assert.equal((await calcular('soluciones-nutritivas', { concentracion: 0 })).masaNutriente, 0);
+  assert.equal(await calcular('soluciones-nutritivas', { concentracion: -2 }), null);
 });
