@@ -1,0 +1,146 @@
+[data-tema-asistente="raiz"] {
+  --especialidad-tinta: #254638;
+  --especialidad-acento: #28583e;
+  --especialidad-borde: #d8e4cb;
+  --especialidad-suave: #edf4e5;
+}
+
+[data-tema-asistente="zafra"] {
+  --especialidad-tinta: #47371e;
+  --especialidad-acento: #66501f;
+  --especialidad-borde: #e8dbbf;
+  --especialidad-suave: #faf2df;
+}
+
+[data-tema-asistente="riego"] {
+  --especialidad-tinta: #153e41;
+  --especialidad-acento: #185b5c;
+  --especialidad-borde: #cce5df;
+  --especialidad-suave: #eaf6f2;
+}
+
+.mc__accesos-practica {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-bottom: clamp(1rem, 2.8vw, 1.55rem);
+}
+
+.mc__acceso-practica {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .8rem;
+  min-width: 0;
+  padding: .7rem .8rem;
+  border: 1px solid var(--especialidad-borde);
+  border-radius: 1rem;
+  background: linear-gradient(115deg, var(--especialidad-suave) 0%, #fff 74%);
+  color: var(--especialidad-tinta);
+  text-decoration: none;
+}
+
+.mc__acceso-practica:hover { border-color: var(--especialidad-acento); }
+.mc__acceso-practica:focus-visible { outline: 2px solid var(--especialidad-acento); outline-offset: 3px; }
+.mc__acceso-practica small,
+.mc__acceso-practica strong,
+.mc__practica-texto > span { display: block; }
+.mc__acceso-practica small { font-size: .7rem; font-weight: 750; }
+.mc__acceso-practica strong { font: 800 1rem/1.2 Archivo, Inter, sans-serif; margin-block: .18rem; }
+.mc__practica-texto > span { font-size: .78rem; line-height: 1.4; }
+.mc__acceso-practica img { width: 3.8rem; height: 3.8rem; object-fit: contain; }
+
+.mc__practica-icono {
+  display: grid;
+  place-items: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 1rem;
+  color: var(--especialidad-acento);
+}
+
+.mc__practica-icono svg,
+.mc__practica-flecha svg,
+.mc__subcurso svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mc__practica-icono svg { width: 1.75rem; height: 1.75rem; }
+
+.mc__subcurso {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-bottom: 1rem;
+}
+.mc__subcurso a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 44px;
+  padding: .5rem .95rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  color: var(--ink);
+  background: var(--card);
+  text-decoration: none;
+  font-size: .86rem;
+  font-weight: 750;
+}
+.mc__subcurso a[aria-current] { background: var(--tint); border-color: var(--a); color: var(--a2); }
+
+.brote-chat[data-tema-asistente] {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  border-color: var(--especialidad-borde);
+  color: var(--especialidad-tinta);
+}
+.brote-chat[data-tema-asistente] .brote-cabecera { background: var(--especialidad-suave); border-color: var(--especialidad-borde); }
+.brote-chat[data-tema-asistente] .brote-cabecera p { color: var(--especialidad-tinta); }
+.brote-chat[data-tema-asistente] .brote-avatar { width: 58px; height: 58px; background: #fff; border: 1px solid var(--especialidad-borde); }
+.brote-chat[data-tema-asistente] .brote-avatar img {
+  object-fit: contain;
+  transform: scale(2.5);
+  transform-origin: center 6%;
+}
+.brote-chat[data-tema-asistente] .brote-mensaje-brote { border-color: var(--especialidad-borde); background: var(--especialidad-suave); color: var(--especialidad-tinta); }
+.brote-chat[data-tema-asistente] .brote-mensaje a { color: var(--especialidad-acento); }
+.brote-chat[data-tema-asistente] .brote-mensaje-propio,
+.brote-chat[data-tema-asistente] .brote-entrada button:not(:disabled) { background: var(--especialidad-acento); border-color: var(--especialidad-acento); }
+.brote-chat[data-tema-asistente] :focus-visible { outline-color: var(--especialidad-acento); }
+
+.brote-preguntas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 16px 11px;
+  background: #fcfefb;
+}
+.brote-preguntas button {
+  min-height: 38px;
+  padding: .38rem .7rem;
+  border: 1px solid var(--especialidad-borde);
+  border-radius: .7rem;
+  background: #fff;
+  color: var(--especialidad-acento);
+  font: 700 .78rem/1.27 Inter, sans-serif;
+  text-align: start;
+  cursor: pointer;
+}
+.brote-preguntas button:hover { background: var(--especialidad-suave); border-color: var(--especialidad-acento); }
+.brote-preguntas[hidden],
+.brote-compacto .brote-preguntas { display: none; }
+
+@media (max-width: 620px) {
+  .mc__accesos-practica { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .mc__acceso-practica { padding: .55rem .65rem; gap: .65rem; }
+  .mc__acceso-practica img, .mc__practica-icono { width: 3.1rem; height: 3.1rem; }
+  .brote-chat[data-tema-asistente] .brote-avatar { width: 44px; height: 44px; }
+  .brote-preguntas { padding: 0 10px 8px; }
+  .brote-preguntas button { min-height: 44px; }
+}
