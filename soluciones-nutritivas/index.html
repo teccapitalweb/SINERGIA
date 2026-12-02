@@ -586,6 +586,8 @@ body :is(a, button, summary):focus-visible { outline: 2px solid var(--base); out
 <link rel="stylesheet" href="/componentes/curso-individual.css?v=6">
 <link rel="stylesheet" href="/componentes/acceso-curso.css">
 <link rel="stylesheet" href="/componentes/video-promocional.css?v=1">
+<link rel="stylesheet" href="/componentes/demo-herramienta-curso.css?v=1">
+<link rel="stylesheet" href="/componentes/herramientas-agricolas.css?v=1">
 <script src="/cookies.js?v=cursos-1" defer></script>
 </head>
 <body data-curso-individual="soluciones-nutritivas">
@@ -621,6 +623,7 @@ body :is(a, button, summary):focus-visible { outline: 2px solid var(--base); out
           <span>INSCRIBIRME AHORA POR&nbsp;$<span data-precio="numero">550</span>&nbsp;&rarr;</span>
         </a>
         <p class="hero-note">&#128737;&#65039; Garant&iacute;a de 7 d&iacute;as &middot; Pago seguro con Stripe</p>
+        <a class="sg-demo-hero-link" href="#herramienta">Probar herramienta</a>
       </div>
 
       <div class="hn2-right">
@@ -885,6 +888,27 @@ body :is(a, button, summary):focus-visible { outline: 2px solid var(--base); out
   </div>
 </section>
 
+
+<!-- ============ HERRAMIENTA ============ -->
+<section class="sg-demo-card sg-demo-card--riego" id="herramienta" data-sg-demo aria-labelledby="sg-demo-title">
+  <div class="sg-demo-card__copy">
+    <p class="sg-demo-card__tag">Incluida en el curso</p>
+    <h2 id="sg-demo-title">Mesa de Riego</h2>
+    <p class="sg-demo-card__description">Calcula el volumen y costo de cada riego y registra tus mediciones de pH y conductividad eléctrica.</p>
+  </div>
+  <figure class="sg-demo-card__sample">
+    <img src="/assets/course-covers/fertirriego.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
+    <figcaption>
+      <span>Ejemplo de riego</span>
+      <strong>240 L por sesión</strong>
+      <span>120 goteros × 2 L/h × 1 h</span>
+    </figcaption>
+  </figure>
+  <div class="sg-demo-card__actions">
+    <button type="button" class="sg-demo-card__button" data-sg-demo-abrir aria-haspopup="dialog" aria-controls="sg-demo-dialog" aria-describedby="sg-demo-terms" disabled>Probar gratis <span aria-hidden="true">→</span></button>
+    <small id="sg-demo-terms">3 min de prueba · Sin registro</small>
+  </div>
+</section>
 
 <!-- ============ FAQ ============ -->
 <section class="faq-section" aria-label="Preguntas frecuentes">
@@ -1589,7 +1613,8 @@ body :is(a, button, summary):focus-visible { outline: 2px solid var(--base); out
 
 </script>
 <!-- TESTIMONIOS-VT:FIN -->
-<script type="module" src="/componentes/curso-individual.js?v=6"></script>
+<script type="module" src="/componentes/curso-individual.js?v=7"></script>
 <script type="module" src="/componentes/video-promocional.js?v=1"></script>
+<script type="module" src="/componentes/demo-herramienta-curso.js?v=1"></script>
 </body>
 </html>

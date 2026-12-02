@@ -5,9 +5,11 @@
    El servidor sigue decidiendo todo: qué clases hay, el video firmado, el avance y las descargas.
    ═══════════════════════════════════════════════════════════ */
 import { CURSO_RIEGO, CURSOS_INDIVIDUALES, esCursoIndividual, landingCurso, portadaCurso, portadaPublica, mxn, validarOferta } from '../componentes/cursos-individuales-config.js?v=2';
+import { asistenteDelCurso } from './asistentes-cursos.js?v=1';
 
 const I = {
   brote: '<svg viewBox="0 0 24 24"><path d="M12 21v-8M12 15C6 15 3 11 3 5c6 0 9 3 9 9M12 15c0-5 3-8 9-8 0 5-3 8-9 8"/></svg>',
+  herramienta: '<svg viewBox="0 0 24 24"><path d="M4 4v16h16M8 15l4-5 4 2 4-6"/><path d="M17 6h3v3"/></svg>',
   casa: '<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>',
   clases: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>',
   doc: '<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
@@ -99,6 +101,32 @@ const TABS = [
   { id: 'brote', t: 'Brote IA', lado: 'Brote IA', i: 'brote' },
   { id: 'certificado', t: 'Certificado', lado: 'Mi certificado', i: 'cert' }
 ];
+let quitarHerramienta;
+
+export function desmontarHerramientaCurso() {
+  quitarHerramienta?.();
+  quitarHerramienta = undefined;
+}
+
+function pestanas(c) {
+  const asistente = asistenteDelCurso(c.slug);
+  if (!asistente) return TABS;
+  return [
+    TABS[0],
+    { id: 'clases', t: 'Curso', lado: 'Curso', i: 'clases' },
+    { id: 'herramienta', t: 'Herramienta', lado: 'Herramienta', i: 'herramienta' },
+    { id: 'brote', t: 'Asistente', lado: asistente.nombre, i: 'brote' },
+    TABS[4]
+  ];
+}
+
+function seccionesDelCurso(c, activa) {
+  if (!asistenteDelCurso(c.slug)) return '';
+  return `<nav class="mc__subcurso" aria-label="Contenido del curso">
+    <a href="${base(c.slug)}/clases" ${activa === 'clases' ? 'aria-current="page"' : ''}>${I.clases}Clases</a>
+    <a href="${base(c.slug)}/materiales" ${activa === 'materiales' ? 'aria-current="page"' : ''}>${I.doc}Materiales</a>
+  </nav>`;
+}
 
 export function pintarAvatar(elemento, usuario, alumno) {
   const nombre = usuario.displayName?.trim() || alumno.nombre?.trim() || usuario.email?.trim() || alumno.email?.trim() || '?';
@@ -119,10 +147,11 @@ export function pintarAvatar(elemento, usuario, alumno) {
 
 function marco(c, activa) {
   const d = X.E.datos;
+  const tabs = pestanas(c);
   const href = (t) => base(c.slug) + (t.id ? '/' + t.id : '');
   const pend = !c.solicitudCertificado;
   const wa = `https://wa.me/${X.WHATSAPP}?text=${encodeURIComponent('Hola, soy alumno de ' + c.titulo + ' en el Campus Sinergia y necesito ayuda')}`;
-  return `<div class="mc" id="mi-curso" data-curso="${esc(c.slug)}">
+  return `<div class="mc" id="mi-curso" data-curso="${esc(c.slug)}"${asistenteDelCurso(c.slug) ? ' data-recursos-curso' : ''}>
     ${d.alumno.esAdmin ? '<div class="mc__equipo">Vista del equipo: ves todo el curso. Tu avance, valoración y solicitudes no se guardan.</div>' : ''}
     <header class="mc__top">
       <div class="mc__brand"><img src="/img/logo-sinergia-256.png" alt=""><div><small>Campus Sinergia · Aula</small><b id="mc-titulo">${esc(c.titulo)}</b></div></div>
@@ -132,7 +161,7 @@ function marco(c, activa) {
     <div class="mc__shell">
       <aside class="mc__side" id="mc-side" aria-label="Menú del curso">
         <div class="mc__glabel">Aprendizaje</div>
-        ${TABS.map((t) => `<a class="mc__ni ${t.id === activa ? 'on' : ''}" href="${href(t)}" ${t.id === activa ? 'aria-current="page"' : ''}>${I[t.i]}${t.lado}</a>`).join('')}
+        ${tabs.map((t) => `<a class="mc__ni ${t.id === activa ? 'on' : ''}" href="${href(t)}" ${t.id === activa ? 'aria-current="page"' : ''}>${I[t.i]}${t.lado}</a>`).join('')}
         <div class="mc__glabel">Campus Sinergia</div>
         <a class="mc__ni" href="#/cursos">${I.clases}Mis cursos</a>
         <a class="mc__ni" href="#/cuenta">${I.user}Mi cuenta</a>
@@ -141,7 +170,7 @@ function marco(c, activa) {
       </aside>
       <main class="mc__main" id="mc-body"><div class="mc__wrap" id="mc-view"></div></main>
     </div>
-    <nav class="mc__tabs" id="mc-tabs" aria-label="Navegación del curso">${TABS.map((t) => `<a class="mc__tab ${t.id === activa ? 'on' : ''}" href="${href(t)}" data-tab="${t.id || 'inicio'}" ${t.id === activa ? 'aria-current="page"' : ''}>${I[t.i]}${t.t}${t.id === 'certificado' && pend && activa !== 'certificado' ? '<span class="dot"></span>' : ''}</a>`).join('')}</nav>
+    <nav class="mc__tabs" id="mc-tabs" aria-label="Navegación del curso">${tabs.map((t) => `<a class="mc__tab ${t.id === activa ? 'on' : ''}" href="${href(t)}" data-tab="${t.id || 'inicio'}" ${t.id === activa ? 'aria-current="page"' : ''}>${I[t.i]}${t.t}${t.id === 'certificado' && pend && activa !== 'certificado' ? '<span class="dot"></span>' : ''}</a>`).join('')}</nav>
     <div class="mc__toast" id="mc-toast" role="status" aria-live="polite"></div>
   </div>`;
 }
@@ -284,6 +313,37 @@ function ligar(c) {
 }
 
 // ── Vistas ─────────────────────────────────────────────────
+function accesosPractica(c) {
+  const perfil = asistenteDelCurso(c.slug);
+  if (!perfil) return '';
+  return `<div class="mc__accesos-practica" data-tema-asistente="${perfil.tema}">
+    <a class="mc__acceso-practica" href="${base(c.slug)}/herramienta">
+      <span class="mc__practica-icono" aria-hidden="true">${I.herramienta}</span>
+      <span class="mc__practica-texto"><small>Herramienta</small><strong>${perfil.herramienta}</strong><span>${perfil.resumen}</span></span>
+      <span class="mc__practica-flecha" aria-hidden="true">${I.flecha}</span>
+    </a>
+    <a class="mc__acceso-practica" href="${base(c.slug)}/brote">
+      <img src="${perfil.imagen}" alt="" width="68" height="68" loading="lazy">
+      <span class="mc__practica-texto"><small>Asistente</small><strong>${perfil.nombre}</strong><span>Haz una pregunta sobre tu curso.</span></span>
+      <span class="mc__practica-flecha" aria-hidden="true">${I.flecha}</span>
+    </a>
+  </div>`;
+}
+
+async function vistaHerramienta(c) {
+  const host = $('#mc-view');
+  const cuenta = X.E.datos.alumno.esAdmin ? undefined : X.E.usuario?.uid;
+  host.innerHTML = '<p class="mc__card mc__empty" role="status">Abriendo la herramienta…</p>';
+  try {
+    const { montarHerramienta } = await import('../componentes/herramientas-agricolas.js?v=1');
+    if (host.isConnected) quitarHerramienta = montarHerramienta(host, { slug: c.slug, cuenta });
+  } catch (_) {
+    if (!host.isConnected) return;
+    host.innerHTML = '<div class="mc__card mc__empty"><h2>No pudimos abrir la herramienta</h2><button class="mc__btn mc__btn--l" type="button">Reintentar</button></div>';
+    host.querySelector('button').onclick = () => vistaHerramienta(c);
+  }
+}
+
 function vistaInicio(c) {
   const p = c.progreso, sig = siguiente(c), cl = clasesDe(c);
   const minTot = cl.reduce((a, x) => a + (x.duracionMin || 0), 0);
@@ -309,6 +369,7 @@ function vistaInicio(c) {
     </div>
     <div class="mc__banner">${arte(c.slug, '')}${port ? `<img src="${esc(port)}" alt="">` : ''}</div>
   </section>
+  ${accesosPractica(c)}
   <div class="mc__cols"><div>
     <div class="mc__stats">
       <div>${I.reloj}<small>Duración</small><b>${esc(dur)}</b></div>
@@ -371,7 +432,7 @@ export function mostrarPreciosRecomendados(app, api) {
 }
 
 function vistaClases(c) {
-  $('#mc-view').innerHTML = `<div class="mc__cols"><div>
+  $('#mc-view').innerHTML = `${seccionesDelCurso(c, 'clases')}<div class="mc__cols"><div>
     <span class="mc__eyebrow">Ruta de aprendizaje</span>
     <div class="mc__sh" style="margin-top:4px"><h2>Temario del curso</h2><b>${contar(clasesDe(c).length, 'clase')}</b></div>
     ${bloqueTemario(c)}
@@ -382,7 +443,7 @@ function vistaClases(c) {
 }
 function vistaMateriales(c) {
   const n = c.materiales.length;
-  $('#mc-view').innerHTML = `<section class="mc__mhero">
+  $('#mc-view').innerHTML = `${seccionesDelCurso(c, 'materiales')}<section class="mc__mhero">
       <h2>Materiales del curso</h2>
       <p>Abre las guías, formatos y presentaciones o descárgalos para estudiar.</p>
       <div class="box"><b>${n}</b><div><span>${n === 1 ? 'recurso disponible' : 'recursos disponibles'}</span></div></div>
@@ -650,7 +711,10 @@ export function abrirVisor(c, id, api) {
 // ctx: { app, E, api, render, WHATSAPP };  partes: ['curso', slug, sub?, id?]
 export function pintarAula(ctx, c, partes) {
   X = ctx; cerrarVisor();
-  const sub = partes[2] || '', activa = sub === 'clase' ? 'clases' : (TABS.some((t) => t.id === sub) ? sub : '');
+  const sub = partes[2] || '';
+  const conAsistente = asistenteDelCurso(c.slug);
+  const activa = sub === 'clase' || (conAsistente && sub === 'materiales') ? 'clases' :
+    (pestanas(c).some((t) => t.id === sub) ? sub : '');
   ctx.app.innerHTML = marco(c, activa);
   pintarAvatar($('#mc-me'), ctx.E.usuario, ctx.E.datos.alumno);
   const cuerpo = $('#mc-body'); if (cuerpo) cuerpo.scrollTop = 0;
@@ -658,6 +722,7 @@ export function pintarAula(ctx, c, partes) {
   if (sub === 'clase') return vistaClase(c, partes[3]);
   if (sub === 'clases') return vistaClases(c);
   if (sub === 'materiales') return vistaMateriales(c);
+  if (sub === 'herramienta' && conAsistente) return vistaHerramienta(c);
   if (sub === 'brote') return ctx.brote.montar($('#mc-view'), c);
   if (sub === 'certificado') return vistaCertificado(c);
   return vistaInicio(c);

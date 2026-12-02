@@ -269,6 +269,11 @@ export function regaloCurso(slug) {
       pintar();
     }
     if (!dialogoNativo || !listo || presentado || reserva || !disponible || pagoAbierto() || document.visibilityState === 'hidden') return;
+    const demoAbierta = document.querySelector('#sg-demo-dialog[open]');
+    if (demoAbierta) {
+      demoAbierta.addEventListener('close', presentar, { once: true });
+      return;
+    }
     presentado = true;
     dialogo.showModal();
   }

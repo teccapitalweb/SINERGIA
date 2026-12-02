@@ -10,9 +10,9 @@ import {
   signInWithCustomToken, signOut, updatePassword, setPersistence, browserLocalPersistence
 } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
 
-import { pintarAula, pintarSinCompra, pintarAvatar, abrirVisor, cerrarVisor, confeti, recomendarCursos, mostrarPreciosRecomendados } from './aula.js?v=brote-ia-2';
+import { pintarAula, pintarSinCompra, pintarAvatar, abrirVisor, cerrarVisor, confeti, recomendarCursos, mostrarPreciosRecomendados, desmontarHerramientaCurso } from './aula.js?v=asistentes-1';
 import { API_SINERGIA, CURSO_RIEGO, landingCurso, portadaCurso, portadaPublica } from '../componentes/cursos-individuales-config.js?v=2';
-import { crearBrote, tieneBrote } from './brote.js?v=biblioteca-2';
+import { crearBrote, tieneBrote } from './brote.js?v=asistentes-1';
 
 import { firebaseConfig } from '../componentes/campus-firebase-config.js?v=1';
 const BACKEND = API_SINERGIA;
@@ -368,6 +368,7 @@ function vistaCuenta() {
 // ── Render y eventos ───────────────────────────────────────
 function render() {
   brote.desmontar();
+  desmontarHerramientaCurso();
   if (!E.usuario) return pantallaAcceso();
   $app.className = '';
   clearInterval(E.cuentaAtras);
