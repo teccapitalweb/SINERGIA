@@ -280,6 +280,20 @@ body.mcrv-lock{overflow:hidden}
 .mc__li small{display:block;color:var(--mute);font-size:.72rem;margin-top:2px}
 .mc__nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.mc__nav .mc__btn{flex:1 1 auto;white-space:nowrap;letter-spacing:0;word-spacing:normal;padding:0 16px}
 /* ── Certificado ── */
+.mc__cert-inicio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-block: 16px;
+  padding: 15px 18px;
+}
+.mc__cert-inicio p { margin: 6px 0 0; color: var(--soft); }
+.mc__cert-inicio .mc__btn { min-height: 44px; }
+@media (max-width: 440px) {
+  .mc__cert-inicio .mc__btn { width: 100%; }
+}
 .mc__cert {
   --cert-padding: clamp(14px, 2vw, 22px);
   width: 100%;
