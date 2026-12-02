@@ -1,0 +1,421 @@
+const formatoNumero = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 3 });
+const formatoPesos = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+const cantidad = (valor, unidad) => formatoNumero.format(valor) + (unidad ? ' ' + unidad : '');
+const pesos = valor => formatoPesos.format(valor);
+const p = (nombre, etiqueta, min, max, step = 'any') => ({ nombre, etiqueta, min, max, step, tipo: 'number' });
+
+function aplicacion(d) {
+  const requerido = d.area * d.dosis;
+  const diferencia = requerido - d.inventario;
+  const saldo = Math.abs(diferencia) <= Number.EPSILON * Math.max(1, requerido, d.inventario) * 2 ? 0 : diferencia;
+  const faltante = Math.max(0, saldo);
+  return {
+    requerido, faltante, sobrante: Math.max(0, -saldo),
+    cobertura: Math.min(100, d.inventario / requerido * 100),
+    costoAplicacion: requerido * d.costo, costoCompra: faltante * d.costo,
+  };
+}
+
+function zafra(d) {
+  const escenario = (nombre, rendimiento) => {
+    const toneladas = d.area * rendimiento;
+    const cargas = toneladas / d.capacidad;
+    const viajes = toneladas > 0 ? Math.max(1, Math.ceil(cargas - cargas * Number.EPSILON * 2)) : 0;
+    const ingresos = toneladas * d.precio;
+    const costo = d.area * d.costoHectarea + viajes * d.costoViaje;
+    return { nombre, rendimiento, toneladas, viajes, ingresos, costo, margen: ingresos - costo };
+  };
+  const base = escenario('Base', d.rendimiento);
+  return {
+    base,
+    escenarios: [
+      escenario('Bajo', d.rendimiento * (1 - d.variacion / 100)),
+      base,
+      escenario('Alto', d.rendimiento * (1 + d.variacion / 100)),
+    ],
+    margenHectarea: base.margen / d.area,
+    precioEquilibrio: base.toneladas > 0 ? base.costo / base.toneladas : null,
+  };
+}
+
+function riego(d) {
+  const litrosPorEmisor = d.caudal * d.minutos / 60;
+  const litros = litrosPorEmisor * d.emisores;
+  const litrosSemana = litros * d.frecuencia;
+  return { litrosPorEmisor, litros, litrosSemana, costoSemana: litrosSemana / 1000 * d.costoAgua };
+}
+
+export const herramientasAgricolas = Object.freeze({
+  biofertilizantes: {
+    title: 'Bitácora de Aplicación',
+    description: 'Calcula cuánto insumo necesitas, qué queda en inventario y cuánto costará la aplicación.',
+    course: 'Biofertilizantes',
+    theme: 'bio',
+    example: { area: 8, unidad: 'L', dosis: 1.5, inventario: 30, costo: 120 },
+    formula: 'Insumo requerido = superficie × dosis capturada.',
+    disclaimer: 'Captura la dosis autorizada que figure en la etiqueta. El cálculo usa un solo insumo y la misma unidad para la dosis, el inventario y el costo.',
+    fields: [
+      p('area', 'Superficie (ha)', .01, 100000),
+      { nombre: 'unidad', etiqueta: 'Unidad del insumo', tipo: 'select', opciones: { L: 'Litros (L)', kg: 'Kilogramos (kg)' } },
+      p('dosis', 'Dosis indicada en etiqueta (L o kg/ha)', .001, 100000),
+      p('inventario', 'Inventario disponible (L o kg)', 0, 1000000),
+      p('costo', 'Costo por L o kg (MXN)', 0, 1000000),
+    ],
+    calculate: aplicacion,
+    metrics: (r, d) => [
+      ['Insumo requerido', cantidad(r.requerido, d.unidad), 'Para ' + cantidad(d.area, 'ha')],
+      ['Costo de la aplicación', pesos(r.costoAplicacion), 'Valor del insumo consumido'],
+      r.faltante > 0
+        ? ['Por comprar', cantidad(r.faltante, d.unidad), pesos(r.costoCompra) + ' de compra estimada']
+        : ['Inventario restante', cantidad(r.sobrante, d.unidad), 'Después de la aplicación prevista'],
+    ],
+    details: (r, d) => [
+      ['Existencias capturadas', cantidad(d.inventario, d.unidad)],
+      ['Cobertura del inventario', cantidad(r.cobertura, '%')],
+    ],
+  },
+  'cana-de-azucar': {
+    title: 'Planificador de Zafra',
+    description: 'Compara la producción, los viajes de transporte y el margen esperado de tu parcela.',
+    course: 'Caña de Azúcar',
+    theme: 'zafra',
+    example: { area: 3, rendimiento: 60, variacion: 15, precio: 1000, costoHectarea: 36000, capacidad: 26, costoViaje: 4600 },
+    formula: 'Margen = ingresos por cosecha − costo del cultivo − fletes.',
+    disclaimer: 'Usa el precio estimado que recibirías por tonelada. Captura los costos del cultivo sin flete para evitar contarlo dos veces. Los costos y el ingreso son estimaciones.',
+    fields: [
+      p('area', 'Superficie (ha)', .01, 100000),
+      p('rendimiento', 'Rendimiento base (t/ha)', 0, 500),
+      p('variacion', 'Variación del rendimiento (± %)', 0, 100),
+      p('precio', 'Precio de venta (MXN/t)', 0, 1000000),
+      p('costoHectarea', 'Costo del cultivo (MXN/ha)', 0, 100000000),
+      p('capacidad', 'Capacidad por viaje (t)', .01, 1000),
+      p('costoViaje', 'Costo por viaje (MXN)', 0, 1000000),
+    ],
+    calculate: zafra,
+    metrics: r => [
+      ['Cosecha estimada', cantidad(r.base.toneladas, 't'), 'Escenario base'],
+      ['Viajes necesarios', cantidad(r.base.viajes), 'Incluye el último viaje parcial'],
+      ['Margen estimado', pesos(r.base.margen), pesos(r.margenHectarea) + ' por hectárea'],
+    ],
+    details: r => [
+      ['Ingresos estimados', pesos(r.base.ingresos)],
+      ['Costo total', pesos(r.base.costo)],
+      ['Precio de equilibrio por tonelada', r.precioEquilibrio === null ? '—' : pesos(r.precioEquilibrio)],
+    ],
+  },
+  'soluciones-nutritivas': {
+    title: 'Mesa de Riego',
+    description: 'Calcula el consumo de agua de tu sector y registra tus lecturas de pH y conductividad.',
+    course: 'Soluciones Nutritivas',
+    theme: 'riego',
+    example: { caudal: 2, emisores: 120, minutos: 60, frecuencia: 7, costoAgua: 22, ph: 6.4, ce: 1.2 },
+    formula: 'Litros por riego = caudal × emisores activos × minutos ÷ 60.',
+    disclaimer: 'Registra lecturas tomadas con tu equipo. El cálculo estima volúmenes y costos con caudal constante. Interpreta tus lecturas con los parámetros de tu cultivo.',
+    fields: [
+      p('caudal', 'Caudal por emisor (L/h)', .001, 100000),
+      p('emisores', 'Emisores activos al mismo tiempo', 1, 1000000, 1),
+      p('minutos', 'Duración del riego (min)', .01, 1440),
+      p('frecuencia', 'Riegos por semana', 0, 10080, 1),
+      p('costoAgua', 'Costo del agua (MXN/m³)', 0, 1000000),
+      { ...p('ph', 'pH medido', 0, 14), opcional: true },
+      { ...p('ce', 'Conductividad medida (mS/cm)', 0, 1000000), opcional: true },
+    ],
+    calculate: riego,
+    metrics: r => [
+      ['Agua por riego', cantidad(r.litros, 'L'), cantidad(r.litrosPorEmisor, 'L por emisor')],
+      ['Agua por semana', cantidad(r.litrosSemana / 1000, 'm³'), cantidad(r.litrosSemana, 'L')],
+      ['Costo semanal del agua', pesos(r.costoSemana), 'Estimado con tu tarifa'],
+    ],
+    details: (r, d) => [
+      ['pH registrado', d.ph === null ? 'Sin lectura' : cantidad(d.ph)],
+      ['Conductividad registrada', d.ce === null ? 'Sin lectura' : cantidad(d.ce, 'mS/cm')],
+    ],
+  },
+});
+
+export function calcularHerramienta(slug, datos) {
+  const herramienta = Object.hasOwn(herramientasAgricolas, slug) ? herramientasAgricolas[slug] : null;
+  if (!herramienta || !datos) return null;
+  const valores = {};
+  for (const campo of herramienta.fields) {
+    const entrada = datos[campo.nombre];
+    if (campo.tipo === 'select') {
+      if (!Object.hasOwn(campo.opciones, entrada)) return null;
+      valores[campo.nombre] = entrada;
+      continue;
+    }
+    const vacio = entrada == null || (typeof entrada === 'string' && !entrada.trim());
+    const numero = typeof entrada === 'number' || typeof entrada === 'string' ? Number(entrada) : NaN;
+    if (vacio && campo.opcional) {
+      valores[campo.nombre] = null;
+      continue;
+    }
+    if (vacio || !Number.isFinite(numero) || numero < campo.min || numero > campo.max ||
+        (campo.step === 1 && !Number.isInteger(numero))) return null;
+    valores[campo.nombre] = numero;
+  }
+  return herramienta.calculate(valores);
+}
+
+function nodo(etiqueta, clase, texto) {
+  const elemento = document.createElement(etiqueta);
+  if (clase) elemento.className = clase;
+  if (texto != null) elemento.textContent = texto;
+  return elemento;
+}
+
+function campoEntrada(campo) {
+  const etiqueta = nodo('label', 'sa__campo');
+  etiqueta.append(nodo('span', '', campo.etiqueta));
+  const input = nodo(campo.tipo === 'select' ? 'select' : 'input');
+  input.name = campo.nombre;
+  if (campo.tipo === 'select') {
+    for (const [valor, nombre] of Object.entries(campo.opciones)) {
+      input.append(new Option(nombre, valor));
+    }
+  } else {
+    input.type = 'number';
+    input.inputMode = campo.step === 1 ? 'numeric' : 'decimal';
+    input.min = campo.min;
+    input.max = campo.max;
+    input.step = campo.step;
+    input.required = !campo.opcional;
+    if (campo.opcional) input.placeholder = 'Opcional';
+  }
+  etiqueta.append(input);
+  return etiqueta;
+}
+
+function fechaLocal() {
+  const ahora = new Date();
+  return new Date(ahora.getTime() - ahora.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+
+function fechaEnTexto(valor) {
+  if (typeof valor !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(valor)) return 'Sin fecha';
+  const [año, mes, dia] = valor.split('-');
+  return dia + '/' + mes + '/' + año;
+}
+
+function leerBitacora(clave) {
+  if (!clave) return [];
+  try {
+    const guardado = JSON.parse(localStorage.getItem(clave));
+    return Array.isArray(guardado) ? guardado.filter(registro => registro?.datos && typeof registro.datos === 'object').slice(0, 15) : [];
+  } catch {
+    return [];
+  }
+}
+
+function par(dato, clase = '') {
+  const bloque = nodo('div', clase);
+  const valor = nodo('dd', '', dato[1]);
+  if (dato[2]) valor.append(nodo('small', '', dato[2]));
+  bloque.append(nodo('dt', '', dato[0]), valor);
+  return bloque;
+}
+
+function compararEscenarios(escenarios) {
+  const maximo = Math.max(...escenarios.map(escenario => escenario.toneladas));
+  return escenarios.map(({ nombre, toneladas, viajes, margen }, indice) => {
+    const ficha = nodo('div', 'sa__escenario');
+    if (indice === 1) ficha.dataset.base = '';
+    const datos = nodo('dl');
+    datos.append(par(['Caña', cantidad(toneladas, 't')]), par(['Viajes', cantidad(viajes)]), par(['Margen', pesos(margen)]));
+    const escala = nodo('span', 'sa__escala');
+    escala.setAttribute('aria-hidden', 'true');
+    escala.style.setProperty('--sa-avance', (maximo > 0 ? toneladas / maximo * 100 : 0) + '%');
+    ficha.append(nodo('strong', '', nombre), datos, escala);
+    return ficha;
+  });
+}
+
+function exportarCSV(slug, filas) {
+  const celda = valor => {
+    const texto = String(valor ?? '');
+    return '"' + (/^\s*[=@+\-]/.test(texto) && typeof valor !== 'number' ? "'" : '') + texto.replaceAll('"', '""') + '"';
+  };
+  const csv = filas.map(fila => fila.map(celda).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' }));
+  const enlace = nodo('a');
+  enlace.href = url;
+  enlace.download = slug + '-' + fechaLocal() + '.csv';
+  document.body.append(enlace);
+  enlace.click();
+  enlace.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function montarHerramienta(contenedor, { slug, demo = false, cuenta } = {}) {
+  const herramienta = Object.hasOwn(herramientasAgricolas, slug) ? herramientasAgricolas[slug] : null;
+  if (!herramienta) throw new RangeError('Herramienta desconocida');
+  const clave = !demo && typeof cuenta === 'string' && cuenta.trim() ? 'sinergia:herramientas:v1:' + cuenta + ':' + slug : '';
+  const eventos = new AbortController();
+  const escuchar = (el, evento, accion) => el.addEventListener(evento, accion, { signal: eventos.signal });
+  let bitacora = leerBitacora(clave).filter(registro => calcularHerramienta(slug, registro.datos));
+  const raiz = nodo('div', 'sa');
+  raiz.dataset.tema = herramienta.theme;
+  raiz.innerHTML = `
+    <header class="sa__cabecera">
+      <p class="sa__curso"></p>
+      <h2></h2>
+      <p class="sa__intro"></p>
+    </header>
+    <div class="sa__cuerpo">
+      <form class="sa__form" novalidate>
+        <div class="sa__titulo-linea">
+          <h3>Datos del cálculo</h3>
+          <button type="button" class="sa__ejemplo">Cargar ejemplo</button>
+        </div>
+        <div class="sa__campos"></div>
+        <p class="sa__nota"></p>
+        <p class="sa__error" role="status"></p>
+        <button type="button" class="sa__ver-resultados">Ver resultados</button>
+      </form>
+      <section class="sa__salida" aria-label="Resultados del cálculo" tabindex="-1">
+        <h3>Resultados</h3>
+        <dl class="sa__indicadores"></dl>
+        <dl class="sa__detalle"></dl>
+        <section class="sa__escenarios" hidden aria-label="Comparación de escenarios">
+          <h3>Escenarios de rendimiento</h3>
+          <div class="sa__comparacion"></div>
+        </section>
+        <p class="sa__formula"></p>
+      </section>
+    </div>
+    <section class="sa__registros" hidden aria-label="Registros guardados">
+      <h3>Guardar en mi bitácora</h3>
+      <div class="sa__registro-campos">
+        <label class="sa__campo"><span>Fecha</span><input type="date" name="fecha"></label>
+        <label class="sa__campo"><span>Nombre o nota</span><input name="nota" type="text" maxlength="100" placeholder="Ej. Parcela norte"></label>
+      </div>
+      <div class="sa__acciones">
+        <button type="button" class="sa__guardar">Guardar cálculo</button>
+        <button type="button" class="sa__descargar">Descargar CSV</button>
+      </div>
+      <p class="sa__estado" role="status"></p>
+      <div class="sa__historial" hidden><h3>Últimos registros</h3><ul></ul></div>
+    </section>`;
+  const $ = selector => raiz.querySelector(selector);
+  $('.sa__curso').textContent = herramienta.course;
+  $('.sa__cabecera h2').textContent = herramienta.title;
+  $('.sa__intro').textContent = herramienta.description;
+  $('.sa__nota').textContent = herramienta.disclaimer;
+  $('.sa__formula').textContent = herramienta.formula;
+  const form = $('.sa__form');
+  $('.sa__campos').append(...herramienta.fields.map(campoEntrada));
+  const registros = $('.sa__registros');
+  registros.hidden = !clave;
+  const fecha = $('[name="fecha"]');
+  const nota = $('[name="nota"]');
+  const estado = $('.sa__estado');
+  const guardar = $('.sa__guardar');
+  const descargar = $('.sa__descargar');
+  const indicadores = $('.sa__indicadores');
+  const detalle = $('.sa__detalle');
+  const escenarios = $('.sa__escenarios');
+  const verResultados = $('.sa__ver-resultados');
+  let resultado;
+  let datos;
+
+  function actualizar() {
+    let invalido;
+    datos = Object.fromEntries(herramienta.fields.map(campo => {
+      const entrada = form.elements.namedItem(campo.nombre);
+      const valor = entrada.value;
+      if (!entrada.validity.valid) {
+        invalido ||= campo;
+        entrada.setAttribute('aria-invalid', 'true');
+      } else {
+        entrada.removeAttribute('aria-invalid');
+      }
+      return [campo.nombre, campo.tipo === 'number' ? (valor === '' ? null : Number(valor)) : valor];
+    }));
+    resultado = invalido ? null : calcularHerramienta(slug, datos);
+    guardar.disabled = descargar.disabled = verResultados.disabled = !resultado;
+    $('.sa__error').textContent = resultado ? '' :
+      (invalido ? 'Revisa el campo «' + invalido.etiqueta + '».' : 'Revisa los campos de datos.');
+    indicadores.replaceChildren(...(resultado
+      ? herramienta.metrics(resultado, datos).map(dato => par(dato, 'sa__indicador'))
+      : [par(['Cálculo pendiente', '—'], 'sa__indicador')]));
+    detalle.replaceChildren(...(resultado ? herramienta.details(resultado, datos).map(dato => par(dato)) : []));
+    escenarios.hidden = !resultado?.escenarios;
+    $('.sa__comparacion').replaceChildren(...(resultado?.escenarios ? compararEscenarios(resultado.escenarios) : []));
+  }
+
+  function cargar(valores, fechaRegistro = fechaLocal(), notaRegistro = '') {
+    for (const campo of herramienta.fields) form.elements.namedItem(campo.nombre).value = valores[campo.nombre] ?? '';
+    fecha.value = fechaRegistro;
+    nota.value = notaRegistro;
+    actualizar();
+  }
+
+  function mostrarRegistros() {
+    $('.sa__historial').hidden = !bitacora.length;
+    $('.sa__historial ul').replaceChildren(...bitacora.map(registro => {
+      const item = nodo('li');
+      const boton = nodo('button', 'sa__registro');
+      boton.type = 'button';
+      const titulo = typeof registro.nota === 'string' && registro.nota.trim() ? registro.nota : herramienta.title;
+      boton.append(nodo('strong', '', titulo), nodo('time', '', fechaEnTexto(registro.fecha)), nodo('span', '', 'Abrir'));
+      escuchar(boton, 'click', () => {
+        cargar(registro.datos, registro.fecha, registro.nota);
+        estado.textContent = 'Registro abierto.';
+        form.querySelector('input,select').focus();
+      });
+      item.append(boton);
+      return item;
+    }));
+  }
+
+  escuchar(form, 'input', () => {
+    estado.textContent = '';
+    actualizar();
+  });
+  escuchar(form, 'submit', evento => {
+    evento.preventDefault();
+    actualizar();
+  });
+  escuchar($('.sa__ejemplo'), 'click', () => {
+    cargar(herramienta.example);
+    estado.textContent = 'Ejemplo cargado.';
+    form.querySelector('input,select').focus();
+  });
+  escuchar(verResultados, 'click', () => {
+    const salida = $('.sa__salida');
+    salida.scrollIntoView({ block: 'start' });
+    salida.focus({ preventScroll: true });
+  });
+  if (clave) {
+    escuchar(registros, 'input', () => { estado.textContent = ''; });
+    escuchar(guardar, 'click', () => {
+      if (!resultado) return;
+      const registro = { datos, fecha: fecha.value || fechaLocal(), nota: nota.value.trim() };
+      const nuevos = [registro, ...bitacora.filter(item => JSON.stringify(item) !== JSON.stringify(registro))].slice(0, 15);
+      try {
+        localStorage.setItem(clave, JSON.stringify(nuevos));
+        bitacora = nuevos;
+        mostrarRegistros();
+        estado.textContent = 'Cálculo guardado en este navegador.';
+      } catch {
+        estado.textContent = 'El navegador no permitió guardar el cálculo.';
+      }
+    });
+    escuchar(descargar, 'click', () => {
+      if (!resultado) return;
+      const campos = herramienta.fields.map(({ nombre, etiqueta }) => [etiqueta, datos[nombre]]);
+      const valores = [...herramienta.metrics(resultado, datos), ...herramienta.details(resultado, datos)];
+      const filas = [[herramienta.title], ['Fecha', fecha.value], ['Nota', nota.value.trim()], ...campos, [], ...valores];
+      for (const e of resultado.escenarios || []) filas.push([e.nombre, e.toneladas, e.viajes, e.margen]);
+      exportarCSV(slug, filas);
+    });
+  }
+  const ultimo = bitacora[0];
+  cargar(ultimo?.datos || herramienta.example, ultimo?.fecha, ultimo?.nota);
+  mostrarRegistros();
+  contenedor.replaceChildren(raiz);
+  return () => {
+    eventos.abort();
+    raiz.remove();
+  };
+}
