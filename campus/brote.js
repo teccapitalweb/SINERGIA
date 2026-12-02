@@ -7,8 +7,7 @@ const MAX_TEXTO_HISTORIAL = 1500;
 const MAX_TURNOS_EN_PANTALLA = 12;
 const MASCOTA = '/campus/portadas/brote.webp';
 const DOMINIOS_FUENTES = new Set([
-  'dof.gob.mx', 'www.gob.mx', 'www.siiba.conadesuca.gob.mx',
-  'extension.missouri.edu', 'extension.psu.edu', 'extension.okstate.edu'
+  'dof.gob.mx', 'www.gob.mx', 'extension.missouri.edu', 'extension.okstate.edu'
 ]);
 
 export function tieneBrote(datos) {
