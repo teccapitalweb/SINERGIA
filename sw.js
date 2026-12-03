@@ -21,6 +21,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;                 // no tocar POST (Firebase/Stripe)
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;       // dejar pasar Firebase/Google/Stripe (cross-origin)
+  if (/^\/(?:campus|(?:gerberas|biofertilizantes)\/aula)(?:\/|$)/.test(url.pathname) || /^\/componentes\/instalar-aula\.(?:js|css)$/.test(url.pathname)) return;
   // HTML: network-first (contenido fresco) con fallback offline
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     e.respondWith(
