@@ -36,7 +36,7 @@
     </a>
 
     <div class="header-user">
-      <div class="user-avatar" aria-hidden="true"></div>
+      <a class="user-avatar" href="cuenta.html" aria-label="Mi cuenta" title="Mi cuenta"></a>
       <div class="user-info">
         <strong>Alumno</strong>
         <span>Alumno activo</span>
@@ -96,7 +96,6 @@
     <div class="section-header">
       <h2>Recursos adicionales</h2>
     </div>
-    <p id="instalar-aula-campus" hidden><a class="cert-aula__boton" href="/campus/?curso=biofertilizantes">Instalar el aula desde Campus</a></p>
 
     <div class="recursos-grid">
 
@@ -174,7 +173,6 @@
 
   var P = await window.Progreso.init();
   var CURSO = P.CURSO;
-  if (!P.estaSinConexion()) document.getElementById('instalar-aula-campus').hidden = false;
 
   var SVG = {
     play: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5l12 7.5-12 7.5V4.5z"/></svg>',

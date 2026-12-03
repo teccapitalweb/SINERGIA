@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="/img/pwa-192.png">
   <link rel="stylesheet" href="styles.css?v=13">
   <link rel="stylesheet" href="../../componentes/certificado-aula.css?v=1">
-  <link rel="stylesheet" href="../../componentes/instalar-aula.css?v=aulas-instalables-1">
+  <link rel="stylesheet" href="../../componentes/instalar-aula.css?v=instalar-perfil-1">
   <script type="module" src="certificado.js?v=certificados-2"></script>
 </head>
 <body>
@@ -42,7 +42,7 @@
     </a>
 
     <div class="header-user">
-      <div class="user-avatar" aria-hidden="true"></div>
+      <a class="user-avatar" href="cuenta.html" aria-label="Mi cuenta" title="Mi cuenta"></a>
       <div class="user-info">
         <strong>Alumno</strong>
         <span>Alumno activo</span>
@@ -104,7 +104,6 @@
     <div class="section-header">
       <h2>Recursos adicionales</h2>
     </div>
-    <div class="instalar-aula instalar-aula--cuenta" id="instalar-aula-cuenta"></div>
 
     <div class="recursos-grid">
 
@@ -176,7 +175,7 @@
   </div>
 </footer>
 
-<script src="../../componentes/instalar-aula.js?v=aulas-instalables-1"></script>
+<script src="../../componentes/instalar-aula.js?v=instalar-perfil-1"></script>
 <script>
 (async function () {
   'use strict';
@@ -185,7 +184,6 @@
   var CURSO = P.CURSO;
   if (!P.estaSinConexion()) window.instalacionAula?.mostrar({
     invitacion: document.getElementById('instalar-aula-invitacion'),
-    manual: document.getElementById('instalar-aula-cuenta'),
     curso: CURSO.slug
   });
 

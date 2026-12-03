@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es-MX" data-aula-instalable="gerberas">
+<head>
+  <meta charset="UTF-8">
+  <script src="guard.js"></script>
+  <script src="progreso.js?v=6"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#AD1457">
+  <title>Mi cuenta · Aula Gerberas | Sinergia Agrícola</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/pwa-192.png">
+  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="../../componentes/instalar-aula.css?v=instalar-perfil-1">
+</head>
+<body>
+  <main class="aula-perfil instalar-aula">
+    <a class="aula-perfil__volver" href="index.html">← Volver al aula de Gerberas</a>
+    <section class="aula-perfil__caja" aria-labelledby="titulo-cuenta">
+      <h1 id="titulo-cuenta">Mi cuenta</h1>
+      <p class="aula-perfil__nombre" data-alumno-nombre></p>
+      <div id="instalar-aula-cuenta" class="instalar-aula instalar-aula--cuenta"></div>
+      <button class="btn-salir" type="button">Cerrar sesión</button>
+    </section>
+  </main>
+  <script src="../../componentes/instalar-aula.js?v=instalar-perfil-1"></script>
+  <script>
+    window.Progreso.init().then((progreso) => {
+      if (!progreso.estaSinConexion()) window.instalacionAula?.mostrar({ manual: document.getElementById('instalar-aula-cuenta'), curso: 'cuenta' });
+    });
+  </script>
+</body>
+</html>

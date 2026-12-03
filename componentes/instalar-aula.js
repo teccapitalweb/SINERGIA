@@ -47,7 +47,7 @@
   }
 
   async function instalar(contenedor, boton) {
-    if (eligiendo || instalado()) return;
+    if (eligiendo || enApp()) return;
     if (!evento) return mostrarInstrucciones(contenedor);
     const solicitud = evento;
     evento = null;
@@ -68,13 +68,11 @@
   }
 
   function pintar() {
-    if (instalado()) {
-      if (aviso?.isConnected) aviso.replaceChildren();
-      if (cuenta?.isConnected) cuenta.replaceChildren();
-      return;
-    }
-    if (cuenta?.isConnected && !cuenta.firstChild) {
-      cuenta.innerHTML = '<button class="instalar-aula__boton instalar-aula__boton--sec" type="button">Instalar el aula</button><div class="instalar-aula__ayuda" aria-live="polite"></div>';
+    if (instalado() && aviso?.isConnected) aviso.replaceChildren();
+    if (cuenta?.isConnected && enApp()) {
+      cuenta.innerHTML = '<p class="instalar-aula__instalada">Aula instalada</p>';
+    } else if (cuenta?.isConnected && !cuenta.querySelector('button')) {
+      cuenta.innerHTML = '<button class="instalar-aula__boton" type="button">Instalar el aula</button><div class="instalar-aula__ayuda" aria-live="polite"></div>';
       const boton = cuenta.querySelector('button');
       const ayuda = cuenta.querySelector('.instalar-aula__ayuda');
       if (manualAbierto) mostrarInstrucciones(ayuda);
@@ -83,7 +81,7 @@
         instalar(ayuda, boton);
       };
     }
-    if (yaInvito || !aviso?.isConnected || !puedeInvitar()) return;
+    if (instalado() || yaInvito || !aviso?.isConnected || !puedeInvitar()) return;
     yaInvito = true;
     aviso.innerHTML = `<section class="instalar-aula__tarjeta" aria-label="Instala tu aula">
       <div class="instalar-aula__contenido"><img src="/img/pwa-192.png" width="44" height="44" alt=""><div><h2>Instala tu aula</h2><p>Abre tu curso desde la pantalla de inicio.</p></div></div>
