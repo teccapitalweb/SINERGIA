@@ -1,0 +1,58 @@
+.instalar-aula {
+  --instalar-acento: var(--a2, var(--rose-800, #205230));
+  --instalar-tinta: var(--ink, var(--neutral-900, #1a2b20));
+  --instalar-suave: var(--soft, var(--neutral-700, #4d5c52));
+  --instalar-borde: var(--line, var(--neutral-200, #e1e7df));
+}
+.instalar-aula:empty, .instalar-aula__ayuda:empty { display: none; }
+.instalar-aula__tarjeta {
+  position: fixed;
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  inset-block-end: calc(16px + env(safe-area-inset-bottom));
+  z-index: 20;
+  width: min(calc(100% - 32px), 360px);
+  box-sizing: border-box;
+  display: grid;
+  gap: 11px;
+  padding: 14px 16px;
+  border: 1px solid var(--instalar-borde);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(25 47 33 / .16);
+}
+.instalar-aula__contenido { display: flex; min-width: 0; align-items: center; gap: 11px; }
+.instalar-aula__contenido img { flex: none; border: 1px solid var(--instalar-borde); border-radius: 12px; }
+.instalar-aula__contenido h2 { margin: 0; color: var(--instalar-tinta); font-size: 1rem; line-height: 1.25; }
+.instalar-aula__contenido p { margin: 3px 0 0; color: var(--instalar-suave); font-size: .88rem; }
+.instalar-aula__acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.instalar-aula__acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.instalar-aula__boton {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 13px;
+  border: 1px solid var(--instalar-acento);
+  border-radius: 9px;
+  background: var(--instalar-acento);
+  color: #fff;
+  font: inherit;
+  font-size: .89rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.instalar-aula__boton--sec { background: #fff; color: var(--instalar-acento); border-color: var(--instalar-borde); }
+.instalar-aula__boton:hover { filter: brightness(.95); }
+.instalar-aula__boton:focus-visible { outline: 2px solid var(--instalar-acento); outline-offset: 2px; }
+.instalar-aula__boton:disabled { opacity: .65; cursor: wait; }
+.instalar-aula__pasos { padding: 9px 11px; border-inline-start: 3px solid var(--instalar-acento); color: var(--instalar-tinta); background: #f7f8f6; font-size: .88rem; overflow-wrap: anywhere; }
+.instalar-aula--cuenta { margin-block: 12px; }
+.instalar-aula--cuenta .instalar-aula__ayuda { margin-top: 8px; }
+.instalar-aula--legado { width: min(calc(100% - 32px), 1100px); margin-inline: auto; }
+@media (max-width: 900px) {
+  .instalar-aula__tarjeta { inset-inline: 0; margin-inline: auto; }
+  .mc .instalar-aula__tarjeta { inset-block-end: calc(80px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 440px) {
+  .instalar-aula__acciones .instalar-aula__boton { flex: 1 1 auto; }
+}

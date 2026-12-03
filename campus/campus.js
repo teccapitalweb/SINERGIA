@@ -10,7 +10,7 @@ import {
   signInWithCustomToken, signOut, updatePassword, setPersistence, browserLocalPersistence
 } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
 
-import { pintarAula, pintarSinCompra, pintarAvatar, abrirVisor, cerrarVisor, confeti, recomendarCursos, mostrarPreciosRecomendados, desmontarHerramientaCurso } from './aula.js?v=certificados-2';
+import { pintarAula, pintarSinCompra, pintarAvatar, abrirVisor, cerrarVisor, confeti, recomendarCursos, mostrarPreciosRecomendados, desmontarHerramientaCurso } from './aula.js?v=aulas-instalables-1';
 import { API_SINERGIA, CURSO_RIEGO, landingCurso, portadaCurso, portadaPublica } from '../componentes/cursos-individuales-config.js?v=2';
 import { crearBrote, tieneBrote } from './brote.js?v=asistentes-1';
 
@@ -72,6 +72,13 @@ const ruta = () => {
 };
 const ir = (h) => { if (location.hash === h) render(); else location.hash = h; };
 const curso = (slug) => (E.datos ? E.datos.cursos.find((c) => c.slug === slug) : null);
+const ULTIMO_CURSO = 'sinergia-campus-ultimo-curso';
+function ultimoCurso() {
+  try { return curso(localStorage.getItem(ULTIMO_CURSO)); } catch (_) { return null; }
+}
+function recordarCurso(slug) {
+  try { localStorage.setItem(ULTIMO_CURSO, slug); } catch (_) { /* modo privado */ }
+}
 const minutos = (m) => (m ? m + ' min' : '');
 function todasLasClases(c) { const l = []; c.modulos.forEach((m, i) => m.clases.forEach((x) => l.push({ ...x, modulo: m, mi: i }))); return l; }
 const esVista = (c, id) => c.progreso.completadas.includes(id);
@@ -351,6 +358,7 @@ function vistaCuenta() {
   const proveedores = (u.providerData || []).map((p) => p.providerId);
   return `<div class="encabezado"><div><span class="eyebrow">Tu cuenta</span><h1 class="titulo"><span>Mi cuenta</span></h1></div></div>
   ${tieneBrote(E.datos) ? '<p><a class="btn btn-sec" href="#/certificado">Ver mis certificados</a></p>' : ''}
+  ${d.cursos.length ? '<div id="instalar-aula-cuenta" class="instalar-aula instalar-aula--cuenta"></div>' : ''}
   <div class="datos"><div class="dato"><span>Nombre</span><b style="font-size:18px">${esc(d.alumno.nombre || '—')}</b></div><div class="dato"><span>Correo</span><b style="font-size:16px;word-break:break-all">${esc(d.alumno.email)}</b></div></div>
   <h2 class="sec">Mis compras</h2>
   <div class="caja">${d.compras.length ? `<table class="tabla-simple">${d.compras.map((c) => `<tr><td><b>${esc((curso(c.curso) || { titulo: c.curso }).titulo)}</b></td><td>${c.fecha ? new Date(c.fecha).toLocaleDateString('es-MX', { dateStyle: 'medium' }) : ''}</td><td style="text-align:right">${c.monto != null ? '$' + c.monto.toLocaleString('es-MX') : ''}</td></tr>`).join('')}</table>` : '<p class="sub">No hay compras registradas con este correo.</p>'}</div>
@@ -406,8 +414,20 @@ function render() {
     hashAnterior = location.hash;
     return render();
   }
+  if (entrada?.searchParams.get('origen') === 'app' && !slugEntrada) {
+    const anterior = E.datos.alumno.esAdmin ? null : ultimoCurso();
+    entrada.searchParams.delete('origen');
+    entrada.hash = anterior ? '#/curso/' + encodeURIComponent(anterior.slug) : '#/cursos';
+    history.replaceState(history.state, '', entrada);
+    hashAnterior = location.hash;
+    return render();
+  }
   if (partes[0] === 'curso' && curso(partes[1])) {
     pintarAula({ app: $app, E, api, render, WHATSAPP, brote }, curso(partes[1]), partes); window.scrollTo(0, 0);
+    if (!E.datos.alumno.esAdmin) {
+      recordarCurso(partes[1]);
+      window.instalacionAula?.mostrar({ invitacion: document.getElementById('instalar-aula-invitacion'), curso: partes[1] });
+    }
     if (pg && pg.curso === partes[1]) { olvidarPago(); confeti(); setTimeout(() => { const t = document.getElementById('mc-toast'); if (t) { t.textContent = '¡Bienvenido! Tu curso ya está activo'; t.className = 'mc__toast on'; setTimeout(() => { t.className = 'mc__toast'; }, 3800); } }, 400); }
     return;
   }
@@ -433,6 +453,8 @@ function render() {
   else if (partes[0] === 'cuenta') { activo = '#/cuenta'; html = vistaCuenta(); }
   else html = vistaInicio();
   $app.innerHTML = marco(activo, html);
+  const instalar = document.getElementById('instalar-aula-cuenta');
+  if (instalar) window.instalacionAula?.mostrar({ manual: instalar, curso: 'cuenta' });
   if (activo === '#/cursos') mostrarPreciosRecomendados($app, api);
   if (activo === '#/brote') brote.montar(document.getElementById('brote-campus'));
   pintarAvatar($app.querySelector('.campus-avatar'), E.usuario, E.datos.alumno);

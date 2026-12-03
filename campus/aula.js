@@ -369,6 +369,7 @@ function vistaInicio(c) {
     </div>
     <div class="mc__banner">${arte(c.slug, '')}${port ? `<img src="${esc(port)}" alt="">` : ''}</div>
   </section>
+  <div class="instalar-aula" id="instalar-aula-invitacion"></div>
   <section class="mc__card mc__cert-inicio" aria-label="Certificado del curso">
     <div><span class="mc__chip ${c.solicitudCertificado?.estado === 'emitido' ? 'mc__chip--ok' : 'mc__chip--gold'}">${I.cert} Certificado · ${estadoCertTexto(c)}</span>
     <p>${c.solicitudCertificado ? 'Consulta el estado de tu solicitud.' : 'Solicítalo con tus datos y te lo enviamos por correo.'}</p></div>
