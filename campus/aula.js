@@ -155,7 +155,7 @@ function marco(c, activa) {
     ${d.alumno.esAdmin ? '<div class="mc__equipo">Vista del equipo: ves todo el curso. Tu avance, valoración y solicitudes no se guardan.</div>' : ''}
     <header class="mc__top">
       <div class="mc__brand"><img src="/img/logo-sinergia-256.png" alt=""><div><small>Campus Sinergia · Aula</small><b id="mc-titulo">${esc(c.titulo)}</b></div></div>
-      <a class="mc__me" id="mc-me" href="#/cuenta" aria-label="Mi cuenta"></a>
+      <a class="mc__me${activa === 'cuenta' ? ' on' : ''}" id="mc-me" href="${base(c.slug)}/cuenta" aria-label="Mi cuenta" title="Mi cuenta"${activa === 'cuenta' ? ' aria-current="page"' : ''}></a>
       <a class="mc__x" id="mc-cerrar" href="#/cursos" aria-label="Volver a mis cursos">${I.atras}<span>Mis cursos</span></a>
     </header>
     <div class="mc__shell">
@@ -164,7 +164,7 @@ function marco(c, activa) {
         ${tabs.map((t) => `<a class="mc__ni ${t.id === activa ? 'on' : ''}" href="${href(t)}" ${t.id === activa ? 'aria-current="page"' : ''}>${I[t.i]}${t.lado}</a>`).join('')}
         <div class="mc__glabel">Campus Sinergia</div>
         <a class="mc__ni" href="#/cursos">${I.clases}Mis cursos</a>
-        <a class="mc__ni" href="#/cuenta">${I.user}Mi cuenta</a>
+        <a class="mc__ni${activa === 'cuenta' ? ' on' : ''}" href="${base(c.slug)}/cuenta"${activa === 'cuenta' ? ' aria-current="page"' : ''}>${I.user}Mi cuenta</a>
         <a class="mc__ni" href="${wa}" target="_blank" rel="noopener">${I.wa}Soporte WhatsApp</a>
         <div class="mc__side-foot"><button type="button" class="mc__ni" data-salir>${I.salir}Cerrar sesión</button></div>
       </aside>
@@ -720,7 +720,7 @@ export function pintarAula(ctx, c, partes) {
   const sub = partes[2] || '';
   const conAsistente = asistenteDelCurso(c.slug);
   const activa = sub === 'clase' || (conAsistente && sub === 'materiales') ? 'clases' :
-    (pestanas(c).some((t) => t.id === sub) ? sub : '');
+    (sub === 'cuenta' || pestanas(c).some((t) => t.id === sub) ? sub : '');
   ctx.app.innerHTML = marco(c, activa);
   pintarAvatar($('#mc-me'), ctx.E.usuario, ctx.E.datos.alumno);
   const cuerpo = $('#mc-body'); if (cuerpo) cuerpo.scrollTop = 0;
@@ -731,6 +731,7 @@ export function pintarAula(ctx, c, partes) {
   if (sub === 'herramienta' && conAsistente) return vistaHerramienta(c);
   if (sub === 'brote') return ctx.brote.montar($('#mc-view'), c);
   if (sub === 'certificado') return vistaCertificado(c);
+  if (sub === 'cuenta') { $('#mc-view').innerHTML = ctx.vistaCuenta(c); return; }
   return vistaInicio(c);
 }
 

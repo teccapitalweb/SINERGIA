@@ -10,7 +10,7 @@ import {
   signInWithCustomToken, signOut, updatePassword, setPersistence, browserLocalPersistence
 } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
 
-import { pintarAula, pintarSinCompra, pintarAvatar, abrirVisor, cerrarVisor, confeti, recomendarCursos, mostrarPreciosRecomendados, desmontarHerramientaCurso } from './aula.js?v=aulas-instalables-1';
+import { pintarAula, pintarSinCompra, pintarAvatar, abrirVisor, cerrarVisor, confeti, recomendarCursos, mostrarPreciosRecomendados, desmontarHerramientaCurso } from './aula.js?v=instalar-perfil-1';
 import { API_SINERGIA, CURSO_RIEGO, landingCurso, portadaCurso, portadaPublica } from '../componentes/cursos-individuales-config.js?v=2';
 import { crearBrote, tieneBrote } from './brote.js?v=asistentes-1';
 
@@ -51,9 +51,13 @@ const ICO = {
   ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>'
 };
 function toast(msg, mal) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.className = 'toast ver' + (mal ? ' mal' : '');
-  clearTimeout(t._t); t._t = setTimeout(() => { t.className = 'toast'; }, 3800);
+  const aula = document.getElementById('mc-toast');
+  const t = aula || document.getElementById('toast');
+  const base = aula ? 'mc__toast' : 'toast';
+  const visible = aula ? ' on' : ' ver';
+  const error = aula ? ' err' : ' mal';
+  t.textContent = msg; t.className = base + visible + (mal ? error : '');
+  clearTimeout(t._t); t._t = setTimeout(() => { t.className = base; }, 3800);
 }
 async function api(ruta, opciones = {}) {
   const u = auth.currentUser;
@@ -353,12 +357,12 @@ function vistaCertificado() {
   });
   return h;
 }
-function vistaCuenta() {
+function vistaCuenta(enCurso) {
   const d = E.datos, u = E.usuario;
   const proveedores = (u.providerData || []).map((p) => p.providerId);
   return `<div class="encabezado"><div><span class="eyebrow">Tu cuenta</span><h1 class="titulo"><span>Mi cuenta</span></h1></div></div>
-  ${tieneBrote(E.datos) ? '<p><a class="btn btn-sec" href="#/certificado">Ver mis certificados</a></p>' : ''}
-  ${d.cursos.length ? '<div id="instalar-aula-cuenta" class="instalar-aula instalar-aula--cuenta"></div>' : ''}
+  <div id="instalar-aula-cuenta" class="instalar-aula instalar-aula--cuenta"></div>
+  ${enCurso ? `<p><a class="btn btn-sec" href="#/curso/${esc(enCurso.slug)}/certificado">Ir a mi certificado</a></p>` : tieneBrote(E.datos) ? '<p><a class="btn btn-sec" href="#/certificado">Ver mis certificados</a></p>' : ''}
   <div class="datos"><div class="dato"><span>Nombre</span><b style="font-size:18px">${esc(d.alumno.nombre || '—')}</b></div><div class="dato"><span>Correo</span><b style="font-size:16px;word-break:break-all">${esc(d.alumno.email)}</b></div></div>
   <h2 class="sec">Mis compras</h2>
   <div class="caja">${d.compras.length ? `<table class="tabla-simple">${d.compras.map((c) => `<tr><td><b>${esc((curso(c.curso) || { titulo: c.curso }).titulo)}</b></td><td>${c.fecha ? new Date(c.fecha).toLocaleDateString('es-MX', { dateStyle: 'medium' }) : ''}</td><td style="text-align:right">${c.monto != null ? '$' + c.monto.toLocaleString('es-MX') : ''}</td></tr>`).join('')}</table>` : '<p class="sub">No hay compras registradas con este correo.</p>'}</div>
@@ -371,6 +375,20 @@ function vistaCuenta() {
     </form>
   </div>
   <div style="margin-top:20px"><button class="btn btn-sec" data-salir>${ICO.salir}Cerrar sesión</button></div>`;
+}
+
+function ligarCuenta() {
+  const instalar = document.getElementById('instalar-aula-cuenta');
+  if (instalar) window.instalacionAula?.mostrar({ manual: instalar, curso: 'cuenta' });
+  const fn = document.getElementById('fNueva');
+  if (fn) fn.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const campo = fn.querySelector('#nClave');
+    const v = campo.value;
+    if (v.length < 8) { toast('La contraseña debe tener al menos 8 caracteres.', true); return; }
+    try { await updatePassword(auth.currentUser, v); toast('Contraseña guardada.'); campo.value = ''; }
+    catch (e) { toast(e && e.code === 'auth/requires-recent-login' ? 'Por seguridad, pide un enlace nuevo y vuelve a intentarlo.' : 'No se pudo guardar la contraseña.', true); }
+  });
 }
 
 // ── Render y eventos ───────────────────────────────────────
@@ -423,9 +441,10 @@ function render() {
     return render();
   }
   if (partes[0] === 'curso' && curso(partes[1])) {
-    pintarAula({ app: $app, E, api, render, WHATSAPP, brote }, curso(partes[1]), partes); window.scrollTo(0, 0);
-    if (!E.datos.alumno.esAdmin) {
-      recordarCurso(partes[1]);
+    pintarAula({ app: $app, E, api, render, WHATSAPP, brote, vistaCuenta }, curso(partes[1]), partes); window.scrollTo(0, 0);
+    if (partes[2] === 'cuenta') ligarCuenta();
+    if (!E.datos.alumno.esAdmin) recordarCurso(partes[1]);
+    if (partes[2] !== 'cuenta' && !E.datos.alumno.esAdmin) {
       window.instalacionAula?.mostrar({ invitacion: document.getElementById('instalar-aula-invitacion'), curso: partes[1] });
     }
     if (pg && pg.curso === partes[1]) { olvidarPago(); confeti(); setTimeout(() => { const t = document.getElementById('mc-toast'); if (t) { t.textContent = '¡Bienvenido! Tu curso ya está activo'; t.className = 'mc__toast on'; setTimeout(() => { t.className = 'mc__toast'; }, 3800); } }, 400); }
@@ -453,21 +472,12 @@ function render() {
   else if (partes[0] === 'cuenta') { activo = '#/cuenta'; html = vistaCuenta(); }
   else html = vistaInicio();
   $app.innerHTML = marco(activo, html);
-  const instalar = document.getElementById('instalar-aula-cuenta');
-  if (instalar) window.instalacionAula?.mostrar({ manual: instalar, curso: 'cuenta' });
+  if (activo === '#/cuenta') ligarCuenta();
   if (activo === '#/cursos') mostrarPreciosRecomendados($app, api);
   if (activo === '#/brote') brote.montar(document.getElementById('brote-campus'));
   pintarAvatar($app.querySelector('.campus-avatar'), E.usuario, E.datos.alumno);
   const clave = location.hash;
   window.scrollTo(0, E.scroll[clave] || 0);
-  const fn = document.getElementById('fNueva');
-  if (fn) fn.addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const v = document.getElementById('nClave').value;
-    if (v.length < 8) { toast('La contraseña debe tener al menos 8 caracteres.', true); return; }
-    try { await updatePassword(auth.currentUser, v); toast('Contraseña guardada.'); document.getElementById('nClave').value = ''; }
-    catch (e) { toast(e && e.code === 'auth/requires-recent-login' ? 'Por seguridad, pide un enlace nuevo y vuelve a intentarlo.' : 'No se pudo guardar la contraseña.', true); }
-  });
 }
 
 let hashAnterior = location.hash;
