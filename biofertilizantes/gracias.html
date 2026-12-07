@@ -9,12 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<!--
-  === FACEBOOK PIXEL — EVENTO DE CONVERSIÓN ===
-  Pega aquí el mismo snippet del Pixel que en index.html y agrega:
-  fbq('track', 'Purchase', {value: 550, currency: 'MXN'});
-  Este evento es el que Facebook Ads usa para optimizar la campaña por compras.
--->
+<script src="/cookies.js?v=meta-biofertilizantes-2" defer></script>
+<script src="/componentes/meta-curso.js?v=1" data-pixel="1213631444331231" data-curso="biofertilizantes"
+        data-permiso="publicidadBiofertilizantes" defer></script>
 
 <style>
   :root{
@@ -68,7 +65,7 @@
   .foot a{color:var(--base);font-weight:600;text-decoration:none;}
 </style>
 </head>
-<body>
+<body data-cookies-solo-lectura>
   <div class="card" id="g-card">
     <div class="check">
       <svg width="38" height="38" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -100,18 +97,25 @@
   }
   async function entrar() {
     confeti();
-    const sid = new URLSearchParams(location.search).get('session_id') || '';
+    const url = new URL(location.href);
+    const sid = url.searchParams.get('session_id') || history.state?.sinergiaSesionPago || '';
     if (!/^cs_[A-Za-z0-9_]+$/.test(sid)) return manual('Tu acceso al curso <b>Elaboración y Aplicación de Biofertilizantes en Cultivos</b> ya está activo.');
+    if (url.searchParams.has('session_id')) {
+      url.searchParams.delete('session_id');
+      history.replaceState({ ...history.state, sinergiaSesionPago: sid }, '', url);
+    }
     try {
       let d = null;
       for (let i = 0; i < 9; i++) {
-        const r = await fetch(BACKEND + '/campus/entrar-por-pago', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ session_id: sid }) });
+        const body = { session_id: sid, publicidad: window.SinergiaMetaCurso?.tienePermiso() === true };
+        const r = await fetch(BACKEND + '/campus/entrar-por-pago', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         d = await r.json().catch(() => ({}));
         if (r.status === 409 && d.pendiente) { await espera(2000); continue; }
         if (!r.ok) throw new Error(d.error || 'error');
         break;
       }
       if (!d || !d.pagado) throw new Error('pendiente');
+      if (d.curso === CURSO) window.SinergiaMetaCurso?.registrarCompra(d.compraMeta);
       sessionStorage.setItem('campus_pago', JSON.stringify({ curso: CURSO, t: Date.now(), cuentaExistente: !!d.cuentaExistente, enlaceEnviado: !!d.enlaceEnviado }));
       if (d.entrada === 'token' && d.token) {
         const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js');
