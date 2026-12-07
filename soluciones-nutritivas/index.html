@@ -439,40 +439,6 @@
     .sn-sprout-band .sn-sprout__ripple { opacity: .48; }
   }
 
-  .sn-demo { --sn-demo-paper: #f8f5eb; --sn-demo-green: #173c2b; --sn-demo-lime: #d8ec8b;
-             width: min(960px, calc(100% - 2 * var(--sol-gutter))); margin: 18px auto clamp(28px, 5vw, 48px);
-             display: grid; gap: clamp(16px, 3vw, 34px); padding: clamp(16px, 4vw, 36px);
-             border: 1px solid #d9ddcb; border-radius: 20px; color: var(--sn-demo-green);
-             background: radial-gradient(ellipse at 100% 100%, #e8edd6, transparent 58%), var(--sn-demo-paper);
-             scroll-margin-top: 20px; }
-  .sn-demo__status { display: inline-block; padding: 5px 10px; margin-bottom: 9px; border-radius: 999px;
-                     background: var(--sn-demo-lime); color: #223d24; font-size: .72rem; font-weight: 750; }
-  .sn-demo h2 { font-size: clamp(1.35rem, 3.8vw, 2.2rem); max-width: 18ch;
-                color: var(--sn-demo-green); text-wrap: balance; }
-  .sn-demo__description { max-width: 37ch; margin-top: 9px; color: #3c5548; font-size: .9rem; line-height: 1.55; }
-  .sn-demo__sample { min-width: 0; margin: 0; padding: clamp(11px, 2.3vw, 18px);
-                     border: 1px solid #214837; border-radius: 14px;
-                     background: linear-gradient(145deg, var(--sn-demo-green), #102b20); color: var(--sn-demo-paper);
-                     box-shadow: 0 9px 22px -12px #173c2b80; }
-  .sn-demo__sample figcaption { display: flex; align-items: center; gap: 7px; margin-bottom: 11px;
-                               font-size: .77rem; font-weight: 750; }
-  .sn-demo__sample figcaption::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--sn-demo-lime); }
-  .sn-demo__sample dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .sn-demo__sample dl div { min-width: 0; padding: 7px 6px; border: 1px solid #446754;
-                            border-radius: 7px; background: #264936; }
-  .sn-demo__sample dt { color: #d2e0d4; font-size: .69rem; }
-  .sn-demo__sample dd { margin-top: 3px; color: var(--sn-demo-paper); font-size: .8rem;
-                        font-weight: 700; overflow-wrap: anywhere; }
-  .sn-demo__plan { display: flex; align-items: center; gap: 9px; margin-top: 10px;
-                   padding: 9px; border: 1px solid #446754; border-radius: 8px; background: #1d3b2d; }
-  .sn-demo__plan svg { flex: 0 0 32px; padding: 6px; border-radius: 7px; color: #263f2a; background: var(--sn-demo-lime); }
-  .sn-demo__plan p { color: #d2e0d4; font-size: .69rem; line-height: 1.4; }
-  .sn-demo__plan strong { display: block; color: var(--sn-demo-paper); font-size: .77rem; }
-  @media (min-width: 720px) {
-    .sn-demo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; }
-    .sn-demo__sample dl div { padding: 10px; }
-  }
-
   .testimonials-section { padding: 60px 20px; background: #f9f9f9; }
   .testimonials-wrapper { max-width: 1200px; margin: 0 auto; }
   .section-title { text-align: center; font-size: 32px; font-weight: 700;
@@ -843,7 +809,7 @@ body :is(a, button, summary):focus-visible { outline: 2px solid var(--base); out
         <p class="hero-note">Pago seguro con Stripe · Garantía de 7 días</p>
         <div class="hn2-links">
           <a href="/campus/?curso=soluciones-nutritivas#/curso/soluciones-nutritivas" class="hn2-ya sgi-acceso-aula">Ya compré · Entrar a mi curso</a>
-          <a class="sg-demo-hero-link" href="#demo-software">Ver vista previa del simulador <span aria-hidden="true">↓</span></a>
+          <a class="sg-demo-hero-link" href="#herramienta">Ver Mesa de Riego <span aria-hidden="true">↓</span></a>
         </div>
         <div data-cierre></div>
       </div>
@@ -1153,29 +1119,6 @@ body :is(a, button, summary):focus-visible { outline: 2px solid var(--base); out
     </div>
 
   </div>
-</section>
-
-
-<section class="sn-demo" id="demo-software" aria-labelledby="sn-demo-title">
-  <div>
-    <p class="sn-demo__status">Próximamente</p>
-    <h2 id="sn-demo-title">Simulador de soluciones nutritivas</h2>
-    <p class="sn-demo__description">Planifica tu mezcla hidropónica según el cultivo, el volumen de agua y la etapa de crecimiento.</p>
-  </div>
-  <figure class="sn-demo__sample">
-    <figcaption>Vista previa</figcaption>
-    <dl>
-      <div><dt>Cultivo</dt><dd>Tomate</dd></div>
-      <div><dt>Volumen</dt><dd>100 L</dd></div>
-      <div><dt>Etapa</dt><dd>Floración</dd></div>
-    </dl>
-    <div class="sn-demo__plan">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M9 3h6m-5 0v6L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7 15h10m-7 3h.01m3-2h.01"/>
-      </svg>
-      <p><strong>Plan de mezcla</strong>Resumen de la solución nutritiva</p>
-    </div>
-  </figure>
 </section>
 
 <!-- ============ HERRAMIENTA ============ -->
