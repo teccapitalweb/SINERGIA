@@ -1,0 +1,131 @@
+.sgi-certificado {
+  padding-block: clamp(2.75rem, 6vw, 5rem);
+  scroll-margin-block-start: 5rem;
+  border-block: 1px solid var(--line);
+  background: color-mix(in srgb, var(--crema) 62%, white);
+  color: var(--ink);
+}
+
+.sgi-certificado-interior {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.sgi-certificado-interior h2 {
+  max-width: 15ch;
+  color: var(--base-osc);
+  font-size: clamp(1.9rem, 4vw, 3.25rem);
+  line-height: 1.08;
+}
+
+.sgi-certificado-interior p {
+  max-width: 42ch;
+  margin-top: .8rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.sgi-certificado-vista {
+  display: grid;
+  gap: .25rem;
+  width: min(100%, 19rem);
+  justify-self: center;
+  padding: .55rem .55rem .25rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: white;
+  color: var(--base-osc);
+  box-shadow: 0 .8rem 2rem rgba(16, 32, 21, .09);
+  text-align: center;
+  text-decoration: none;
+}
+
+.sgi-certificado-vista img,
+.sgi-certificado-dialogo > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sgi-certificado-vista img {
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+}
+
+.sgi-certificado-vista span {
+  display: grid;
+  min-height: 2.75rem;
+  place-items: center;
+  padding-inline: .4rem;
+  font-size: .9rem;
+  font-weight: 750;
+}
+
+.sgi-certificado-vista:hover span,
+.sgi-certificado-enlace { text-decoration: underline; text-underline-offset: .2em; }
+.sgi-certificado-enlace { color: var(--base-osc); font-weight: 700; }
+
+.sgi-certificado-vista:focus-visible,
+.sgi-certificado-dialogo button:focus-visible,
+.sgi-certificado-enlace:focus-visible {
+  outline: 2px solid var(--base);
+  outline-offset: 3px;
+}
+
+.sgi-certificado-dialogo {
+  position: fixed;
+  inset: 0;
+  width: min(47rem, calc(100% - 1.25rem));
+  max-width: none;
+  max-height: 90vh;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: white;
+  color: var(--ink);
+}
+
+.sgi-certificado-dialogo::backdrop { background: rgba(10, 25, 17, .75); }
+body:has(.sgi-certificado-dialogo[open]) { overflow: hidden; }
+
+.sgi-certificado-dialogo > header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .45rem .8rem;
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+
+.sgi-certificado-dialogo h2 { font-size: clamp(1rem, 4vw, 1.25rem); }
+
+.sgi-certificado-dialogo button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--crema);
+  color: var(--base-osc);
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 42rem) {
+  .sgi-certificado-interior { grid-template-columns: 1fr; text-align: center; }
+  .sgi-certificado-interior h2,
+  .sgi-certificado-interior p { margin-inline: auto; }
+  .sgi-certificado-vista { width: min(100%, 16rem); }
+}
