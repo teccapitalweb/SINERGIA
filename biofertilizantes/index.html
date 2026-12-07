@@ -23,51 +23,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<!-- Meta Pixel -->
-<script>
-  (function () {
-    var pixelId = '1213631444331231';
-    var iniciado = false;
-    var autorizado = false;
-
-    function actualizarConsentimiento() {
-      var permitido = window.sinergiaCookies?.consentimiento()?.publicidadBiofertilizantes === true;
-      if (permitido === autorizado) return;
-      autorizado = permitido;
-
-      if (!permitido) {
-        window.fbq('consent', 'revoke');
-        return;
-      }
-
-      if (iniciado) {
-        window.fbq('consent', 'grant');
-        return;
-      }
-
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window,document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      window.fbq('consent', 'grant');
-      window.fbq('set', 'autoConfig', false, pixelId);
-      window.fbq('init', pixelId);
-      window.fbq('trackSingle', pixelId, 'PageView');
-      iniciado = true;
-    }
-
-    document.addEventListener('DOMContentLoaded', actualizarConsentimiento, { once: true });
-    window.addEventListener('sinergia:cookies', actualizarConsentimiento);
-    window.addEventListener('storage', function (event) {
-      if (event.key === 'sinergia_cookies') actualizarConsentimiento();
-    });
-  })();
-</script>
-
 <style>
   :root{
     --base:#388e3c;
@@ -676,7 +631,9 @@
 <link rel="stylesheet" href="/componentes/video-promocional.css?v=1">
 <link rel="stylesheet" href="/componentes/demo-herramienta-curso.css?v=1">
 <link rel="stylesheet" href="/componentes/herramientas-agricolas.css?v=1">
-<script src="/cookies.js?v=meta-biofertilizantes-1" defer></script>
+<script src="/cookies.js?v=meta-biofertilizantes-2" defer></script>
+<script src="/componentes/meta-curso.js?v=1" data-pixel="1213631444331231" data-curso="biofertilizantes"
+        data-permiso="publicidadBiofertilizantes" data-vista="curso" defer></script>
 </head>
 <body data-curso-individual="biofertilizantes">
 
@@ -1404,6 +1361,7 @@
       }
       payLoading.style.display = 'none';
       checkoutInstance.mount('#stripeCheckoutMount');
+      window.SinergiaMetaCurso?.iniciarCheckout(data);
       window.SinergiaCurso?.montarPago(data, intento);
     } catch (err) {
       if (!overlay.classList.contains('open')) return;
@@ -1425,10 +1383,6 @@
     a.href = '#';
     a.addEventListener('click', function(ev){
       ev.preventDefault();
-      if (window.sinergiaCookies?.consentimiento()?.publicidadBiofertilizantes === true && typeof window.fbq === 'function') {
-        var valorPixel = (window.Precios && Precios.precio()) || 550;
-        window.fbq('track', 'InitiateCheckout', {value: valorPixel, currency:'MXN'});
-      }
       openEmbeddedCheckout();
     });
   });

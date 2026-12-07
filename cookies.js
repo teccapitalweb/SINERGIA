@@ -105,7 +105,7 @@
           ? 'Miden visitas, reproducciones, enlaces y pagos del curso. Si ya iniciaste sesión, se asocian a tu cuenta.' +
             (document.querySelector('[data-sg-demo]') ? ' El uso y la procedencia aproximada de la demo se registran con un código aleatorio.' : '')
           : 'Un conteo anónimo de visitas por día y página, para mejorar el sitio.') + '</span></div><label class="ck-sw"><input type="checkbox" id="ck-est" aria-label="Estadísticas"><i></i></label></div>' +
-        (mostrarPublicidad ? '<div class="ck-op"><div><b>Publicidad de Biofertilizantes</b><span>Permite que Meta mida las visitas a la página del curso y los clics para iniciar el pago.</span></div><label class="ck-sw"><input type="checkbox" id="ck-pub" aria-label="Publicidad de Biofertilizantes"><i></i></label></div>' : '') +
+        (mostrarPublicidad ? '<div class="ck-op"><div><b>Publicidad de Biofertilizantes</b><span>Permite que Meta mida las visitas, los inicios de pago y las compras confirmadas del curso.</span></div><label class="ck-sw"><input type="checkbox" id="ck-pub" aria-label="Publicidad de Biofertilizantes"><i></i></label></div>' : '') +
       '</div>' +
       '<div class="ck-acc">' +
         '<button type="button" class="ck-b main" id="ck-todo">Aceptar todo</button>' +
@@ -148,6 +148,7 @@
   window.sinergiaCookies = { abrir: abrir, consentimiento: leer };
 
   function iniciar() {
+    if (document.body.hasAttribute('data-cookies-solo-lectura')) return;
     // Los enlaces "Configurar cookies" de las páginas
     document.addEventListener('click', function (e) {
       var t = e.target.closest ? e.target.closest('[data-cookies-abrir]') : null;
