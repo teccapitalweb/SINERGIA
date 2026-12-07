@@ -2,6 +2,9 @@ import { API_SINERGIA, CURSOS_INDIVIDUALES, REFERIDO, esCursoIndividual, mxn, va
 import { actividadCurso } from './actividad-curso-individual.js?v=1';
 import { regaloCurso } from './regalo-curso-individual.js?v=7';
 
+const ESPERA_AUTH_MS = 1700;
+const ESPERA_CORREO_MS = 1200;
+
 let cargaAuth;
 function cargarAuth() {
   cargaAuth ||= Promise.all([
@@ -25,20 +28,22 @@ function cargarAuth() {
   return cargaAuth;
 }
 
-async function usuarioVerificado() {
-  let tic;
-  let auth;
-  try {
-    auth = await Promise.race([cargarAuth(), new Promise(resolve => { tic = setTimeout(resolve, 1700); })]);
-  } finally { clearTimeout(tic); }
-  const usuario = auth?.currentUser;
-  if (!usuario?.emailVerified) return null;
+async function esperarAuth(tarea, tiempo) {
   let limite;
   try {
-    const token = await Promise.race([usuario.getIdToken(), new Promise(resolve => { limite = setTimeout(resolve, 1700); })]);
-    return token && auth.currentUser?.uid === usuario.uid ? { uid: usuario.uid, token } : null;
+    return await Promise.race([tarea, new Promise(resolve => { limite = setTimeout(resolve, tiempo); })]);
   } catch (_) { return null; }
   finally { clearTimeout(limite); }
+}
+
+async function usuarioVerificado(esperaTotal = ESPERA_AUTH_MS * 2) {
+  const vence = performance.now() + esperaTotal;
+  const auth = await esperarAuth(cargarAuth(), Math.min(esperaTotal, ESPERA_AUTH_MS));
+  const usuario = auth?.currentUser;
+  const restante = vence - performance.now();
+  if (!usuario?.emailVerified || restante <= 0) return null;
+  const token = await esperarAuth(Promise.resolve().then(() => usuario.getIdToken()), Math.min(restante, ESPERA_AUTH_MS));
+  return token && auth.currentUser?.uid === usuario.uid ? { uid: usuario.uid, token } : null;
 }
 
 function iniciar() {
@@ -130,7 +135,10 @@ function iniciar() {
     cerrarPago() { notaPago?.remove(); notaPago = null; actividad.cerrarPago(); regalo?.sincronizar(); },
     async datosPago() {
       const analitica = actividad.datosCheckout();
-      const usuario = referido || analitica.visitaId ? await usuarioVerificado() : null;
+      // El contacto para el pago también se puede recuperar sin activar estadísticas.
+      const usuario = referido || analitica.visitaId
+        ? await usuarioVerificado()
+        : await usuarioVerificado(ESPERA_CORREO_MS);
       const oferta = await cotizar(usuario);
       return {
         headers: { 'Content-Type': 'application/json', ...(usuario ? { Authorization: 'Bearer ' + usuario.token } : {}) },

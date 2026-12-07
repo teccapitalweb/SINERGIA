@@ -1361,6 +1361,9 @@
     window.SinergiaCurso?.abrirPago();
     var intento;
     try {
+      var stripeListo = loadStripeJs();
+      // Promise.all recoge el error después de preparar el contacto y la oferta.
+      stripeListo.catch(function(){});
       intento = await window.SinergiaCurso?.datosPago();
       if (!overlay.classList.contains('open')) return;
       var results = await Promise.all([
@@ -1369,7 +1372,7 @@
           headers: intento?.headers || { 'Content-Type': 'application/json' },
           body: JSON.stringify(intento?.body || {})
         }).then(function(r){ if(!r.ok) throw new Error('backend ' + r.status); return r.json(); }),
-        loadStripeJs()
+        stripeListo
       ]);
       var data = results[0];
       if (!data.clientSecret || !data.publishableKey) throw new Error('respuesta incompleta');
@@ -1829,7 +1832,7 @@
 
 </script>
 <!-- TESTIMONIOS-VT:FIN -->
-<script type="module" src="/componentes/curso-individual.js?v=7"></script>
+<script type="module" src="/componentes/curso-individual.js?v=8"></script>
 <script type="module" src="/componentes/video-promocional.js?v=1"></script>
 <script type="module" src="/componentes/demo-herramienta-curso.js?v=2"></script>
 </body>
