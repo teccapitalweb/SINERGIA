@@ -101,6 +101,8 @@ const TABS = [
   { id: 'brote', t: 'Brote IA', lado: 'Brote IA', i: 'brote' },
   { id: 'certificado', t: 'Certificado', lado: 'Mi certificado', i: 'cert' }
 ];
+const CURSO_SOFTWARE = 'soluciones-nutritivas';
+const TITULO_SIMULADOR = 'Simulador de soluciones nutritivas';
 let quitarHerramienta;
 
 export function desmontarHerramientaCurso() {
@@ -111,10 +113,11 @@ export function desmontarHerramientaCurso() {
 function pestanas(c) {
   const asistente = asistenteDelCurso(c.slug);
   if (!asistente) return TABS;
+  const herramienta = c.slug === CURSO_SOFTWARE ? 'Software' : 'Herramienta';
   return [
     TABS[0],
     { id: 'clases', t: 'Curso', lado: 'Curso', i: 'clases' },
-    { id: 'herramienta', t: 'Herramienta', lado: 'Herramienta', i: 'herramienta' },
+    { id: 'herramienta', t: herramienta, lado: herramienta, i: 'herramienta' },
     { id: 'brote', t: 'Asistente', lado: asistente.nombre, i: 'brote' },
     TABS[4]
   ];
@@ -316,10 +319,11 @@ function ligar(c) {
 function accesosPractica(c) {
   const perfil = asistenteDelCurso(c.slug);
   if (!perfil) return '';
+  const software = c.slug === CURSO_SOFTWARE;
   return `<div class="mc__accesos-practica" data-tema-asistente="${perfil.tema}">
     <a class="mc__acceso-practica" href="${base(c.slug)}/herramienta">
       <span class="mc__practica-icono" aria-hidden="true">${I.herramienta}</span>
-      <span class="mc__practica-texto"><small>Herramienta</small><strong>${perfil.herramienta}</strong><span>${perfil.resumen}</span></span>
+      <span class="mc__practica-texto"><small>${software ? 'Software' : 'Herramienta'}</small><strong>${software ? TITULO_SIMULADOR : perfil.herramienta}</strong><span>${software ? 'Practica la formulación o abre la Mesa de Riego.' : perfil.resumen}</span></span>
       <span class="mc__practica-flecha" aria-hidden="true">${I.flecha}</span>
     </a>
     <a class="mc__acceso-practica" href="${base(c.slug)}/brote">
@@ -330,18 +334,37 @@ function accesosPractica(c) {
   </div>`;
 }
 
-async function vistaHerramienta(c) {
-  const host = $('#mc-view');
+async function abrirHerramienta(c, host, simulador = false) {
   const cuenta = X.E.datos.alumno.esAdmin ? undefined : X.E.usuario?.uid;
-  host.innerHTML = '<p class="mc__card mc__empty" role="status">Abriendo la herramienta…</p>';
+  const nombre = simulador ? 'el simulador' : 'la herramienta';
+  host.innerHTML = `<p class="mc__card mc__empty" role="status">Abriendo ${nombre}…</p>`;
   try {
-    const { montarHerramienta } = await import('../componentes/herramientas-agricolas.js?v=1');
-    if (host.isConnected) quitarHerramienta = montarHerramienta(host, { slug: c.slug, cuenta });
+    const montar = simulador
+      ? (await import('../componentes/simulador-soluciones.js?v=software-1')).montarSimuladorSoluciones
+      : (await import('../componentes/herramientas-agricolas.js?v=1')).montarHerramienta;
+    if (host.isConnected) quitarHerramienta = montar(host, { slug: c.slug, cuenta });
   } catch (_) {
     if (!host.isConnected) return;
-    host.innerHTML = '<div class="mc__card mc__empty"><h2>No pudimos abrir la herramienta</h2><button class="mc__btn mc__btn--l" type="button">Reintentar</button></div>';
-    host.querySelector('button').onclick = () => vistaHerramienta(c);
+    host.innerHTML = `<div class="mc__card mc__empty"><h2>No pudimos abrir ${nombre}</h2><button class="mc__btn mc__btn--l" type="button">Reintentar</button></div>`;
+    host.querySelector('button').onclick = simulador ? () => location.reload() : () => abrirHerramienta(c, host);
   }
+}
+
+function vistaHerramienta(c, seleccion) {
+  const host = $('#mc-view');
+  if (c.slug !== CURSO_SOFTWARE) return abrirHerramienta(c, host);
+
+  const ruta = `${base(c.slug)}/herramienta`;
+  const mesa = seleccion === 'mesa-riego';
+  host.innerHTML = `<section class="mc__software" aria-labelledby="mc-software-title">
+    <h1 id="mc-software-title">Software</h1>
+    <nav class="mc__subcurso mc__software-nav" aria-label="Software del curso">
+      <a href="${ruta}"${mesa ? '' : ' aria-current="page"'}>${TITULO_SIMULADOR}</a>
+      <a href="${ruta}/mesa-riego"${mesa ? ' aria-current="page"' : ''}>Mesa de Riego</a>
+    </nav>
+    <div id="mc-software-panel"></div>
+  </section>`;
+  return abrirHerramienta(c, $('#mc-software-panel'), !mesa);
 }
 
 function vistaInicio(c) {
@@ -728,7 +751,7 @@ export function pintarAula(ctx, c, partes) {
   if (sub === 'clase') return vistaClase(c, partes[3]);
   if (sub === 'clases') return vistaClases(c);
   if (sub === 'materiales') return vistaMateriales(c);
-  if (sub === 'herramienta' && conAsistente) return vistaHerramienta(c);
+  if (sub === 'herramienta' && conAsistente) return vistaHerramienta(c, partes[3]);
   if (sub === 'brote') return ctx.brote.montar($('#mc-view'), c);
   if (sub === 'certificado') return vistaCertificado(c);
   if (sub === 'cuenta') { $('#mc-view').innerHTML = ctx.vistaCuenta(c); return; }

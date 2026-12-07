@@ -267,3 +267,20 @@ details.otra summary { cursor: pointer; color: var(--azul-700); font-weight: 700
   padding-bottom: 8px;
 }
 .material-portada { width: 58px; height: 44px; object-fit: cover; border-radius: 8px; flex: none; }
+
+.mc__software > h1 {
+  margin: 0 0 .75rem;
+  font-size: clamp(1.4rem, 3.2vw, 1.85rem);
+}
+.mc__software .mc__software-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  max-width: 30rem;
+  gap: .5rem;
+}
+.mc__software .mc__software-nav a {
+  min-width: 0;
+  padding-inline: .5rem;
+  line-height: 1.25;
+  text-align: center;
+}
