@@ -110,95 +110,122 @@
     50% { transform: scale(1.05); }
   }
 
-  /* ============ HERO NUEVO ============ */
+  /* ============ PORTADA DEL CURSO ============ */
+  :root {
+    --bio-gutter: clamp(23px, 5.9vw, 28px);
+    --bio-paper: #faf7ec;
+    --bio-green: #153a27;
+    --bio-lime: #e4eb9f;
+  }
+  .bio-topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 9px;
+    min-height: 61px; padding: 7px max(var(--bio-gutter), calc((100% - 1164px) / 2));
+    color: var(--bio-green); background: var(--bio-paper); border-bottom: 1px solid #dce3cd;
+  }
+  .bio-topbar__brand {
+    min-width: 0; display: flex; align-items: center; gap: 6px; color: inherit; text-decoration: none;
+    font: 800 .81rem/1.12 'Archivo', sans-serif;
+  }
+  .bio-topbar__brand img { width: 26px; height: 26px; flex: 0 0 26px; object-fit: contain; }
+  .bio-topbar nav { display: flex; align-items: center; gap: 8px; }
+  .bio-topbar nav a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  .bio-topbar .sgi-acceso-aula { color: inherit; font-size: .78rem; font-weight: 750; text-underline-offset: 3px; }
+  .bio-topbar .bio-topbar__buy {
+    padding: 8px 12px; border-radius: 9px; color: #182b12; background: var(--bio-lime);
+    text-decoration: none; font-weight: 800; font-size: .78rem;
+  }
   .hero-nuevo {
-    padding: 40px 20px 60px;
-    background: linear-gradient(135deg, #e8f5e9 0%, #ffffff 100%);
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-nuevo::before {
-    content: "";
-    position: absolute;
-    top: -100px; right: -100px;
-    width: 400px; height: 400px;
-    background: radial-gradient(circle, rgba(46,125,50,0.15) 0%, transparent 70%);
-    border-radius: 50%;
-  }
-  .hero-badges-top { display: flex; gap: 12px; justify-content: center; margin-bottom: 32px; flex-wrap: wrap; }
-  .badge-oferta {
-    background: linear-gradient(135deg, #ff6b35, #f7931e);
-    color: white; padding: 8px 20px; border-radius: 24px;
-    font-weight: 700; font-size: 14px;
-    box-shadow: 0 4px 12px rgba(247,147,30,0.3);
-    animation: pulse 2s infinite;
-  }
-  .badge-cupos {
-    background: linear-gradient(135deg, #388e3c, #1b5e20);
-    color: white; padding: 8px 20px; border-radius: 24px;
-    font-weight: 700; font-size: 14px;
-    box-shadow: 0 4px 12px rgba(46,125,50,0.3);
+    padding: 18px var(--bio-gutter) 26px; text-align: center; color: var(--bio-paper);
+    background: radial-gradient(ellipse at 92% 0%, #31593b, transparent 62%), var(--bio-green);
   }
   .hero-container {
-    max-width: 1200px; margin: 0 auto;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
-    align-items: center; position: relative; z-index: 1;
+    max-width: 560px; margin-inline: auto; display: grid;
+    grid-template-areas: 'badges' 'video' 'content'; gap: 14px;
   }
-  .hero-titulo { font-size: 48px; font-weight: 800; line-height: 1.1; color: #1a1a1a; margin-bottom: 20px; }
-  .hero-titulo .highlight {
-    color: #2e7d32;
-    background-image: linear-gradient(180deg, transparent 70%, #e8f5e9 70%, #e8f5e9 94%, transparent 94%);
-    padding: 0 2px; border-radius: 4px;
+  .hero-badges-top {
+    grid-area: badges; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;
   }
-  .hero-subtitulo { font-size: 18px; color: #555; line-height: 1.6; margin-bottom: 32px; }
-  .hero-precio {
-    background: white; padding: 24px; border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(46,125,50,0.15);
-    border: 2px solid #e8f5e9; margin-bottom: 24px; text-align: center;
+  .hero-nuevo :is(.badge-oferta, .badge-cupos) {
+    padding: 5px 9px; border-radius: 999px; white-space: nowrap; font-size: .7rem; font-weight: 800;
   }
-  .precio-tachado { color: #999; text-decoration: line-through; font-size: 18px; margin-bottom: 4px; }
-  .precio-ahora { display: flex; justify-content: center; align-items: baseline; gap: 4px; margin-bottom: 8px; }
-  .precio-ahora .moneda { font-size: 32px; color: #2e7d32; font-weight: 600; }
-  .precio-ahora .numero { font-size: 72px; color: #2e7d32; font-weight: 900; line-height: 1; }
-  .precio-ahora .mxn { font-size: 20px; color: #999; font-weight: 600; }
-  .precio-ahorro {
-    color: #b45309; font-weight: 700; font-size: 15px;
-    background: #fff7ed; padding: 6px 12px; border-radius: 20px; display: inline-block;
-  }
-  .hero-beneficios-rapidos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 32px; }
-  .benef { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #333; font-weight: 500; }
-  .benef span {
-    width: 24px; height: 24px; background: #388e3c; color: white; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;
-  }
-  .hero-cta {
-    width: 100%; padding: 20px;
-    background: linear-gradient(135deg, #2e7d32, #1b5e20);
-    color: white; border: none; border-radius: 12px;
-    font-size: 18px; font-weight: 700; font-family: inherit; cursor: pointer;
-    display: flex; justify-content: center; align-items: center; gap: 12px;
-    box-shadow: 0 8px 24px rgba(46,125,50,0.4);
-    transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.5px;
-  }
-  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(46,125,50,0.5); }
-  .cta-flecha { font-size: 24px; transition: transform 0.2s; }
-  .hero-cta:hover .cta-flecha { transform: translateX(4px); }
-  .hero-garantia-mini { text-align: center; font-size: 13px; color: #666; margin-top: 12px; }
+  .hero-nuevo .badge-oferta { color: var(--bio-green); background: var(--bio-lime); }
+  .hero-nuevo .badge-cupos { color: var(--bio-paper); border: 1px solid #aec5a5; background: #173b2a; }
+  .hero-nuevo .hero-right { grid-area: video; min-width: 0; }
+  .hero-nuevo .hero-left { grid-area: content; min-width: 0; }
   .hero-video-wrapper {
-    width: 100%; aspect-ratio: 16/9; border-radius: 20px; overflow: hidden;
-    box-shadow: 0 20px 60px rgba(46,125,50,0.25); position: relative;
+    position: relative; aspect-ratio: 16 / 9; border: 1px solid #789580; border-radius: 15px;
+    overflow: hidden; background: #0d2519; box-shadow: 0 12px 32px -20px #0c2116;
   }
-  .hero-video-wrapper video { width: 100%; height: 100%; object-fit: cover; }
-  .hero-video-etiqueta { text-align: center; margin-top: 12px; color: #666; font-size: 14px; font-weight: 500; }
-  @media (max-width: 768px) {
-    .hero-container { grid-template-columns: 1fr; gap: 40px; }
-    .hero-titulo { font-size: 36px; }
-    .precio-ahora .numero { font-size: 56px; }
-    .hero-beneficios-rapidos { grid-template-columns: 1fr; }
+  .hero-video-wrapper video { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .hero-video-wrapper [hidden] { display: none !important; }
+  .bio-video-espera {
+    position: absolute; inset: 0; display: grid; place-items: center; padding: 10px;
+    color: var(--bio-paper); font-size: .88rem;
+  }
+  .hero-nuevo .hero-titulo {
+    max-width: 20ch; margin: 0 auto 9px; color: var(--bio-paper);
+    font-size: clamp(1.72rem, 7.1vw, 3.1rem); line-height: 1.06; letter-spacing: -.032em; text-wrap: balance;
+  }
+  .hero-titulo .highlight { color: var(--bio-lime); }
+  .hero-nuevo .hero-subtitulo {
+    max-width: 42ch; margin: 0 auto 14px; color: #e0ebdc; font-size: .94rem; line-height: 1.5; text-wrap: pretty;
+  }
+  .hero-precio {
+    display: grid; justify-items: center; gap: 5px; margin: 0 0 13px;
+    padding: 11px 12px; border: 1px solid #e0e6ce; border-top: 3px solid var(--bio-lime);
+    border-radius: 14px; color: var(--bio-green); background: var(--bio-paper); text-align: center;
+  }
+  .hero-precio .precio-tachado { color: #4f6959; text-decoration: line-through; font-size: .8rem; }
+  .hero-precio .precio-ahora { white-space: nowrap; font: 900 clamp(1.95rem, 8.8vw, 2.72rem)/1 'Archivo', sans-serif; }
+  .hero-precio .mxn { font-family: 'Inter', sans-serif; font-size: .41em; font-weight: 800; }
+  .hero-precio .precio-ahorro {
+    display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px 9px;
+    color: var(--bio-green); font-size: .78rem; font-weight: 800;
+  }
+  .hero-precio .pa-tag { padding: 3px 7px; border-radius: 999px; color: #33451d; background: #e4ebbc; white-space: nowrap; }
+  .hero-beneficios-rapidos {
+    width: fit-content; max-width: 100%; margin: 0 auto 13px; padding: 0; display: grid;
+    gap: 5px; color: #eff4e9; font-size: .84rem; list-style: none; text-align: left;
+  }
+  .hero-nuevo .benef { display: flex; align-items: flex-start; gap: 7px; line-height: 1.35; }
+  .hero-nuevo .benef span { flex: 0 0 auto; color: var(--bio-lime); font-weight: 800; }
+  .hero-nuevo .hero-cta {
+    width: 100%; min-height: 47px; padding: 10px 12px; display: flex; justify-content: center; align-items: center;
+    gap: 9px; border: 0; border-radius: 11px; color: #182b12; background: var(--bio-lime);
+    font: 850 clamp(.94rem, 4vw, 1.02rem)/1.3 'Archivo', 'Inter', sans-serif; cursor: pointer;
+  }
+  .hero-cta__label { white-space: nowrap; }
+  .hero-nuevo .cta-flecha { flex-shrink: 0; }
+  .hero-nuevo .hero-cta:hover, .bio-topbar .bio-topbar__buy:hover { background: #f0f3bc; }
+  .hero-nuevo .hero-cta:focus-visible, .hero-nuevo .bio-enlaces a:focus-visible { outline: 2px solid var(--bio-paper); outline-offset: 3px; }
+  .bio-topbar a:focus-visible { outline: 2px solid var(--bio-green); outline-offset: 2px; }
+  .hero-garantia-mini { color: #e0ebdc; margin: 7px 0 0; font-size: .75rem; line-height: 1.45; text-wrap: balance; }
+  .bio-enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; margin-top: 3px; }
+  .hero-nuevo .bio-enlaces :is(.sgi-acceso-aula, .sg-demo-hero-link) {
+    min-height: 44px; margin: 0; padding: 6px 0; border: 0; background: none; color: var(--bio-lime);
+    font-size: .84rem; font-weight: 750; text-decoration: underline; text-underline-offset: 3px;
+    display: inline-flex; align-items: center; gap: .28em;
+  }
+  .hero-nuevo [data-cierre]:empty { display: none; }
+  .hero-nuevo .cierre { margin: 7px 0 0; padding-inline: 10px; }
+  @media (max-width: 700px) {
+    .hero-nuevo .bio-enlaces .sgi-acceso-aula { display: none; }
+  }
+  @media (min-width: 900px) {
+    .hero-nuevo { padding-block: 35px 39px; text-align: left; }
+    .hero-container {
+      max-width: 1164px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+      grid-template-areas: 'badges video' 'content video'; gap: 16px clamp(24px, 4vw, 56px); align-items: start;
+    }
+    .hero-badges-top, .bio-enlaces { justify-content: flex-start; }
+    .hero-nuevo .hero-right { align-self: center; }
+    .hero-nuevo :is(.hero-titulo, .hero-subtitulo, .hero-beneficios-rapidos) { margin-inline: 0; }
+    .hero-nuevo :is(.hero-precio, .hero-cta, [data-cierre]) { max-width: 390px; }
+    .hero-garantia-mini { text-wrap: wrap; }
   }
 
   /* ============ LOGOS ============ */
-  .trusted{background:var(--crema);padding:38px 0 34px;border-bottom:1px solid var(--line);}
+  .trusted{background:var(--crema);padding:clamp(26px,5vw,38px) 0;border-bottom:1px solid var(--line);}
   .trusted-title{
     text-align:center;font-size:.78rem;font-weight:700;letter-spacing:.16em;
     text-transform:uppercase;color:var(--ink-soft);margin-bottom:24px;padding:0 20px;
@@ -216,34 +243,35 @@
     filter:grayscale(1);opacity:.65;transition:.2s;
   }
   .track img:hover{filter:none;opacity:1;}
+  @media(prefers-reduced-motion:reduce){.track{animation:none;}}
 
   /* ============ TABS NUEVAS ============ */
-  .tabs-section-nueva { padding: 60px 20px; background: white; }
+  .tabs-section-nueva { padding: clamp(38px, 6vw, 60px) var(--bio-gutter, 24px); background: #fcfaf3; }
   .tabs-container { max-width: 1000px; margin: 0 auto; }
-  .tabs-titulo { text-align: center; font-size: 36px; font-weight: 800; color: #1a1a1a; margin-bottom: 40px; }
+  .tabs-titulo { text-align: center; font-size: clamp(1.65rem, 5.4vw, 2.25rem); font-weight: 800; color: #153a27; margin-bottom: clamp(19px, 4vw, 32px); }
   .tabs-nav {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-    background: #f5f5f5; padding: 8px; border-radius: 16px; margin-bottom: 32px;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(4px, 1vw, 8px);
+    background: #edf1e7; padding: clamp(5px, 1.2vw, 8px); border: 1px solid #d9e3d2;
+    border-radius: 14px; margin-bottom: 26px;
   }
   .tab-btn {
-    background: transparent; border: none; padding: 16px 12px; border-radius: 12px; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; gap: 8px;
-    font-family: inherit; font-size: 14px; font-weight: 600; color: #666; transition: all 0.2s;
+    background: transparent; border: none; min-height: 62px; padding: 7px 2px; border-radius: 9px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    font-family: inherit; font-size: clamp(.625rem, 2.75vw, .89rem); font-weight: 750; line-height: 1.16;
+    color: #3b574a; text-align: center; transition: background-color .16s ease, color .16s ease;
   }
-  .tab-btn:hover { background: rgba(46,125,50,0.06); color: #2e7d32; }
-  .tab-btn.active { background: white; color: #2e7d32; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-  .tab-icon { font-size: 24px; }
+  .tab-btn:hover { background: #dee8da; color: #153a27; }
+  .tab-btn.active { background: #153a27; color: #fffdf4; }
+  .tab-btn:focus-visible { outline: 2px solid #285d43; outline-offset: 2px; }
+  .tab-icon { width: clamp(16px, 4.5vw, 20px); height: auto; flex: none; }
+  .tab-btn.active .tab-icon { color: #e4eb9f; }
   .tab-panel { display: none; animation: fadeIn 0.3s; }
   .tab-panel.active { display: block; }
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  @media (max-width: 768px) {
-    .tabs-nav { grid-template-columns: repeat(2, 1fr); }
-    .tab-btn { padding: 12px 8px; font-size: 12px; }
-    .tab-icon { font-size: 20px; }
-  }
+  @media (prefers-reduced-motion: reduce) { .tab-panel { animation: none; } }
 
   /* Tab: Qué aprenderás */
   .learn-grid{display:grid;gap:12px;}
@@ -413,14 +441,17 @@
   }
   .sticky-cta{
     position:fixed;left:0;right:0;bottom:0;z-index:55;
-    background:rgba(7,35,12,.97);backdrop-filter:blur(10px);
-    padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;
-    border-top:2px solid var(--acc);transition:transform .3s ease;
+    background:#faf7ec;
+    padding:8px var(--bio-gutter, 24px) calc(8px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    border-top:1px solid #d8e0ce;transition:transform .3s ease;
   }
-  .sticky-price{color:#fff;line-height:1.2;}
-  .sticky-price b{font-family:'Archivo';font-size:1.2rem;color:var(--hi);}
-  .sticky-price span{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.6);}
-  .sticky-cta .btn{padding:12px 22px;font-size:.92rem;border-radius:11px;}
+  .sticky-price{color:#153a27;line-height:1.2;}
+  .sticky-price b{font-family:'Archivo';font-size:1.17rem;white-space:nowrap;}
+  .sticky-price span{display:block;font-size:.72rem;color:#445b4d;}
+  .sticky-cta .btn{min-height:44px;padding:9px 15px;font-size:.88rem;border-radius:10px;background:#e4eb9f;color:#153a27;box-shadow:none;white-space:nowrap;}
+  .sticky-cta .btn:hover{background:#dce587;}
+  .sticky-cta .btn:focus-visible{outline:2px solid #153a27;outline-offset:2px;}
 
   /* ============ MODAL CHECKOUT EMBEBIDO ============ */
   .pay-overlay{
@@ -476,20 +507,70 @@
   /* ============ MEJORAS DE CONVERSIÓN (stats · testimonios · garantía · FAQ) ============ */
   :root{ --brand-primary:var(--base); --brand-soft:var(--crema); }
 
-  .stats-section { padding: 40px 20px; background: var(--brand-soft); }
+  .stats-section { padding: clamp(21px, 4vw, 40px) clamp(10px, 2.7vw, 24px); background: #e5eddd; }
   .stats-grid { max-width: 1100px; margin: 0 auto; display: grid;
-                grid-template-columns: repeat(4, 1fr); gap: 24px;
+                grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(4px, 2vw, 24px);
                 text-align: center; }
-  .stat-item { padding: 16px; }
-  .stat-number { font-size: 48px; font-weight: 800;
-                 color: var(--brand-primary); line-height: 1;
-                 margin-bottom: 8px; }
-  .stat-decimal { font-size: 24px; font-weight: 600; opacity: 0.7; }
-  .stat-label { font-size: 14px; color: #555; font-weight: 500;
-                text-transform: uppercase; letter-spacing: 0.5px; }
-  @media (max-width: 768px) {
-    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .stat-number { font-size: 36px; }
+  .stat-item { min-width: 0; padding-block: clamp(4px, 1.35vw, 16px); }
+  .stat-item + .stat-item { box-shadow: -1px 0 0 rgb(21 58 39 / 17%); }
+  .stat-number { font: 800 clamp(1.25rem, 5.7vw, 3rem)/1 'Archivo', sans-serif;
+                 color: #23563a; margin-bottom: 7px; white-space: nowrap;
+                 letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+  .stat-decimal { font-size: .62em; font-weight: 700; }
+  .stat-label { font-size: clamp(.625rem, 2.4vw, .875rem); color: #3b5646; font-weight: 640;
+                line-height: 1.22; text-wrap: balance; }
+
+  .bio-fermento {
+    color: #faf7ec;
+    background: radial-gradient(ellipse at 43% 100%, #28573b, transparent 68%), #153a27;
+  }
+  .bio-fermento .bio-fermento__interior {
+    display: grid; grid-template-columns: minmax(244px, 350px) minmax(0, 415px);
+    align-items: center; justify-content: center; gap: clamp(22px, 6vw, 84px);
+    width: min(100%, 1060px); margin-inline: auto; padding: 22px clamp(20px, 5vw, 58px);
+  }
+  .bio-fermento .bio-fermento__dibujo { display: block; width: 100%; height: auto; }
+  .bio-fermento .bio-fermento__titulo {
+    margin: 0; max-width: 16ch; color: #faf7ec; font-size: clamp(1.9rem, 4.5vw, 3.4rem);
+    font-weight: 800; line-height: 1.05; letter-spacing: -.04em; text-wrap: balance;
+  }
+  .bio-fermento .bio-fermento__titulo::before {
+    content: ''; display: block; width: 37px; height: 2px; margin-bottom: 15px; background: #e4eb9f;
+  }
+  .bio-fermento .bio-fermento__descripcion {
+    margin: 11px 0 0; max-width: 35ch; color: #e2ead4; font-size: clamp(.875rem, 2.1vw, 1.05rem); line-height: 1.5;
+  }
+  .bio-fermento .bio-fermento__planta {
+    transform-origin: 236px 178px; animation: bio-fermento-hojas 6s ease-in-out infinite;
+  }
+  .bio-fermento .bio-fermento__burbujas circle { animation: bio-fermento-burbujas 5s ease-in-out infinite; }
+  .bio-fermento .bio-fermento__burbujas circle:nth-child(2) { animation-delay: -.9s; }
+  .bio-fermento .bio-fermento__burbujas circle:nth-child(3) { animation-delay: -2s; }
+  .bio-fermento .bio-fermento__aire { animation: bio-fermento-aire 5s ease-in-out infinite; }
+  @keyframes bio-fermento-hojas {
+    0%, 100% { transform: rotate(-1.4deg); }
+    50% { transform: rotate(1.4deg); }
+  }
+  @keyframes bio-fermento-burbujas {
+    0%, 18% { opacity: .18; transform: translateY(7px); }
+    42% { opacity: .9; }
+    72%, 100% { opacity: 0; transform: translateY(-17px); }
+  }
+  @keyframes bio-fermento-aire {
+    0%, 100% { opacity: .3; transform: translateY(2px); }
+    55% { opacity: .9; transform: translateY(-4px); }
+  }
+  @media (max-width: 620px) {
+    .bio-fermento .bio-fermento__interior {
+      grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1px; padding: 10px 20px 26px; text-align: center;
+    }
+    .bio-fermento .bio-fermento__dibujo { width: min(100%, 260px); }
+    .bio-fermento .bio-fermento__titulo { max-width: 18ch; margin-inline: auto; }
+    .bio-fermento .bio-fermento__titulo::before { margin: 0 auto 10px; }
+    .bio-fermento .bio-fermento__descripcion { margin: 9px auto 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bio-fermento :is(.bio-fermento__planta, .bio-fermento__burbujas circle, .bio-fermento__aire) { animation: none; }
   }
 
   .testimonials-section { padding: 60px 20px; background: #f9f9f9; }
@@ -572,17 +653,11 @@
 </style>
 
 <style id="compacto-movil">
-/* ── Compacto móvil: insignias en una línea bajo el cronómetro, espacios apretados ── */
-.hero-badges-top{flex-wrap:nowrap!important;gap:8px!important;padding:0 12px!important;margin:14px auto 18px!important;max-width:100%}
-.badge-oferta,.badge-cupos{white-space:nowrap!important;font-size:clamp(.56rem,2.9vw,.84rem)!important;padding:6px clamp(8px,2.6vw,16px)!important;letter-spacing:.2px}
+/* ── Compacto móvil ── */
 .btn-whatsapp{flex-wrap:nowrap!important;justify-content:center!important;gap:10px!important;white-space:nowrap!important}
 .btn-whatsapp svg{flex-shrink:0}
 .btn-numero{white-space:nowrap!important;flex-shrink:0}
 @media (max-width:768px){
-  .hero-nuevo{padding-top:16px!important}
-  .hero-beneficios-rapidos{gap:7px!important;margin-bottom:16px!important}
-  .stats-section{padding:32px 16px!important}
-  .tabs-section-nueva{padding:38px 12px!important}
   .contacto-section{padding:42px 18px!important}
   .faq-section{padding:38px 16px!important}
   .compra-final-wow{padding:42px 16px!important}
@@ -594,17 +669,7 @@
   .btn-whatsapp svg{width:20px;height:20px}
   .btn-numero{margin-left:0!important;font-size:clamp(.74rem,3.3vw,.85rem)!important;padding:4px 10px!important}
   h2{line-height:1.22!important}
-  .hero-titulo{font-size:26px!important;line-height:1.16!important;letter-spacing:-.4px;margin-bottom:12px!important}
-  .hero-subtitulo{font-size:16px!important;line-height:1.55!important;margin-bottom:16px!important}
 }
-</style>
-<style id="ahorro-claro">
-/* Etiqueta de ahorro: una sola idea por bloque, sin cortes raros de línea */
-.precio-ahorro{display:inline-flex!important;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 14px!important;border-radius:14px!important;line-height:1.3;text-align:left;max-width:100%}
-.precio-ahorro .pa-main{white-space:nowrap;font-weight:800}
-.precio-ahorro .pa-tag{white-space:nowrap;padding:3px 10px;border-radius:999px;background:currentColor;font-size:13px;font-weight:800;letter-spacing:.02em}
-.precio-ahorro .pa-tag>i{font-style:normal;color:#fff}
-.precio-ahorro .pa-extra{font-size:13.5px;font-weight:600;opacity:.92}
 </style>
 <link rel="stylesheet" href="/componentes/curso-individual.css?v=6">
 <link rel="stylesheet" href="/componentes/acceso-curso.css">
@@ -616,65 +681,70 @@
 <body data-curso-individual="biofertilizantes">
 
 <!-- ============ HERO ============ -->
-<!-- ============ HERO NUEVO ============ -->
-<section class="hero-nuevo">
-    <div data-cierre></div>
-<div class="hero-badges-top">
-    <span class="badge-oferta">&#128293; OFERTA POR LANZAMIENTO</span>
-    <span class="badge-cupos">&#9889; Solo quedan 10 cupos</span>
-  </div>
-
+<header class="bio-topbar">
+  <a class="bio-topbar__brand" href="/">
+    <img src="/img/logo-sinergia-256.png" alt="" width="26" height="26">
+    <span>Sinergia Agrícola</span>
+  </a>
+  <nav aria-label="Acceso al curso">
+    <a href="/campus/?curso=biofertilizantes#/curso/biofertilizantes" class="sgi-acceso-aula">Mi aula</a>
+    <a href="#inscribete" class="bio-topbar__buy js-buy">Inscribirme</a>
+  </nav>
+</header>
+<section class="hero-nuevo" aria-labelledby="biofertilizantes-title">
   <div class="hero-container">
-    <div class="hero-left">
-      <a href="/campus/?curso=biofertilizantes#/curso/biofertilizantes" class="ya-compre sgi-acceso-aula">Ya compré · Entrar a mi curso</a>
-      <h1 class="hero-titulo">
-        Elabora <span class="highlight">biofertilizantes rentables</span> desde tu casa
-      </h1>
-      <p class="hero-subtitulo">
-        Aprende con el <b>Ing. Agr. Jos&eacute; &Aacute;ngel de la Cruz Hern&aacute;ndez</b> a
-        producir biofertilizantes de calidad y reducir tu dependencia qu&iacute;mica.
-      </p>
-
-      <div class="hero-precio">
-        <div class="precio-tachado">Antes $<span data-precio="antes">1,050</span> MXN</div>
-        <div class="precio-ahora">
-          <span class="moneda">$</span>
-          <span class="numero" data-precio="numero">550</span>
-          <span class="mxn">MXN</span>
-        </div>
-        <div class="precio-ahorro"><span class="pa-main">&#127881; Ahorras $<span data-precio="ahorras">500</span> pesos</span><span class="pa-tag"><i><span data-precio="descuento">48</span>% OFF</i></span></div>
-      </div>
-
-      <aside data-sgi-regalo-card aria-label="Promoción de Riego" hidden></aside>
-      <div class="hero-beneficios-rapidos">
-        <div class="benef"><span>&#10003;</span> Acceso inmediato al aula</div>
-        <div class="benef"><span>&#10003;</span> Videos on-demand para siempre</div>
-        <div class="benef"><span>&#10003;</span> Certificado con QR verificable</div>
-      </div>
-
-      <button class="hero-cta js-buy">
-        INSCRIBIRME AHORA POR $<span data-precio="numero">550</span>
-        <span class="cta-flecha">&rarr;</span>
-      </button>
-
-      <div class="hero-garantia-mini">
-        &#128737;&#65039; Garant&iacute;a de satisfacci&oacute;n 7 d&iacute;as &middot; Pago seguro con Stripe
-      </div>
-      <a class="sg-demo-hero-link" href="#herramienta">Probar herramienta</a>
+    <div class="hero-badges-top">
+      <span class="badge-oferta">Oferta por lanzamiento</span>
+      <span class="badge-cupos">Solo quedan 10 cupos</span>
     </div>
 
     <div class="hero-right">
       <div class="hero-video-wrapper" data-sgi-video-promo>
-        <video id="video-biofertilizantes" poster="https://vz-158cdd56-161.b-cdn.net/a308bed6-5a22-4483-9775-ca7a084e0217/thumbnail.jpg"
-               controls autoplay muted loop playsinline preload="metadata">
+        <video id="video-biofertilizantes" aria-label="Video promocional del curso" poster="https://vz-158cdd56-161.b-cdn.net/a308bed6-5a22-4483-9775-ca7a084e0217/thumbnail.jpg"
+               controls autoplay muted loop playsinline preload="metadata" hidden>
           <source src="https://vz-158cdd56-161.b-cdn.net/a308bed6-5a22-4483-9775-ca7a084e0217/play_720p.mp4" type="video/mp4">
           <source src="assets/video-hero.mp4" type="video/mp4">
         </video>
         <button id="soundBtn" class="sgi-video-sonido" type="button" aria-controls="video-biofertilizantes" hidden>Activar sonido</button>
+        <div class="bio-video-espera" data-sgi-video-espera>
+          <small role="status">Cargando el video promocional…</small>
+        </div>
       </div>
-      <div class="hero-video-etiqueta">
-        &#128249; Preview del curso
+    </div>
+
+    <div class="hero-left">
+      <h1 id="biofertilizantes-title" class="hero-titulo">Elabora <span class="highlight">biofertilizantes rentables</span></h1>
+      <p class="hero-subtitulo">Aprende a producirlos en casa con el <b>Ing. Agr. José Ángel de la Cruz Hernández</b>.</p>
+
+      <div class="hero-precio">
+        <div class="precio-tachado">Antes $<span data-precio="antes">1,050</span> MXN</div>
+        <div class="precio-ahora">
+          $<span class="numero" data-precio="numero">550</span> <small class="mxn">MXN</small>
+        </div>
+        <div class="precio-ahorro">
+          <span>Ahorras $<span data-precio="ahorras">500</span></span>
+          <span class="pa-tag"><span data-precio="descuento">48</span>% OFF</span>
+        </div>
       </div>
+
+      <aside data-sgi-regalo-card aria-label="Promoción de Riego" hidden></aside>
+      <ul class="hero-beneficios-rapidos">
+        <li class="benef"><span aria-hidden="true">&#10003;</span> Acceso inmediato al aula</li>
+        <li class="benef"><span aria-hidden="true">&#10003;</span> Videos a tu ritmo para siempre</li>
+        <li class="benef"><span aria-hidden="true">&#10003;</span> Certificado con QR verificable</li>
+      </ul>
+
+      <button class="hero-cta js-buy" type="button">
+        <span class="hero-cta__label">Inscribirme por $<span data-precio="numero">550</span></span>
+        <span class="cta-flecha" aria-hidden="true">&rarr;</span>
+      </button>
+
+      <p class="hero-garantia-mini">Pago seguro con Stripe · Garantía de 7 días</p>
+      <div class="bio-enlaces">
+        <a href="/campus/?curso=biofertilizantes#/curso/biofertilizantes" class="ya-compre sgi-acceso-aula">Ya compré · Entrar a mi curso</a>
+        <a class="sg-demo-hero-link" href="#herramienta">Ver Bitácora de Aplicación <span aria-hidden="true">↓</span></a>
+      </div>
+      <div data-cierre></div>
     </div>
   </div>
 </section>
@@ -745,26 +815,92 @@
   </div>
 </section>
 
+<section class="bio-fermento" aria-labelledby="bio-fermento-titulo">
+  <div class="bio-fermento__interior">
+    <svg class="bio-fermento__dibujo" viewBox="0 0 336 218" width="336" height="218" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="bio-fermento-halo">
+          <stop stop-color="#d6e9a1" stop-opacity=".21"/>
+          <stop offset="1" stop-color="#d6e9a1" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="bio-fermento-liquido" x2="0" y2="1">
+          <stop stop-color="#96bd5e" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#96bd5e" stop-opacity=".14"/>
+        </linearGradient>
+        <clipPath id="bio-fermento-recipiente">
+          <path d="M91 101h110l-5 68a16 16 0 0 1-16 15h-68a16 16 0 0 1-16-15Z"/>
+        </clipPath>
+      </defs>
+      <ellipse cx="168" cy="102" rx="130" ry="105" fill="url(#bio-fermento-halo)"/>
+      <path d="M65 91a104 104 0 0 1 201-28m14 46a104 104 0 0 1-12 53m-191-5a104 104 0 0 1-12-38"
+        fill="none" stroke="#e4eb9f" stroke-opacity=".24" stroke-linecap="round" stroke-dasharray="1 6"/>
+      <g stroke="#e4eb9f" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".72">
+        <path d="M69 58v10m-5-5h10m212 8v8m-4-4h8M208 36v8m-4-4h8"/>
+      </g>
+      <g class="bio-fermento__planta" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M232 181c-5-29 3-62 16-86m-14 52c12-13 21-18 35-21m-34 14c-5-8-10-13-19-17"
+          fill="none" stroke="#faf7ec" stroke-width="2.8"/>
+        <path d="M242 111c-4-18 10-35 25-40 4 17-7 34-25 40Z"
+          fill="#63854f" stroke="#faf7ec" stroke-width="2.7"/>
+        <path d="M240 140c9-18 22-24 43-23-5 16-21 24-43 23Z"
+          fill="#53784a" stroke="#faf7ec" stroke-width="2.7"/>
+        <path d="M231 137c-17-4-28-17-27-29 16 1 26 13 27 29Z"
+          fill="#3b654a" stroke="#faf7ec" stroke-width="2.7"/>
+        <path d="M246 105c7-7 11-14 15-23m-17 55c11-4 21-9 27-13m-43 10-16-18"
+          fill="none" stroke="#e4eb9f" stroke-width="1.35"/>
+      </g>
+      <path d="M91 101h110l-5 68a16 16 0 0 1-16 15h-68a16 16 0 0 1-16-15Z" fill="#153a27"/>
+      <g clip-path="url(#bio-fermento-recipiente)">
+        <path d="M88 132c13-3 24-3 35 0s23 3 35 0 25-3 44 2l-2 54H89Z"
+          fill="url(#bio-fermento-liquido)" stroke="#e4eb9f" stroke-width="1.2" stroke-opacity=".8"/>
+        <g class="bio-fermento__burbujas" fill="none" stroke="#e4eb9f" stroke-width="1.55">
+          <circle cx="118" cy="157" r="3.2"/>
+          <circle cx="171" cy="160" r="3.7"/>
+          <circle cx="181" cy="143" r="2.3"/>
+        </g>
+      </g>
+      <g fill="none" stroke="#faf7ec" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M91 101h110l-5 68a16 16 0 0 1-16 15h-68a16 16 0 0 1-16-15Z" stroke-width="3.5"/>
+        <rect x="84" y="90" width="124" height="11" rx="5.5" fill="#254e36" stroke-width="3.5"/>
+        <path d="M132 90V73a6 6 0 0 1 6-6h10a6 6 0 0 1 6 6v3a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4v-5"
+          stroke-width="3.3"/>
+        <path d="M105 110l2 26m8 40h17m36 0h10m-59-86v11m13-11v11m13-11v11m13-11v11m13-11v11"
+          stroke-width="1.5" stroke-opacity=".66"/>
+        <path d="M145 164c-10-4-14-13-13-21 9 1 16 5 19 14m-6 7c3-11 10-17 20-18-1 11-8 18-20 18Zm0 0-3 6"
+          stroke="#e4eb9f" stroke-width="1.9"/>
+      </g>
+      <g class="bio-fermento__aire" fill="none" stroke="#e4eb9f" stroke-width="2.05" stroke-linecap="round">
+        <path d="M173 62c8-4-2-7 4-12m6 13c7-3 6-7 5-10"/>
+      </g>
+      <path d="M75 194h35m9 0h125m9 0h14" fill="none" stroke="#d0e6bc" stroke-opacity=".42" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h2 id="bio-fermento-titulo" class="bio-fermento__titulo">Del fermento al cultivo</h2>
+      <p class="bio-fermento__descripcion">Conoce cuándo usar biol, bocashi y composta en tus cultivos.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ TABS NUEVAS ============ -->
 <section class="tabs-section-nueva">
   <div class="tabs-container">
     <h2 class="tabs-titulo">Todo sobre este curso</h2>
 
-    <div class="tabs-nav">
-      <button class="tab-btn active" data-tab="ponente">
-        <span class="tab-icon">&#128104;&#8205;&#127979;</span>
+    <div class="tabs-nav" aria-label="Contenido del curso" role="group">
+      <button type="button" class="tab-btn active" data-tab="ponente" aria-controls="tab-ponente" aria-pressed="true">
+        <svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20v-1.25A4.75 4.75 0 0 1 9.75 14h4.5A4.75 4.75 0 0 1 19 18.75V20"/></svg>
         <span class="tab-label">Ponente</span>
       </button>
-      <button class="tab-btn" data-tab="aprenderas">
-        <span class="tab-icon">&#127919;</span>
+      <button type="button" class="tab-btn" data-tab="aprenderas" aria-controls="tab-aprenderas" aria-pressed="false">
+        <svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 9 9.5-5 9.5 5L12 14zM6.5 11.2v4.6c2.8 2.8 8.2 2.8 11 0v-4.6M21.5 9v6"/></svg>
         <span class="tab-label">Qu&eacute; aprender&aacute;s</span>
       </button>
-      <button class="tab-btn" data-tab="incluye">
-        <span class="tab-icon">&#127873;</span>
+      <button type="button" class="tab-btn" data-tab="incluye" aria-controls="tab-incluye" aria-pressed="false">
+        <svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="4" rx="1"/><path d="M5 8.5v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9M9.5 12.5h5"/></svg>
         <span class="tab-label">Qu&eacute; incluye</span>
       </button>
-      <button class="tab-btn" data-tab="temario">
-        <span class="tab-icon">&#128218;</span>
+      <button type="button" class="tab-btn" data-tab="temario" aria-controls="tab-temario" aria-pressed="false">
+        <svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg>
         <span class="tab-label">Temario</span>
       </button>
     </div>
@@ -1301,9 +1437,11 @@
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.tab;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
       document.getElementById(`tab-${target}`).classList.add('active');
     });
   });
