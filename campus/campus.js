@@ -10,7 +10,7 @@ import {
   signInWithCustomToken, signOut, updatePassword, setPersistence, browserLocalPersistence
 } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
 
-import { pintarAula, pintarSinCompra, pintarAvatar, abrirVisor, cerrarVisor, confeti, recomendarCursos, mostrarPreciosRecomendados, desmontarHerramientaCurso } from './aula.js?v=instalar-perfil-1';
+import { pintarAula, pintarSinCompra, pintarAvatar, abrirVisor, cerrarVisor, confeti, recomendarCursos, mostrarPreciosRecomendados, desmontarHerramientaCurso } from './aula.js?v=software-1';
 import { API_SINERGIA, CURSO_RIEGO, landingCurso, portadaCurso, portadaPublica } from '../componentes/cursos-individuales-config.js?v=2';
 import { crearBrote, tieneBrote } from './brote.js?v=asistentes-1';
 
@@ -91,6 +91,7 @@ const esVista = (c, id) => c.progreso.completadas.includes(id);
 onAuthStateChanged(auth, async (u) => {
   brote.cambiarCuenta(u?.uid || null);
   if (E.usuario && E.usuario.uid !== u?.uid) {
+    desmontarHerramientaCurso();
     ++revisionDatos;
     E.datos = null;
     E.error = null;
@@ -126,6 +127,7 @@ async function cargarDatos() {
 }
 
 async function canjearEnlace(t, slug) {
+  desmontarHerramientaCurso();
   $app.innerHTML = '<div class="splash"><img src="/img/logo-sinergia-256.png" alt="" width="64" height="64"><span>Abriendo tu acceso…</span></div>';
   history.replaceState(null, '', location.pathname + '#/');
   try {
