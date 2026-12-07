@@ -23,11 +23,50 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<!--
-  === FACEBOOK PIXEL ===
-  Pega aquí el snippet del Pixel cuando Britney tenga el ID:
-  fbq('init','TU_PIXEL_ID'); fbq('track','PageView');
--->
+<!-- Meta Pixel -->
+<script>
+  (function () {
+    var pixelId = '1213631444331231';
+    var iniciado = false;
+    var autorizado = false;
+
+    function actualizarConsentimiento() {
+      var permitido = window.sinergiaCookies?.consentimiento()?.publicidadBiofertilizantes === true;
+      if (permitido === autorizado) return;
+      autorizado = permitido;
+
+      if (!permitido) {
+        window.fbq('consent', 'revoke');
+        return;
+      }
+
+      if (iniciado) {
+        window.fbq('consent', 'grant');
+        return;
+      }
+
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window,document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('consent', 'grant');
+      window.fbq('set', 'autoConfig', false, pixelId);
+      window.fbq('init', pixelId);
+      window.fbq('trackSingle', pixelId, 'PageView');
+      iniciado = true;
+    }
+
+    document.addEventListener('DOMContentLoaded', actualizarConsentimiento, { once: true });
+    window.addEventListener('sinergia:cookies', actualizarConsentimiento);
+    window.addEventListener('storage', function (event) {
+      if (event.key === 'sinergia_cookies') actualizarConsentimiento();
+    });
+  })();
+</script>
 
 <style>
   :root{
@@ -572,7 +611,7 @@
 <link rel="stylesheet" href="/componentes/video-promocional.css?v=1">
 <link rel="stylesheet" href="/componentes/demo-herramienta-curso.css?v=1">
 <link rel="stylesheet" href="/componentes/herramientas-agricolas.css?v=1">
-<script src="/cookies.js?v=cursos-2" defer></script>
+<script src="/cookies.js?v=meta-biofertilizantes-1" defer></script>
 </head>
 <body data-curso-individual="biofertilizantes">
 
@@ -1250,10 +1289,10 @@
     a.href = '#';
     a.addEventListener('click', function(ev){
       ev.preventDefault();
-      // El 550 es el respaldo: si precios.json no cargó, el píxel sigue
-      // reportando el valor correcto en vez de undefined.
-      var valorPixel = (window.Precios && Precios.precio()) || 550;
-      if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', {value: valorPixel, currency:'MXN'});
+      if (window.sinergiaCookies?.consentimiento()?.publicidadBiofertilizantes === true && typeof window.fbq === 'function') {
+        var valorPixel = (window.Precios && Precios.precio()) || 550;
+        window.fbq('track', 'InitiateCheckout', {value: valorPixel, currency:'MXN'});
+      }
       openEmbeddedCheckout();
     });
   });
