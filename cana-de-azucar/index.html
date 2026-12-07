@@ -72,72 +72,8 @@
     50%{box-shadow:0 6px 0 #04170a, 0 16px 44px -4px rgba(27,94,32,.85);}
   }
 
-  /* ============ HERO ============ */
-  .hero{
-    background:
-      radial-gradient(90% 90% at 100% 0%, rgba(46,125,50,.32), transparent 55%),
-      linear-gradient(170deg, #17501c 0%, var(--base-osc) 45%, var(--base-negro) 100%);
-    color:#fff;text-align:center;
-    padding:38px 0 46px;position:relative;overflow:hidden;
-  }
-  .live-pill{
-    display:inline-flex;align-items:center;gap:8px;
-    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
-    padding:7px 16px;border-radius:100px;font-size:.8rem;font-weight:700;
-    letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px;
-  }
-  .live-dot{width:8px;height:8px;border-radius:50%;background:#ff3b3b;animation:blink 1.4s infinite;}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-  .hero h1{
-    font-size:clamp(2rem,7.5vw,3.6rem);font-weight:900;text-transform:uppercase;
-    max-width:18ch;margin:0 auto 10px;
-  }
-  .hero h1 em{color:var(--hi);font-style:normal;}
-  .hero-sub{
-    color:rgba(255,255,255,.85);font-size:clamp(.98rem,3vw,1.12rem);
-    max-width:46ch;margin:0 auto 22px;line-height:1.55;
-  }
-  .hero-sub b{color:#fff;}
-
-  .hero-icon{
-    width:132px;height:132px;margin:0 auto 24px;border-radius:50%;
-    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
-  }
-
-  /* Countdown */
-  .count-label{
-    font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--hi);font-weight:700;margin-bottom:10px;
-  }
-  .countdown{
-    display:flex;justify-content:center;gap:10px;margin-bottom:26px;
-  }
-  .count-box{
-    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
-    border-radius:12px;padding:10px 0;width:70px;
-  }
-  .count-box b{font-family:'Archivo';font-size:1.7rem;font-weight:800;display:block;}
-  .count-box span{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);}
-
-  .hero-price-row{
-    display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:8px;
-  }
-  .hero-price{
-    font-family:'Archivo';font-weight:900;font-size:clamp(2.4rem,9vw,3.4rem);color:var(--hi);
-  }
-  .hero-price small{font-size:.38em;font-weight:700;color:rgba(255,255,255,.7);vertical-align:middle;}
-  .cupo-tag{
-    background:var(--acc);color:#fff;font-weight:800;font-size:.78rem;
-    padding:8px 14px;border-radius:8px;text-transform:uppercase;letter-spacing:.05em;
-    transform:rotate(2deg);border:1px solid rgba(255,255,255,.25);
-  }
-  .hero-note{font-size:.82rem;color:rgba(255,255,255,.6);margin-top:14px;}
-
   /* ============ LOGOS ============ */
-  .trusted{background:var(--crema);padding:38px 0 34px;border-bottom:1px solid var(--line);}
+  .trusted{background:var(--crema);padding:clamp(26px,5vw,38px) 0;border-bottom:1px solid var(--line);}
   .trusted-title{
     text-align:center;font-size:.78rem;font-weight:700;letter-spacing:.16em;
     text-transform:uppercase;color:var(--ink-soft);margin-bottom:24px;padding:0 20px;
@@ -155,33 +91,33 @@
     filter:grayscale(1);opacity:.65;transition:.2s;
   }
   .track img:hover{filter:none;opacity:1;}
+  @media(prefers-reduced-motion:reduce){.track{animation:none;}}
 
   /* ============ TABS ============ */
-  .tabs-section{padding:56px 0 30px;}
-  .tabs-head{text-align:center;margin-bottom:30px;}
-  .tabs-head h2{font-size:clamp(1.5rem,5vw,2.2rem);color:var(--base-negro);font-weight:800;}
+  .tabs-section{padding:clamp(38px,6vw,60px) 0 30px;background:#fdfbf4;}
+  .tabs-section .wrap{padding-inline:var(--cana-gutter,24px);}
+  .tabs-head{text-align:center;margin-bottom:clamp(19px,4vw,32px);}
+  .tabs-head h2{font-size:clamp(1.65rem,5.4vw,2.25rem);color:var(--cana-ink,#243a25);font-weight:800;}
   .tabbar{
-    display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;
-    border-bottom:2px solid var(--line);margin-bottom:30px;
-    scrollbar-width:none;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,1vw,8px);
+    margin-bottom:26px;padding:clamp(5px,1.2vw,8px);border:1px solid #dce1cd;border-radius:14px;
+    background:#eef0e4;
   }
-  .tabbar::-webkit-scrollbar{display:none;}
   .tab-btn{
-    background:none;border:none;cursor:pointer;
-    font-family:'Archivo';font-weight:700;font-size:.98rem;color:var(--ink-soft);
-    padding:14px 18px;white-space:nowrap;position:relative;flex-shrink:0;
-    transition:color .2s;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    min-height:62px;padding:7px 2px;border:0;border-radius:9px;background:transparent;cursor:pointer;
+    color:#435440;font:750 clamp(.625rem,2.75vw,.89rem)/1.16 'Inter',sans-serif;
+    text-align:center;transition:background-color .16s ease,color .16s ease;
   }
-  .tab-btn::after{
-    content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;
-    background:var(--acc);border-radius:3px 3px 0 0;
-    transform:scaleX(0);transition:transform .25s ease;
-  }
-  .tab-btn.active{color:var(--base-negro);}
-  .tab-btn.active::after{transform:scaleX(1);}
+  .tab-btn:hover{background:#e4e8d7;color:var(--cana-ink,#243a25);}
+  .tab-btn.active{background:var(--cana-ink,#243a25);color:var(--cana-paper,#fbf6e9);}
+  .tab-btn:focus-visible{outline:2px solid #516944;outline-offset:2px;}
+  .tab-icon{width:clamp(16px,4.5vw,20px);height:auto;flex:none;}
+  .tab-btn.active .tab-icon{color:var(--cana-action,#f3d288);}
   .tab-panel{display:none;animation:fadeUp .35s ease;}
   .tab-panel.active{display:block;}
   @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  @media(prefers-reduced-motion:reduce){.tab-panel{animation:none;}}
 
   /* Tab: Qué aprenderás */
   .learn-grid{display:grid;gap:12px;}
@@ -288,14 +224,16 @@
   }
   .sticky-cta{
     position:fixed;left:0;right:0;bottom:0;z-index:55;
-    background:rgba(5,27,8,.97);backdrop-filter:blur(10px);
-    padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;
-    border-top:2px solid var(--acc);transition:transform .3s ease;
+    background:var(--cana-paper,#fbf6e9);
+    padding:8px var(--cana-gutter,24px) calc(8px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    border-top:1px solid #dfdfc9;transition:transform .3s ease;
   }
-  .sticky-price{color:#fff;line-height:1.2;}
-  .sticky-price b{font-family:'Archivo';font-size:1.2rem;color:var(--hi);}
-  .sticky-price span{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.6);}
-  .sticky-cta .btn{padding:12px 22px;font-size:.92rem;border-radius:11px;}
+  .sticky-price{color:var(--cana-ink,#243a25);line-height:1.2;}
+  .sticky-price b{font-family:'Archivo';font-size:1.17rem;white-space:nowrap;}
+  .sticky-price span{display:block;font-size:.72rem;color:#4e5c45;}
+  .sticky-cta .btn{min-height:44px;padding:9px 15px;font-size:.88rem;border-radius:10px;background:var(--cana-action,#f3d288);color:var(--cana-ink,#243a25);box-shadow:none;white-space:nowrap;}
+  .sticky-cta .btn:hover{background:#f5db9b;}
 
   /* ============ MODAL CHECKOUT EMBEBIDO ============ */
   .pay-overlay{
@@ -347,26 +285,70 @@
     .inc-grid{grid-template-columns:1fr 1fr;}
     .buy-card{padding:52px 60px;}
     .learn-grid{grid-template-columns:1fr 1fr;}
-    .tabbar{justify-content:center;}
   }
 
   /* ============ MEJORAS DE CONVERSIÓN (stats · testimonios · garantía · FAQ) ============ */
   :root{ --brand-primary:var(--base); --brand-soft:var(--crema); }
 
-  .stats-section { padding: 40px 20px; background: var(--brand-soft); }
+  .stats-section { padding: clamp(21px,4vw,40px) clamp(10px,2.7vw,24px); background: #e9eddd; }
   .stats-grid { max-width: 1100px; margin: 0 auto; display: grid;
-                grid-template-columns: repeat(4, 1fr); gap: 24px;
+                grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(4px,2vw,24px);
                 text-align: center; }
-  .stat-item { padding: 16px; }
-  .stat-number { font-size: 48px; font-weight: 800;
-                 color: var(--brand-primary); line-height: 1;
-                 margin-bottom: 8px; }
-  .stat-decimal { font-size: 24px; font-weight: 600; opacity: 0.7; }
-  .stat-label { font-size: 14px; color: #555; font-weight: 500;
-                text-transform: uppercase; letter-spacing: 0.5px; }
-  @media (max-width: 768px) {
-    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .stat-number { font-size: 36px; }
+  .stat-item { min-width: 0; padding-block: clamp(4px,1.35vw,16px); }
+  .stat-item + .stat-item { box-shadow: -1px 0 0 rgb(36 58 37 / 17%); }
+  .stat-number { font: 800 clamp(1.25rem,5.7vw,3rem)/1 'Archivo',sans-serif;
+                 color:#345133;margin-bottom:7px;white-space:nowrap;
+                 letter-spacing:-.035em;font-variant-numeric:tabular-nums; }
+  .stat-decimal { font-size:.62em;font-weight:700; }
+  .stat-label { font-size:clamp(.625rem,2.4vw,.875rem);color:#435440;font-weight:640;
+                line-height:1.22;text-wrap:balance; }
+
+  .cana-cultivo {
+    color: #fbf6e9;
+    background: radial-gradient(ellipse at 42% 100%, #3e532e, transparent 66%), #243a25;
+  }
+  .cana-cultivo .cana-cultivo__interior {
+    display: grid; grid-template-columns: minmax(240px, 350px) minmax(0, 414px);
+    align-items: center; justify-content: center; gap: clamp(22px, 5vw, 78px);
+    width: min(100%, 1060px); margin-inline: auto; padding: 20px clamp(20px, 5vw, 58px);
+  }
+  .cana-cultivo .cana-cultivo__ilustracion { display: block; width: 100%; height: auto; }
+  .cana-cultivo .cana-cultivo__titulo {
+    margin: 0; max-width: 15ch; color: #fbf6e9; font-size: clamp(1.9rem, 4.3vw, 3.4rem);
+    font-weight: 800; line-height: 1.04; letter-spacing: -.04em; text-wrap: balance;
+  }
+  .cana-cultivo .cana-cultivo__titulo::before {
+    content: ''; display: block; width: 36px; height: 2px; margin-bottom: 14px; background: #f3d288;
+  }
+  .cana-cultivo .cana-cultivo__descripcion {
+    margin: 12px 0 0; max-width: 35ch; color: #f1e8ce; font-size: clamp(.875rem, 2vw, 1.06rem); line-height: 1.5;
+  }
+  .cana-cultivo .cana-cultivo__hojas {
+    animation: cana-cultivo-hojas 7s ease-in-out infinite;
+  }
+  .cana-cultivo .cana-cultivo__hojas--izquierda { transform-origin: 110px 104px; animation-delay: -.72s; }
+  .cana-cultivo .cana-cultivo__hojas--central { transform-origin: 165px 84px; }
+  .cana-cultivo .cana-cultivo__hojas--derecha { transform-origin: 224px 104px; animation-delay: -.35s; }
+  .cana-cultivo .cana-cultivo__brisa { animation: cana-cultivo-brisa 7s ease-in-out infinite; }
+  @keyframes cana-cultivo-hojas {
+    0%, 100% { transform: rotate(-1.2deg); }
+    55% { transform: rotate(2.4deg); }
+  }
+  @keyframes cana-cultivo-brisa {
+    0%, 100% { opacity: .34; transform: translateX(-2px); }
+    57% { opacity: .88; transform: translateX(3px); }
+  }
+  @media (max-width: 620px) {
+    .cana-cultivo .cana-cultivo__interior {
+      grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 2px; padding: 10px 20px 25px; text-align: center;
+    }
+    .cana-cultivo .cana-cultivo__ilustracion { width: min(100%, 262px); }
+    .cana-cultivo .cana-cultivo__titulo { max-width: 19ch; margin-inline: auto; }
+    .cana-cultivo .cana-cultivo__titulo::before { margin: 0 auto 10px; }
+    .cana-cultivo .cana-cultivo__descripcion { margin: 9px auto 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cana-cultivo :is(.cana-cultivo__hojas, .cana-cultivo__brisa) { animation: none; }
   }
 
   .testimonials-section { padding: 60px 20px; background: #f9f9f9; }
@@ -437,8 +419,6 @@
 /* ── Compacto móvil ── */
 .faq-whatsapp-btn{white-space:nowrap!important;justify-content:center}
 @media (max-width:768px){
-  .stats-section{padding:32px 16px!important}
-  .tabs-section{padding:38px 12px!important}
   .faq-section{padding:38px 16px!important}
   .buy{padding:42px 16px!important}
   .faq-item{margin-bottom:10px!important}
@@ -449,36 +429,100 @@
 </style>
 
 <style id="hero-n2">
-/* ── Hero reorganizado (estilo gallinas, compacto) ── */
-.hero .wrap{max-width:1080px}
-.hero h1{text-transform:none!important;font-size:clamp(1.6rem,6.6vw,2.5rem)!important;line-height:1.14!important;letter-spacing:-.4px!important;max-width:none!important;margin:0 0 10px!important;text-align:left}
-.hero-sub{text-align:left;margin:0 0 14px!important;max-width:none;font-size:clamp(.95rem,4vw,1.05rem)!important;line-height:1.5!important}
-.hn2-badges{display:flex;flex-wrap:nowrap;gap:8px;justify-content:center;margin:12px auto 18px;padding:0 12px}
-.hn2-b1,.hn2-b2{white-space:nowrap;font-weight:800;border-radius:24px;font-size:clamp(.56rem,2.9vw,.84rem);padding:6px clamp(8px,2.6vw,16px);letter-spacing:.2px}
-.hn2-b1{background:linear-gradient(135deg,#ff6b35,#f7931e);color:#fff;box-shadow:0 4px 12px rgba(247,147,30,.3)}
-.hn2-b2{background:linear-gradient(135deg,#ffc93c,#f0b830);color:#5c4500}
-.hn2-grid{display:grid;gap:26px;align-items:center;text-align:left;max-width:640px;margin:0 auto}
-@media(min-width:960px){.hn2-grid{grid-template-columns:1.05fr .95fr;max-width:1040px}}
-.hn2-precio{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:12px 0 10px}
-.hn2-monto{font-size:clamp(1.8rem,6.4vw,2.3rem);font-weight:800;color:#ffc93c;line-height:1}
-.hn2-monto small{font-size:.45em;font-weight:700;color:rgba(255,255,255,.8)}
-.hn2-tag{font-size:.8rem;color:rgba(255,255,255,.85);font-weight:600}
-.hn2-benefs{display:grid;gap:5px;margin:0 0 14px;font-size:.88rem;color:rgba(255,255,255,.92)}
-.hn2-benefs div{display:flex;gap:8px;align-items:flex-start;line-height:1.35}
-.hn2-benefs span{color:#8fd694;font-weight:800;flex-shrink:0}
-.hn2-cta{display:inline-flex;align-items:center;justify-content:center!important;width:100%;max-width:460px;white-space:nowrap;font-size:clamp(.78rem,3.5vw,1rem)!important;text-align:center}
-.hero-note{text-align:left;margin-top:10px;font-size:.78rem!important}
-.hn2-ya{display:inline-block;margin-top:10px;font-size:.88rem;font-weight:700;color:#cde8cf;text-decoration:underline;text-underline-offset:3px}
-.hn2-video{border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14);background:#0b1f0e;position:relative}
-.hn2-video video{display:block;width:100%;height:auto}
-.hn2-video video[hidden]{display:none!important}
-.hn2-ph{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,.75);background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(0,0,0,.25))}
-.hn2-ph svg{opacity:.8}
-.hn2-ph b{font-size:.92rem;letter-spacing:.3px}
-.hn2-ph small{font-size:.74rem;opacity:.75}
-.hn2-etiqueta{text-align:center;margin-top:9px;font-size:.82rem;color:rgba(255,255,255,.75);font-weight:600}
-@media(max-width:768px){
-  .hero{padding:20px 0 32px!important}
+:root {
+  --cana-gutter: clamp(23px, 5.9vw, 28px);
+  --cana-ink: #243a25;
+  --cana-paper: #fbf6e9;
+  --cana-action: #f3d288;
+}
+.cana-topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 9px;
+  min-height: 61px; padding: 7px max(var(--cana-gutter), calc((100% - 1164px) / 2));
+  color: var(--cana-ink); background: var(--cana-paper); border-bottom: 1px solid #e7deca;
+}
+.cana-topbar__brand {
+  display: flex; align-items: center; gap: 6px; min-width: 0; text-decoration: none; color: inherit;
+  font: 800 .81rem/1.12 'Archivo', 'Inter', sans-serif;
+}
+.cana-topbar__brand img { width: 26px; height: 26px; flex: 0 0 26px; object-fit: contain; }
+.cana-topbar nav { display: flex; align-items: center; gap: 8px; }
+.cana-topbar nav a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.cana-topbar .sgi-acceso-aula { color: inherit; font-size: .78rem; font-weight: 750; text-underline-offset: 3px; }
+.cana-topbar__buy {
+  padding: 8px 12px; border-radius: 9px; color: #35270f; background: var(--cana-action);
+  text-decoration: none; font-size: .78rem; font-weight: 800;
+}
+.hero {
+  padding: 18px var(--cana-gutter) 26px; color: var(--cana-paper); text-align: center;
+  background: radial-gradient(ellipse at 91% 0%, #566041, transparent 66%), var(--cana-ink);
+}
+.hn2-grid { max-width: 560px; margin-inline: auto; display: grid; grid-template-areas: 'badges' 'video' 'content'; gap: 14px; }
+.hn2-badges { grid-area: badges; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.hero :is(.hn2-b1, .hn2-b2) { padding: 5px 9px; border-radius: 999px; white-space: nowrap; font-size: .7rem; font-weight: 800; }
+.hero .hn2-b1 { color: #35270f; background: var(--cana-action); }
+.hero .hn2-b2 { color: var(--cana-paper); border: 1px solid #aeb79e; background: #304531; }
+.hn2-right { grid-area: video; min-width: 0; }
+.hn2-left { grid-area: content; min-width: 0; }
+.hn2-video {
+  position: relative; aspect-ratio: 16 / 9; border: 1px solid #899777; border-radius: 15px;
+  overflow: hidden; background: #17271a; box-shadow: 0 12px 32px -20px #0e1f13;
+}
+.hn2-video video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.hn2-video [hidden] { display: none !important; }
+.hn2-ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 10px; color: var(--cana-paper); font-size: .88rem; }
+.hero h1 {
+  max-width: 20ch; margin: 0 auto 9px; color: var(--cana-paper);
+  font-size: clamp(1.72rem, 7.1vw, 3.1rem); line-height: 1.06; letter-spacing: -.032em; text-wrap: balance;
+}
+.hero h1 em { color: var(--cana-action); font-style: normal; }
+.hero .hero-sub {
+  max-width: 42ch; margin: 0 auto 14px; color: #edf0e4; font-size: .94rem; line-height: 1.5; text-wrap: pretty;
+}
+.hn2-precio {
+  display: grid; justify-items: center; gap: 6px; margin: 0 0 13px; padding: 11px 12px;
+  border: 1px solid #e7deca; border-top: 3px solid var(--cana-action); border-radius: 14px;
+  color: var(--cana-ink); background: var(--cana-paper); text-align: center;
+}
+.hn2-monto { white-space: nowrap; font: 900 clamp(1.95rem, 8.8vw, 2.72rem)/1 'Archivo', sans-serif; }
+.hn2-monto small { font-family: 'Inter', sans-serif; font-size: .41em; font-weight: 800; }
+.hn2-tag { color: #465944; font-size: .77rem; font-weight: 650; }
+.hn2-benefs {
+  width: fit-content; max-width: 100%; margin: 0 auto 13px; padding: 0; display: grid;
+  gap: 5px; color: #eff3e7; font-size: .84rem; list-style: none; text-align: left;
+}
+.hn2-benefs li { display: flex; align-items: flex-start; gap: 7px; line-height: 1.35; }
+.hn2-benefs span { flex: 0 0 auto; color: var(--cana-action); font-weight: 800; }
+.hero .hn2-cta {
+  width: 100%; min-height: 47px; padding: 10px 12px; display: flex; justify-content: center; align-items: center; gap: 9px;
+  border-radius: 11px; color: #35270f; background: var(--cana-action); text-decoration: none;
+  font: 850 clamp(.94rem, 4vw, 1.02rem)/1.3 'Archivo', 'Inter', sans-serif;
+}
+.hn2-cta__label { white-space: nowrap; }
+.hero .hn2-cta:hover, .cana-topbar__buy:hover { background: #f8dfaa; }
+.hero .hero-note { color: #e6eddf; margin: 7px 0 0; font-size: .75rem; line-height: 1.45; text-wrap: balance; }
+.cana-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; margin-top: 3px; }
+.hero .cana-links :is(.sgi-acceso-aula, .sg-demo-hero-link) {
+  display: inline-flex; align-items: center; gap: .28em; min-height: 44px; margin: 0; padding: 6px 0;
+  border: 0; color: var(--cana-action); background: none;
+  font-size: .84rem; font-weight: 750; text-decoration: underline; text-underline-offset: 3px;
+}
+.cana-topbar a:focus-visible, .hero .hn2-cta:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.hero .hn2-cta:focus-visible { outline-color: var(--cana-paper); }
+.hero [data-cierre]:empty { display: none; }
+.hero .cierre { margin: 7px 0 0; padding-inline: 10px; }
+@media (max-width: 700px) {
+  .hero .cana-links .sgi-acceso-aula { display: none; }
+}
+@media (min-width: 900px) {
+  .hero { padding-block: 35px 39px; text-align: left; }
+  .hn2-grid {
+    max-width: 1164px; grid-template-areas: 'badges video' 'content video';
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 16px clamp(24px, 4vw, 56px); align-items: start;
+  }
+  .hn2-right { align-self: center; }
+  .hn2-badges, .cana-links { justify-content: flex-start; }
+  .hero :is(h1, .hero-sub, .hn2-benefs) { margin-inline: 0; }
+  .hero :is(.hn2-precio, .hn2-cta, [data-cierre]) { max-width: 390px; }
 }
 </style>
 <style id="paleta-sinergia">
@@ -501,25 +545,8 @@
 }
 
 /* Color y superficies. El layout se define en los estilos anteriores. */
-.hero {
-  background: radial-gradient(ellipse at 84% 4%, var(--halo), transparent 65%),
-    linear-gradient(155deg, var(--base-osc), var(--base-negro) 74%);
-}
-.hero h1 em, .hn2-monto, .buy-price, .sticky-price b { color: var(--precio-tinta); }
-.hero-sub, .hn2-tag, .hn2-etiqueta { color: rgb(255 255 255 / 84%); }
-.hero-note, .sticky-price span, footer .legal { color: rgb(255 255 255 / 72%); }
-.hn2-benefs span, .hn2-ya { color: var(--cta-superficie); }
-
-.hn2-b1 {
-  color: #423313;
-  background: #f2deb3;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 35%);
-}
-.hn2-b2 {
-  color: #f8f3e7;
-  background: rgb(255 255 255 / 8%);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%);
-}
+.buy-price { color: var(--precio-tinta); }
+footer .legal { color: rgb(255 255 255 / 72%); }
 .btn-fire {
   background: var(--cta-superficie);
   color: var(--cta-tinta);
@@ -535,22 +562,7 @@
   .btn-fire.pulse { animation: none; }
 }
 
-.hn2-video {
-  background: var(--base-negro);
-  border-color: rgb(255 255 255 / 21%);
-  box-shadow: 0 14px 30px rgb(0 0 0 / 20%);
-}
-.hn2-ph {
-  background: radial-gradient(ellipse at 50% 32%, var(--halo), transparent 72%),
-    repeating-linear-gradient(135deg, transparent 0 11px, rgb(255 255 255 / 3%) 11px 12px),
-    var(--base-negro);
-  color: rgb(255 255 255 / 88%);
-}
-.hn2-ph svg { color: var(--cta-superficie); opacity: 1; }
-
 .stat-label, .section-subtitle, .faq-answer, .faq-more p { color: var(--ink-soft); }
-.tab-btn.active, .tab-btn:hover { color: var(--base); }
-.tab-btn.active::after { background: var(--base); }
 .learn-item { box-shadow: inset 0 0 0 1px var(--line); }
 .mod, .inc-card, .faq-item { border-color: var(--line); }
 .mod[open], .faq-item[open] { border-color: var(--base); }
@@ -567,7 +579,6 @@
 .buy-card { background: linear-gradient(150deg, var(--base-osc), var(--base-negro)); }
 .buy-card::before { background: radial-gradient(ellipse at 85% 8%, var(--halo), transparent 60%); }
 .buy-tag { background: var(--precio-tinta); color: var(--base-negro); }
-.sticky-cta { background: var(--base-negro); border-top-color: var(--acc); }
 .pay-close:hover { background: var(--cta-superficie); }
 section.vt[data-testimonios] {
   --vt-bg: var(--crema) !important;
@@ -576,6 +587,7 @@ section.vt[data-testimonios] {
 }
 body :is(a, button, summary):focus-visible { outline: 2px solid var(--base); outline-offset: 3px; }
 :is(.hero, .buy-card, .sticky-cta, footer) :is(a, button):focus-visible { outline-color: var(--precio-tinta); }
+.sticky-cta .btn:focus-visible { outline-color: var(--cana-ink,#243a25); }
 </style>
 <link rel="stylesheet" href="/componentes/curso-individual.css?v=6">
 <link rel="stylesheet" href="/componentes/acceso-curso.css">
@@ -587,57 +599,64 @@ body :is(a, button, summary):focus-visible { outline: 2px solid var(--base); out
 <body data-curso-individual="cana-de-azucar">
 
 <!-- ============ HERO ============ -->
-<header class="hero">
-  <div class="wrap">
-    <div data-cierre></div>
+<header class="cana-topbar">
+  <a class="cana-topbar__brand" href="/">
+    <img src="/img/logo-sinergia-256.png" alt="" width="26" height="26">
+    <span>Sinergia Agrícola</span>
+  </a>
+  <nav aria-label="Acceso al curso">
+    <a href="/campus/?curso=cana-de-azucar#/curso/cana-de-azucar" class="sgi-acceso-aula">Mi aula</a>
+    <a href="#inscribete" class="cana-topbar__buy js-buy">Inscribirme</a>
+  </nav>
+</header>
+<section class="hero" aria-labelledby="cana-title">
+  <div class="hn2-grid" id="hn2-grid">
     <div class="hn2-badges">
-      <span class="hn2-b1">&#128293; OFERTA POR LANZAMIENTO</span>
-      <span class="hn2-b2">&#9889; Cupo limitado</span>
+      <span class="hn2-b1">Oferta por lanzamiento</span>
+      <span class="hn2-b2">Cupo limitado</span>
     </div>
 
-    <div class="hn2-grid" id="hn2-grid">
-      <div class="hn2-left">
+    <div class="hn2-right">
+      <div class="hn2-video" data-sgi-video-promo>
+        <video id="hn2-vid" aria-label="Video promocional del curso" poster="https://vz-158cdd56-161.b-cdn.net/2c899d76-b7ed-4223-9119-ab69c6b957fa/thumbnail.jpg"
+               controls autoplay muted loop playsinline preload="metadata" hidden>
+          <source src="https://vz-158cdd56-161.b-cdn.net/2c899d76-b7ed-4223-9119-ab69c6b957fa/play_720p.mp4" type="video/mp4">
+        </video>
+        <button id="soundBtn" class="sgi-video-sonido" type="button" aria-controls="hn2-vid" hidden>Activar sonido</button>
+        <div class="hn2-ph" data-sgi-video-espera>
+          <small role="status">Cargando el video promocional…</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="hn2-left">
+      <h1 id="cana-title">Producción rentable de <em>caña de azúcar</em></h1>
+      <p class="hero-sub">Aprende a mejorar el rendimiento con el <b>M.A. Ing. Agr. Luis Alfredo Díaz Urízar</b>.</p>
+
+      <div class="hn2-precio">
+        <span class="hn2-monto">$<span data-precio="numero">550</span> <small>MXN</small></span>
+        <span class="hn2-tag">Pago único · Acceso inmediato</span>
+      </div>
+
+      <aside data-sgi-regalo-card aria-label="Promoción de Riego" hidden></aside>
+      <ul class="hn2-benefs">
+        <li><span aria-hidden="true">&#10003;</span> 5 módulos pregrabados, a tu ritmo</li>
+        <li><span aria-hidden="true">&#10003;</span> Reconocimiento con QR y folio</li>
+        <li><span aria-hidden="true">&#10003;</span> Material técnico descargable</li>
+      </ul>
+
+      <a class="hn2-cta js-buy" href="#inscribete">
+        <span class="hn2-cta__label">Inscribirme por $<span data-precio="numero">550</span></span><span aria-hidden="true">&rarr;</span>
+      </a>
+      <p class="hero-note">Pago seguro con Stripe · Garantía de 7 días</p>
+      <div class="cana-links">
         <a href="/campus/?curso=cana-de-azucar#/curso/cana-de-azucar" class="hn2-ya sgi-acceso-aula">Ya compré · Entrar a mi curso</a>
-        <h1>Domina la producci&oacute;n rentable de <em>ca&ntilde;a de az&uacute;car</em></h1>
-        <p class="hero-sub">Aprende con el <b>M.A. Ing. Agr. Luis Alfredo D&iacute;az Ur&iacute;zar</b> (30+ a&ntilde;os de experiencia) a aumentar toneladas por hect&aacute;rea.</p>
-
-        <div class="hn2-precio">
-          <span class="hn2-monto">$<span data-precio="numero">550</span> <small>MXN</small></span>
-          <span class="hn2-tag">Pago &uacute;nico &middot; Acceso inmediato</span>
-        </div>
-
-        <aside data-sgi-regalo-card aria-label="Promoción de Riego" hidden></aside>
-        <div class="hn2-benefs">
-          <div><span>&#10003;</span> 5 m&oacute;dulos pregrabados, a tu ritmo</div>
-          <div><span>&#10003;</span> Reconocimiento con QR y folio v&aacute;lido</div>
-          <div><span>&#10003;</span> Material t&eacute;cnico descargable</div>
-        </div>
-
-        <a class="btn btn-fire pulse js-buy hn2-cta" href="#" rel="noopener">
-          <span>INSCRIBIRME AHORA POR&nbsp;$<span data-precio="numero">550</span>&nbsp;&rarr;</span>
-        </a>
-        <p class="hero-note">&#128737;&#65039; Garant&iacute;a de 7 d&iacute;as &middot; Pago seguro con Stripe</p>
-        <a class="sg-demo-hero-link" href="#herramienta">Probar herramienta</a>
+        <a class="sg-demo-hero-link" href="#herramienta">Ver Planificador de Zafra <span aria-hidden="true">↓</span></a>
       </div>
-
-      <div class="hn2-right">
-        <div class="hn2-video" data-sgi-video-promo>
-          <video id="hn2-vid" poster="https://vz-158cdd56-161.b-cdn.net/2c899d76-b7ed-4223-9119-ab69c6b957fa/thumbnail.jpg"
-                 controls autoplay muted loop playsinline preload="metadata" hidden>
-            <source src="https://vz-158cdd56-161.b-cdn.net/2c899d76-b7ed-4223-9119-ab69c6b957fa/play_720p.mp4" type="video/mp4">
-          </video>
-          <button id="soundBtn" class="sgi-video-sonido" type="button" aria-controls="hn2-vid" hidden>Activar sonido</button>
-          <div class="hn2-ph" data-sgi-video-espera>
-            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            <b>Video del curso</b>
-            <small>Cargando la vista previa&hellip;</small>
-          </div>
-        </div>
-        <div class="hn2-etiqueta">&#128249; Preview del curso</div>
-      </div>
+      <div data-cierre></div>
     </div>
   </div>
-</header>
+</section>
 
 <!-- ============ EMPRESAS QUE CONFÍAN ============ -->
 <section class="trusted">
@@ -705,6 +724,68 @@ body :is(a, button, summary):focus-visible { outline: 2px solid var(--base); out
   </div>
 </section>
 
+<section class="cana-cultivo" aria-labelledby="cana-cultivo-titulo">
+  <div class="cana-cultivo__interior">
+    <svg class="cana-cultivo__ilustracion" viewBox="0 0 352 228" width="352" height="228" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="cana-cultivo-halo">
+          <stop stop-color="#f3d288" stop-opacity=".23"/>
+          <stop offset="1" stop-color="#f3d288" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="cana-cultivo-tallo" x2="1" y2="0">
+          <stop stop-color="#977748"/>
+          <stop offset=".51" stop-color="#c79b5e"/>
+          <stop offset="1" stop-color="#748448"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="175" cy="107" rx="141" ry="99" fill="url(#cana-cultivo-halo)"/>
+      <path d="M74 116a102 102 0 0 1 204-1m-197 41a103 103 0 0 1-5-17m195 7a103 103 0 0 1-8 21"
+        fill="none" stroke="#f3d288" stroke-width="1.15" stroke-opacity=".26" stroke-linecap="round" stroke-dasharray="1 6"/>
+      <g class="cana-cultivo__brisa" fill="none" stroke="#f3d288" stroke-width="1.65" stroke-linecap="round">
+        <path d="M55 118c9-6 20-7 33-5m-38 14c8-4 14-4 24-3m180-74c11-7 25-7 35-3m-18 8c8-3 17-3 24-1"/>
+      </g>
+      <g fill="url(#cana-cultivo-tallo)" stroke="#fbf6e9" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M125 184c-2-27-9-54-20-79-3-6 9-11 12-5 13 27 19 54 20 83Z"/>
+        <path d="M185 184c5-30 15-58 30-84 3-5 15 0 12 5-15 25-24 51-29 80Z"/>
+        <path d="M157 186c0-39 0-74 1-108 0-6 17-6 17 0 0 34 0 70 1 108Z"/>
+        <path d="M114 126c3 0 7-1 11-4m-5 24c4 0 7-1 12-4m-8 24c4 0 7-1 12-4m66-36c3 3 7 4 12 4m-21 19c3 3 7 3 12 4m-18 19c3 2 6 3 12 4m-41-72c5 4 12 4 17 0m-17 25c5 4 12 4 17 0m-17 26c5 4 12 4 17 0"
+          fill="none" stroke-width="2.4"/>
+      </g>
+      <g fill="none" stroke="#f3d288" stroke-width="1.2" stroke-linecap="round" stroke-opacity=".85">
+        <path d="M163 113v9m0 18v9m0 17v12m52-56 6-12m-11 26-4 11m-8 16 3-8m-84-24 3 9m2 13 3 8"/>
+      </g>
+      <g class="cana-cultivo__hojas cana-cultivo__hojas--izquierda" stroke="#fbf6e9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M113 104C93 86 74 81 52 89c23 4 34 25 53 23l8-8Z" fill="#657f49" stroke-width="2.5"/>
+        <path d="M111 102C103 83 86 70 74 65c10 15 13 38 31 44l6-7Z" fill="#769050" stroke-width="2.5"/>
+        <path d="M105 108C93 102 80 94 67 91m37 12c-8-12-16-22-23-28"
+          fill="none" stroke="#f3d288" stroke-width="1.15"/>
+      </g>
+      <g class="cana-cultivo__hojas cana-cultivo__hojas--derecha" stroke="#fbf6e9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M218 102c25-18 48-19 71-10-20 1-41 23-61 18l-10-8Z" fill="#6a8550" stroke-width="2.5"/>
+        <path d="M222 105c13-22 28-34 45-37-16 13-18 32-37 44l-8-7Z" fill="#7a914f" stroke-width="2.5"/>
+        <path d="M230 105c16-10 30-13 45-13m-46 14c10-11 22-24 32-31"
+          fill="none" stroke="#f3d288" stroke-width="1.15"/>
+      </g>
+      <g class="cana-cultivo__hojas cana-cultivo__hojas--central" stroke="#fbf6e9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M162 81c-15-22-38-30-59-28 19 6 34 32 55 36l4-8Z" fill="#688548" stroke-width="2.7"/>
+        <path d="M161 82c-9-16-9-34 4-45 10 15 11 30 4 44l-8 1Z" fill="#8b9e57" stroke-width="2.7"/>
+        <path d="M163 80c14-25 36-35 63-30-19 6-31 29-56 37l-7-7Z" fill="#7e9551" stroke-width="2.7"/>
+        <path d="M159 84c-13-9-25-19-40-25m46 20c3-12 3-22 1-32m3 36c14-12 29-22 46-29"
+          fill="none" stroke="#f3d288" stroke-width="1.25"/>
+      </g>
+      <g fill="none" stroke="#f3d288" stroke-linecap="round">
+        <path d="M66 187c26-15 61-10 89 1m60-4c22-6 45-9 68-4m-206 24c37-16 110-16 180-7m-154 14c34-8 75-13 132-7"
+          stroke-width="1.85" stroke-opacity=".74"/>
+        <path d="M75 178l7 3m191 15 10 3" stroke-width="1.45" stroke-opacity=".53"/>
+      </g>
+    </svg>
+    <div>
+      <h2 id="cana-cultivo-titulo" class="cana-cultivo__titulo">Del surco a la zafra</h2>
+      <p class="cana-cultivo__descripcion">Estima el rendimiento de tu cañaveral y el costo por tonelada.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ TABS ============ -->
 <section class="tabs-section">
   <div class="wrap">
@@ -712,11 +793,23 @@ body :is(a, button, summary):focus-visible { outline: 2px solid var(--base); out
       <h2>Todo sobre el curso</h2>
     </div>
 
-    <div class="tabbar" role="tablist">
-      <button class="tab-btn active" data-tab="ponente" role="tab">Ponente</button>
-      <button class="tab-btn" data-tab="aprenderas" role="tab">Qué aprenderás</button>
-      <button class="tab-btn" data-tab="incluye" role="tab">Qué incluye</button>
-      <button class="tab-btn" data-tab="temario" role="tab">Temario</button>
+    <div class="tabbar" role="group" aria-label="Contenido del curso">
+      <button type="button" class="tab-btn active" data-tab="ponente" aria-controls="tab-ponente" aria-pressed="true">
+        <svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20v-1.25A4.75 4.75 0 0 1 9.75 14h4.5A4.75 4.75 0 0 1 19 18.75V20"/></svg>
+        <span>Ponente</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="aprenderas" aria-controls="tab-aprenderas" aria-pressed="false">
+        <svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 9 9.5-5 9.5 5L12 14zM6.5 11.2v4.6c2.8 2.8 8.2 2.8 11 0v-4.6M21.5 9v6"/></svg>
+        <span>Qué aprenderás</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="incluye" aria-controls="tab-incluye" aria-pressed="false">
+        <svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="4" rx="1"/><path d="M5 8.5v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9M9.5 12.5h5"/></svg>
+        <span>Qué incluye</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="temario" aria-controls="tab-temario" aria-pressed="false">
+        <svg class="tab-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg>
+        <span>Temario</span>
+      </button>
     </div>
 
     <!-- TAB: QUÉ APRENDERÁS -->
@@ -1167,9 +1260,11 @@ body :is(a, button, summary):focus-visible { outline: 2px solid var(--base); out
   var panels = document.querySelectorAll('.tab-panel');
   tabBtns.forEach(function(btn){
     btn.addEventListener('click', function(){
-      tabBtns.forEach(function(b){b.classList.remove('active');});
+      tabBtns.forEach(function(b){
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
       panels.forEach(function(p){p.classList.remove('active');});
-      btn.classList.add('active');
       document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
     });
   });
