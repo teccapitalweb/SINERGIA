@@ -125,6 +125,31 @@
   .hab-topbar a:focus-visible,.hab-cta:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
   .hab-cta:focus-visible{outline-color:var(--hab-paper);}
   .hero-note{margin:7px 0 0;color:#f3eee3;font-size:.75rem;line-height:1.45;}
+  .hero .sg-demo-hero-link{color:var(--hab-action);}
+  .hero .sg-demo-hero-link:focus-visible{outline:2px solid currentColor;outline-offset:2px;}
+  .sg-demo-card.sg-demo-card--habanero{
+    --sg-demo-accent:var(--hab-ink);
+    --sg-demo-surface:var(--hab-paper);
+    --sg-demo-text:var(--hab-ink);
+    --sg-demo-muted:var(--ink-soft);
+    --sg-demo-edge:#ebdcc8;
+    width:min(calc(100% - 2 * var(--hab-gutter)),62rem);
+  }
+  .sg-demo-card--habanero .sg-demo-card__sample figcaption{
+    background:#133d33f2;
+  }
+  .sg-demo-card--habanero [data-habanero-icono-flotante]{
+    position:absolute;inset-block-start:.7rem;inset-inline-end:.7rem;z-index:1;
+  }
+  body[data-curso-individual="habanero"] .sg-demo-dialog{
+    --sg-demo-accent:var(--hab-ink);
+    background:#fffaf3;color:var(--hab-ink);border-color:#ebdcc8;
+  }
+  body[data-curso-individual="habanero"] .sg-demo-dialog::backdrop{background:#0a2822c9;}
+  body[data-curso-individual="habanero"] .sg-demo-dialog__bar{border-color:#ebdcc8;}
+  body[data-curso-individual="habanero"] .sg-demo-dialog :is(.sg-demo-dialog__close,.sg-demo-dialog__time){
+    color:var(--hab-ink);
+  }
   @media (min-width:900px){
     .hero{padding-block:35px 39px;text-align:left;}
     .hab-grid{
@@ -428,6 +453,8 @@
 <link rel="stylesheet" href="/componentes/lanzamiento-cursos.css?v=20261207">
 <link rel="stylesheet" href="/componentes/acceso-curso.css">
 <link rel="stylesheet" href="/componentes/video-promocional.css?v=1">
+<link rel="stylesheet" href="/componentes/demo-herramienta-curso.css?v=1">
+<link rel="stylesheet" href="/componentes/herramientas-agricolas.css?v=3">
 <script src="/cookies.js?v=cursos-1" defer></script>
 </head>
 <body data-curso-individual="habanero">
@@ -480,6 +507,7 @@
         <span class="hab-cta__texto">Inscribirme por $<span data-precio="numero">550</span></span><span aria-hidden="true">&rarr;</span>
       </a>
       <p class="hero-note">Pago seguro con tarjeta vía Stripe</p>
+      <a class="sg-demo-hero-link" href="#herramienta">Ver Mesa de Habanero <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
@@ -761,6 +789,30 @@
       <span class="stars">★★★★★</span>
       <span class="rating-text">4.8/5 basado en 847 reseñas verificadas</span>
     </div>
+  </div>
+</section>
+
+<section class="sg-demo-card sg-demo-card--habanero" id="herramienta" data-sg-demo aria-labelledby="sg-demo-title">
+  <div class="sg-demo-card__copy">
+    <p class="sg-demo-card__tag">Incluida en el curso</p>
+    <h2 id="sg-demo-title">Mesa de Habanero</h2>
+    <p class="sg-demo-card__description">Estima cuántos kilos puedes vender, cuántas cajas necesitas y cuánto te queda después de cubrir tus costos.</p>
+  </div>
+  <figure class="sg-demo-card__sample">
+    <img src="/campus/portadas/habanero.webp" alt="" width="1040" height="585" loading="lazy" decoding="async">
+    <div data-habanero-icono-flotante hidden></div>
+    <figcaption>
+      <span>Ejemplo por cosecha</span>
+      <strong>720 kg vendibles</strong>
+      <span>800 kg con 10 % de merma</span>
+    </figcaption>
+  </figure>
+  <div class="sg-demo-card__actions">
+    <button type="button" class="sg-demo-card__button" data-sg-demo-abrir
+            aria-haspopup="dialog" aria-controls="sg-demo-dialog" aria-describedby="sg-demo-terms" disabled>
+      Probar gratis <span aria-hidden="true">→</span>
+    </button>
+    <small id="sg-demo-terms">3 min de prueba · Sin registro</small>
   </div>
 </section>
 
@@ -1098,5 +1150,6 @@
 
 <script type="module" src="/componentes/curso-individual.js?v=8"></script>
 <script type="module" src="/componentes/video-promocional.js?v=1"></script>
+<script type="module" src="/componentes/demo-herramienta-curso.js?v=4"></script>
 </body>
 </html>

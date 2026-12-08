@@ -44,6 +44,16 @@
   --sa-surface: #faf0f5;
 }
 
+.sa[data-tema="habanero"] {
+  --sa-hero: #133d33;
+  --sa-accent: #ffbf89;
+  --sa-key: #9b451b;
+  --sa-ink: #22342a;
+  --sa-dim: #556357;
+  --sa-line: #ebdac6;
+  --sa-surface: #fff6e9;
+}
+
 .sa *, .sa *::before, .sa *::after { box-sizing: border-box; }
 .sa [hidden] { display: none !important; }
 .sa :is(p, h2, h3, dl, dd, ul) { margin: 0; }
