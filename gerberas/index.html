@@ -166,9 +166,6 @@
   .sg-demo-card--gerberas .sg-demo-card__sample figcaption {
     max-width: min(14rem, calc(100% - 1.5rem)); background: #36162bf2;
   }
-  .sg-demo-card--gerberas [data-gerberas-icono-flotante] {
-    position: absolute; inset-block-start: .7rem; inset-inline-end: .7rem; z-index: 1;
-  }
   body[data-curso-individual="gerberas"] .sg-demo-dialog {
     --sg-demo-accent: #782148;
     background: #fff8fb; color: #36162b; border-color: #ebd2df;
@@ -738,36 +735,11 @@
     .stat-label { font-size: clamp(.625rem, 2.8vw, .75rem); line-height: 1.25; letter-spacing: 0; text-transform: none; text-wrap: balance; }
   }
 
-  .testimonials-section { padding: 60px 20px; background: #f9f9f9; }
-  .testimonials-wrapper { max-width: 1200px; margin: 0 auto; }
   .section-title { text-align: center; font-size: 32px; font-weight: 700;
                    color: var(--brand-primary); margin-bottom: 12px; }
   .section-subtitle { text-align: center; font-size: 16px; color: #666;
                       margin-bottom: 40px; }
-  .testimonials-grid { display: grid;
-                       grid-template-columns: repeat(3, 1fr); gap: 24px;
-                       margin-bottom: 32px; }
-  .testimonial-card { background: white; padding: 24px; border-radius: 12px;
-                      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-                      display: flex; gap: 16px; align-items: flex-start; }
-  .testimonial-avatar { width: 56px; height: 56px; border-radius: 50%;
-                        display: flex; align-items: center;
-                        justify-content: center; color: white;
-                        font-weight: 700; font-size: 18px; flex-shrink: 0; }
-  .testimonial-content { flex: 1; }
-  .testimonial-stars { color: #f5a623; font-size: 14px; margin-bottom: 8px;
-                       letter-spacing: 2px; }
-  .testimonial-text { font-size: 15px; line-height: 1.6; color: #333;
-                      margin-bottom: 12px; font-style: italic; }
-  .testimonial-author strong { display: block; font-size: 14px; color: #222; }
-  .testimonial-author span { font-size: 13px; color: #777; }
-  .testimonial-stars-row { text-align: center; padding-top: 20px;
-                           border-top: 1px solid #e0e0e0; }
-  .testimonial-stars-row .stars { color: #f5a623; font-size: 20px;
-                                  letter-spacing: 3px; margin-right: 12px; }
-  .rating-text { font-size: 14px; color: #666; }
   @media (max-width: 768px) {
-    .testimonials-grid { grid-template-columns: 1fr; }
     .section-title { font-size: 26px; }
   }
 
@@ -823,6 +795,8 @@
 <link rel="stylesheet" href="/componentes/demo-herramienta-curso.css?v=1">
 <link rel="stylesheet" href="/componentes/herramientas-agricolas.css?v=2">
 <script src="/cookies.js?v=cursos-1" defer></script>
+<link rel="stylesheet" href="/componentes/testimonios-carrusel.css?v=1">
+<link rel="stylesheet" href="/componentes/presentacion-cultivos.css?v=1">
 </head>
 <body data-curso-individual="gerberas">
 
@@ -952,6 +926,13 @@
       <div class="stat-number">+32</div>
       <div class="stat-label">Cursos impartidos</div>
     </div>
+  </div>
+</section>
+
+<section class="sg-course-intro sg-course-intro--gerberas" aria-labelledby="sg-course-intro-title">
+  <div class="sg-course-intro__layout">
+    <img class="sg-course-intro__icon" src="assets/icono-curso.webp" alt="" width="512" height="467" loading="lazy" decoding="async">
+    <h2 id="sg-course-intro-title">Planifica tu cultivo de gerberas, <strong>del vivero a la venta</strong>.</h2>
   </div>
 </section>
 
@@ -1120,6 +1101,17 @@
   </div>
 </section>
 
+<section class="vt sg-course-reviews" id="resenas" data-testimonios="biofertilizantes" aria-labelledby="sg-course-reviews-title" hidden>
+  <div class="vt__head">
+    <h2 id="sg-course-reviews-title">Opiniones sobre Sinergia Agrícola</h2>
+    <p>Recomendaciones de alumnos de distintos cursos, compartidas en Facebook.</p>
+  </div>
+  <div class="vt__controls">
+    <button class="vt__toggle" type="button" hidden>Detener movimiento</button>
+  </div>
+  <div class="vt__rows"></div>
+</section>
+
 <section class="sg-demo-card sg-demo-card--gerberas" id="herramienta" data-sg-demo aria-labelledby="sg-demo-title">
   <div class="sg-demo-card__copy">
     <p class="sg-demo-card__tag">Incluida en el curso</p>
@@ -1128,7 +1120,6 @@
   </div>
   <figure class="sg-demo-card__sample">
     <img src="/campus/portadas/gerberas.webp" alt="" width="1040" height="585" loading="lazy" decoding="async">
-    <div data-gerberas-icono-flotante hidden></div>
     <figcaption>
       <span>Ejemplo semanal</span>
       <strong>360 tallos vendibles</strong>
@@ -1440,5 +1431,6 @@
 <script type="module" src="/componentes/curso-individual.js?v=8"></script>
 <script type="module" src="/componentes/video-promocional.js?v=1"></script>
 <script type="module" src="/componentes/demo-herramienta-curso.js?v=3"></script>
+<script defer src="/componentes/testimonios-carrusel.js?v=1"></script>
 </body>
 </html>

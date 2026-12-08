@@ -138,9 +138,6 @@
   .sg-demo-card--habanero .sg-demo-card__sample figcaption{
     background:#133d33f2;
   }
-  .sg-demo-card--habanero [data-habanero-icono-flotante]{
-    position:absolute;inset-block-start:.7rem;inset-inline-end:.7rem;z-index:1;
-  }
   body[data-curso-individual="habanero"] .sg-demo-dialog{
     --sg-demo-accent:var(--hab-ink);
     background:#fffaf3;color:var(--hab-ink);border-color:#ebdcc8;
@@ -387,36 +384,11 @@
     font-weight:700;text-wrap:balance;overflow-wrap:anywhere;
   }
 
-  .testimonials-section { padding: 60px 20px; background: #f9f9f9; }
-  .testimonials-wrapper { max-width: 1200px; margin: 0 auto; }
   .section-title { text-align: center; font-size: 32px; font-weight: 700;
                    color: var(--brand-primary); margin-bottom: 12px; }
   .section-subtitle { text-align: center; font-size: 16px; color: #666;
                       margin-bottom: 40px; }
-  .testimonials-grid { display: grid;
-                       grid-template-columns: repeat(3, 1fr); gap: 24px;
-                       margin-bottom: 32px; }
-  .testimonial-card { background: white; padding: 24px; border-radius: 12px;
-                      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-                      display: flex; gap: 16px; align-items: flex-start; }
-  .testimonial-avatar { width: 56px; height: 56px; border-radius: 50%;
-                        display: flex; align-items: center;
-                        justify-content: center; color: white;
-                        font-weight: 700; font-size: 18px; flex-shrink: 0; }
-  .testimonial-content { flex: 1; }
-  .testimonial-stars { color: #f5a623; font-size: 14px; margin-bottom: 8px;
-                       letter-spacing: 2px; }
-  .testimonial-text { font-size: 15px; line-height: 1.6; color: #333;
-                      margin-bottom: 12px; font-style: italic; }
-  .testimonial-author strong { display: block; font-size: 14px; color: #222; }
-  .testimonial-author span { font-size: 13px; color: #777; }
-  .testimonial-stars-row { text-align: center; padding-top: 20px;
-                           border-top: 1px solid #e0e0e0; }
-  .testimonial-stars-row .stars { color: #f5a623; font-size: 20px;
-                                  letter-spacing: 3px; margin-right: 12px; }
-  .rating-text { font-size: 14px; color: #666; }
   @media (max-width: 768px) {
-    .testimonials-grid { grid-template-columns: 1fr; }
     .section-title { font-size: 26px; }
   }
 
@@ -457,6 +429,8 @@
 <link rel="stylesheet" href="/componentes/demo-herramienta-curso.css?v=1">
 <link rel="stylesheet" href="/componentes/herramientas-agricolas.css?v=3">
 <script src="/cookies.js?v=cursos-1" defer></script>
+<link rel="stylesheet" href="/componentes/testimonios-carrusel.css?v=1">
+<link rel="stylesheet" href="/componentes/presentacion-cultivos.css?v=1">
 </head>
 <body data-curso-individual="habanero">
 
@@ -576,6 +550,13 @@
       <div class="stat-number">+32</div>
       <div class="stat-label">Cursos impartidos</div>
     </div>
+  </div>
+</section>
+
+<section class="sg-course-intro sg-course-intro--habanero" aria-labelledby="sg-course-intro-title">
+  <div class="sg-course-intro__layout">
+    <img class="sg-course-intro__icon" src="assets/icono-curso.webp" alt="" width="512" height="468" loading="lazy" decoding="async">
+    <h2 id="sg-course-intro-title">Planifica tu cosecha de habanero y <strong>calcula tus costos por corte</strong>.</h2>
   </div>
 </section>
 
@@ -738,59 +719,15 @@
   </div>
 </section>
 
-<!-- ============ TESTIMONIOS ============ -->
-<section class="testimonials-section" aria-label="Testimonios de alumnos">
-  <div class="testimonials-wrapper">
-    <h2 class="section-title">Productores que ya transformaron sus cultivos</h2>
-    <p class="section-subtitle">Historias reales de alumnos anteriores de Sinergia Agrícola</p>
-
-    <div class="testimonials-grid">
-      <article class="testimonial-card">
-        <div class="testimonial-avatar" style="background: var(--brand-primary);">
-          <span>RM</span>
-        </div>
-        <div class="testimonial-content">
-          <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-text">"Con la técnica de MIP que enseña el Ing. Rodolfo bajé mis pérdidas por trips en un 60%. En el segundo ciclo ya recuperé la inversión del curso y ahora exporto a Estados Unidos con habanero naranja de primera calidad."</p>
-          <div class="testimonial-author">
-            <strong>Roberto Méndez López</strong>
-            <span>Productor · Yucatán</span>
-          </div>
-        </div>
-      </article>
-      <article class="testimonial-card">
-        <div class="testimonial-avatar" style="background: var(--brand-primary);">
-          <span>LF</span>
-        </div>
-        <div class="testimonial-content">
-          <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-text">"Yo llevaba 3 años haciendo fertirriego a ciegas. Con los cálculos de pH y CE del módulo 3 mis rendimientos subieron de 8 a 14 toneladas por hectárea. El manual descargable lo consulto diario en el campo."</p>
-          <div class="testimonial-author">
-            <strong>Lucero Farías Chan</strong>
-            <span>Ingeniera agrónoma · Campeche</span>
-          </div>
-        </div>
-      </article>
-      <article class="testimonial-card">
-        <div class="testimonial-avatar" style="background: var(--brand-primary);">
-          <span>MC</span>
-        </div>
-        <div class="testimonial-content">
-          <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-text">"Pensé que sería puro rollo teórico y me sorprendió lo práctico. Las plantillas de Excel me ayudaron a sacar costos de producción reales por primera vez. Vale mil veces los $550."</p>
-          <div class="testimonial-author">
-            <strong>Miguel Ángel Cauich</strong>
-            <span>Pequeño productor · Quintana Roo</span>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <div class="testimonial-stars-row">
-      <span class="stars">★★★★★</span>
-      <span class="rating-text">4.8/5 basado en 847 reseñas verificadas</span>
-    </div>
+<section class="vt sg-course-reviews" id="resenas" data-testimonios="biofertilizantes" aria-labelledby="sg-course-reviews-title" hidden>
+  <div class="vt__head">
+    <h2 id="sg-course-reviews-title">Opiniones sobre Sinergia Agrícola</h2>
+    <p>Recomendaciones de alumnos de distintos cursos, compartidas en Facebook.</p>
   </div>
+  <div class="vt__controls">
+    <button class="vt__toggle" type="button" hidden>Detener movimiento</button>
+  </div>
+  <div class="vt__rows"></div>
 </section>
 
 <section class="sg-demo-card sg-demo-card--habanero" id="herramienta" data-sg-demo aria-labelledby="sg-demo-title">
@@ -801,7 +738,6 @@
   </div>
   <figure class="sg-demo-card__sample">
     <img src="/campus/portadas/habanero.webp" alt="" width="1040" height="585" loading="lazy" decoding="async">
-    <div data-habanero-icono-flotante hidden></div>
     <figcaption>
       <span>Ejemplo por cosecha</span>
       <strong>720 kg vendibles</strong>
@@ -1152,5 +1088,6 @@
 <script type="module" src="/componentes/curso-individual.js?v=8"></script>
 <script type="module" src="/componentes/video-promocional.js?v=1"></script>
 <script type="module" src="/componentes/demo-herramienta-curso.js?v=4"></script>
+<script defer src="/componentes/testimonios-carrusel.js?v=1"></script>
 </body>
 </html>

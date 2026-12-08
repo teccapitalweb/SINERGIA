@@ -8,7 +8,9 @@
   <title>Materiales · Aula Gerberas | Sinergia Agrícola</title>
   <link rel="stylesheet" href="styles.css?v=6">
   <link rel="stylesheet" href="panel.css?v=1">
+  <link rel="stylesheet" href="visor-materiales.css?v=1">
   <script type="module" src="panel.js?v=1"></script>
+  <script type="module" src="visor-materiales.js?v=1"></script>
 </head>
 <body data-gerberas-panel="materiales">
 
@@ -74,7 +76,7 @@
 </section>
 
 <!-- ═══════ LISTA DE MATERIALES ═══════ -->
-<main class="materiales-lista" aria-label="Herramientas descargables del curso">
+<main class="materiales-lista" aria-label="Materiales del curso">
 
   <article class="material-row tipo-pdf">
     <span class="material-icono">
@@ -92,7 +94,7 @@
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>
       </svg>
-      Abrir herramienta
+      Descargar
     </a>
   </article>
 
@@ -112,7 +114,7 @@
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>
       </svg>
-      Abrir herramienta
+      Descargar
     </a>
   </article>
 
@@ -132,7 +134,7 @@
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>
       </svg>
-      Descargar recurso
+      Descargar
     </a>
   </article>
 
@@ -152,7 +154,7 @@
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>
       </svg>
-      Abrir herramienta
+      Descargar
     </a>
   </article>
 
@@ -172,7 +174,7 @@
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>
       </svg>
-      Abrir herramienta
+      Descargar
     </a>
   </article>
 
@@ -192,7 +194,7 @@
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>
       </svg>
-      Abrir herramienta
+      Descargar
     </a>
   </article>
 
@@ -201,6 +203,36 @@
     <span>Recursos listos para descargar y usar en campo.</span>
   </aside>
 </main>
+
+<dialog class="visor-material" id="visor-material" aria-labelledby="visor-material-titulo">
+  <header class="visor-material__barra">
+    <div>
+      <p class="materiales-eyebrow">Materiales de Gerberas</p>
+      <h2 id="visor-material-titulo"></h2>
+    </div>
+    <div class="visor-material__acciones">
+      <a class="visor-material__control" data-descarga download>Descargar</a>
+      <form method="dialog">
+        <button class="visor-material__control" type="submit" autofocus>Cerrar</button>
+      </form>
+    </div>
+  </header>
+  <div class="visor-material__navegacion" data-pdf hidden>
+    <button class="visor-material__control" type="button" data-anterior aria-label="Página anterior">←</button>
+    <span data-pagina role="status"></span>
+    <button class="visor-material__control" type="button" data-siguiente aria-label="Página siguiente">→</button>
+    <button class="visor-material__control visor-material__zoom" type="button" data-zoom aria-pressed="false">Ampliar</button>
+  </div>
+  <div class="visor-material__navegacion visor-material__hojas" data-excel hidden>
+    <label for="visor-material-hoja">Hoja de cálculo</label>
+    <select class="visor-material__control" id="visor-material-hoja"></select>
+    <p>Vista de lectura. Descarga el archivo para editarlo y recalcular las fórmulas.</p>
+  </div>
+  <div class="visor-material__contenido" data-contenido role="region" aria-label="Vista previa del material" tabindex="0">
+    <p class="visor-material__estado" data-estado role="status"></p>
+    <div data-vista hidden></div>
+  </div>
+</dialog>
 
 <!-- ═══════ FOOTER ═══════ -->
 <footer class="aula-footer">

@@ -14,8 +14,10 @@
   <link rel="stylesheet" href="../../componentes/certificado-aula.css?v=1">
   <link rel="stylesheet" href="../../componentes/instalar-aula.css?v=instalar-perfil-1">
   <link rel="stylesheet" href="panel.css?v=1">
+  <link rel="stylesheet" href="valoracion.css?v=1">
   <script type="module" src="certificado.js?v=certificados-2"></script>
   <script type="module" src="panel.js?v=1"></script>
+  <script type="module" src="valoracion.js?v=1"></script>
 </head>
 <body data-gerberas-panel="inicio">
 
@@ -162,6 +164,30 @@
       </a>
 
     </div>
+  </div>
+</section>
+<section class="gerberas-valoracion section-container" id="valoracion" aria-labelledby="valoracion-titulo">
+  <div class="gerberas-valoracion__tarjeta">
+    <h2 id="valoracion-titulo">Valora el curso</h2>
+    <p id="valoracion-resumen" hidden></p>
+    <form id="valoracion-form" hidden>
+      <fieldset>
+        <legend>¿Cuántas estrellas le das al curso?</legend>
+        <div class="gerberas-valoracion__estrellas">
+          <label><input type="radio" name="estrellas" value="1" required><span aria-hidden="true">★</span><span class="gerberas-valoracion__sr">1 estrella</span></label>
+          <label><input type="radio" name="estrellas" value="2"><span aria-hidden="true">★</span><span class="gerberas-valoracion__sr">2 estrellas</span></label>
+          <label><input type="radio" name="estrellas" value="3"><span aria-hidden="true">★</span><span class="gerberas-valoracion__sr">3 estrellas</span></label>
+          <label><input type="radio" name="estrellas" value="4"><span aria-hidden="true">★</span><span class="gerberas-valoracion__sr">4 estrellas</span></label>
+          <label><input type="radio" name="estrellas" value="5"><span aria-hidden="true">★</span><span class="gerberas-valoracion__sr">5 estrellas</span></label>
+        </div>
+      </fieldset>
+      <label class="gerberas-valoracion__comentario" for="valoracion-comentario">Comentario <small>(opcional)</small></label>
+      <textarea id="valoracion-comentario" name="comentario" maxlength="1000" rows="3"></textarea>
+      <button class="mesa-gerberas-boton" type="submit">Guardar valoración</button>
+    </form>
+    <p id="valoracion-mensaje" role="status">Cargando tu valoración…</p>
+    <button id="valoracion-reintentar" class="mesa-gerberas-boton" type="button" hidden>Reintentar</button>
+    <a id="valoracion-acceso" href="acceso.html" hidden>Entrar al aula</a>
   </div>
 </section>
 </main>
