@@ -66,3 +66,26 @@ test('Mesa de Riego convierte mg/L a gramos por riego y admite registros sin esa
   assert.equal((await calcular('soluciones-nutritivas', { concentracion: 0 })).masaNutriente, 0);
   assert.equal(await calcular('soluciones-nutritivas', { concentracion: -2 }), null);
 });
+
+test('Mesa de Gerberas proyecta tallos vendibles, ingresos, costos y equilibrio de la semana', async () => {
+  const r = await calcular('gerberas');
+  assert.deepEqual(r, {
+    cosechados: 400, vendibles: 360, descartados: 40,
+    ingresos: 2880, costo: 2000, margen: 880, precioEquilibrio: 5.56, tallosEquilibrio: 200,
+  });
+  const exacto = await calcular('gerberas', { plantas: 100, tallosPorPlanta: .29, merma: 0 });
+  assert.equal(exacto.vendibles, 29);
+});
+
+test('Mesa de Gerberas admite merma total, costos superiores al precio y rechaza datos inválidos', async () => {
+  const sinVenta = await calcular('gerberas', { merma: 100 });
+  assert.equal(sinVenta.vendibles, 0);
+  assert.equal(sinVenta.margen, -1100);
+  assert.equal(sinVenta.precioEquilibrio, null);
+  const perdida = await calcular('gerberas', { precio: 2.49, costoPorTallo: 2.50 });
+  assert.equal(perdida.margen, -1103.60);
+  assert.equal(perdida.tallosEquilibrio, null);
+  assert.equal(await calcular('gerberas', { merma: 110 }), null);
+  assert.equal(await calcular('gerberas', { plantas: 2.5 }), null);
+  assert.equal(await calcular('gerberas', { tallosPorPlanta: '' }), null);
+});

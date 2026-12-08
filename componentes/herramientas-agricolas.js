@@ -46,6 +46,24 @@ function riego(d) {
   return { litrosPorEmisor, litros, litrosSemana, costoSemana: litrosSemana / 1000 * d.costoAgua, masaNutriente };
 }
 
+function gerberas(d) {
+  const unidades = valor => Math.floor(valor + valor * Number.EPSILON * 2);
+  const cosechados = unidades(d.plantas * d.tallosPorPlanta);
+  const vendibles = unidades(cosechados * (100 - d.merma) / 100);
+  const precio = Math.round(d.precio * 100);
+  const costoFijo = Math.round(d.costoFijo * 100);
+  const costoPorTallo = Math.round(d.costoPorTallo * 100);
+  const ingresos = vendibles * precio;
+  const costo = costoFijo + vendibles * costoPorTallo;
+  const contribucion = precio - costoPorTallo;
+  return {
+    cosechados, vendibles, descartados: cosechados - vendibles,
+    ingresos: ingresos / 100, costo: costo / 100, margen: (ingresos - costo) / 100,
+    precioEquilibrio: vendibles ? Math.ceil(costo / vendibles) / 100 : null,
+    tallosEquilibrio: contribucion > 0 ? Math.ceil(costoFijo / contribucion) : null,
+  };
+}
+
 export const herramientasAgricolas = Object.freeze({
   biofertilizantes: {
     title: 'Bitácora de Aplicación',
@@ -132,6 +150,38 @@ export const herramientasAgricolas = Object.freeze({
       ['Masa teórica de nutriente por riego', r.masaNutriente === null ? 'Sin concentración' : cantidad(r.masaNutriente, 'g')],
       ['pH registrado', d.ph === null ? 'Sin lectura' : cantidad(d.ph)],
       ['Conductividad registrada', d.ce === null ? 'Sin lectura' : cantidad(d.ce, 'mS/cm')],
+    ],
+  },
+  gerberas: {
+    title: 'Mesa de Gerberas',
+    description: 'Estima cuántos tallos puedes vender por semana, cuánto ingresaría y qué precio necesitas para cubrir tus costos.',
+    course: 'Cultivo y Manejo de Gerberas',
+    theme: 'gerberas',
+    example: { plantas: 200, tallosPorPlanta: 2, merma: 10, precio: 8, costoFijo: 1100, costoPorTallo: 2.50 },
+    formula: 'Tallos vendibles = tallos cosechados menos la merma. Margen = ingresos − costos fijos y variables.',
+    disclaimer: 'Usa datos de la misma semana. Anota cada gasto una sola vez. El costo por tallo se aplica solo a los tallos que estimas vender.',
+    fields: [
+      p('plantas', 'Plantas productivas', 1, 1000000, 1),
+      p('tallosPorPlanta', 'Tallos por planta a la semana', 0, 1000),
+      p('merma', 'Merma de tallos (%)', 0, 100),
+      p('precio', 'Precio por tallo (MXN)', 0, 10000, .01),
+      p('costoFijo', 'Costos fijos de la semana (MXN)', 0, 100000000, .01),
+      p('costoPorTallo', 'Costo variable por tallo vendido (MXN)', 0, 10000, .01),
+    ],
+    calculate: gerberas,
+    metrics: r => [
+      ['Tallos vendibles', cantidad(r.vendibles, 'tallos'), 'Por semana'],
+      ['Ingresos estimados', pesos(r.ingresos), 'Por semana'],
+      ['Margen estimado', pesos(r.margen), 'Después de costos'],
+    ],
+    details: r => [
+      ['Tallos cosechados', cantidad(r.cosechados)],
+      ['Tallos descartados', cantidad(r.descartados)],
+      ['Costo total semanal', pesos(r.costo)],
+      ['Precio mínimo por tallo', r.precioEquilibrio === null ? 'Sin tallos vendibles' : pesos(r.precioEquilibrio)],
+      ['Tallos para cubrir costos', r.tallosEquilibrio === null
+        ? 'Revisa el precio y el costo por tallo'
+        : cantidad(r.tallosEquilibrio)],
     ],
   },
 });
