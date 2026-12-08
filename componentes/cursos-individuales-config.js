@@ -7,7 +7,7 @@ export const CURSOS_INDIVIDUALES = Object.freeze({
   'biofertilizantes': { titulo: 'Elaboración y Aplicación de Biofertilizantes en Cultivos', portada: '/campus/portadas/biofertilizantes-1.jpg' },
   'cana-de-azucar': { titulo: 'Producción Rentable de Caña de Azúcar', portada: '/campus/portadas/cana-de-azucar-1.jpg' },
   'gerberas': { titulo: 'Cultivo y Manejo de Gerberas', portada: '/campus/portadas/gerberas.webp' },
-  'habanero': { titulo: 'Producción y Manejo de Chile Habanero', portada: '/campus/portadas/habanero.webp' },
+  'habanero': { titulo: 'Producción y Manejo de Chile Habanero', portada: '/campus/portadas/habanero-aula.webp' },
   'soluciones-nutritivas': { titulo: 'Elaboración de Soluciones Nutritivas para Cultivos', portada: '/campus/portadas/soluciones-nutritivas-1.jpg' }
 });
 

@@ -4,7 +4,7 @@
    con visor, valoración con estrellas y solicitud de certificado), adaptado a cada curso de Sinergia.
    El servidor sigue decidiendo todo: qué clases hay, el video firmado, el avance y las descargas.
    ═══════════════════════════════════════════════════════════ */
-import { CURSO_RIEGO, CURSOS_INDIVIDUALES, esCursoIndividual, landingCurso, portadaCurso, portadaPublica, mxn, validarOferta } from '../componentes/cursos-individuales-config.js?v=2';
+import { CURSO_RIEGO, CURSOS_INDIVIDUALES, esCursoIndividual, landingCurso, portadaCurso, portadaPublica, mxn, validarOferta } from '../componentes/cursos-individuales-config.js?v=3';
 import { asistenteDelCurso } from './asistentes-cursos.js?v=1';
 
 const I = {
@@ -102,8 +102,17 @@ const TABS = [
   { id: 'certificado', t: 'Certificado', lado: 'Mi certificado', i: 'cert' }
 ];
 const CURSO_SOFTWARE = 'soluciones-nutritivas';
+const CURSO_HABANERO = 'habanero';
 const TITULO_SIMULADOR = 'Simulador de soluciones nutritivas';
-const tieneHerramienta = (slug) => slug === 'habanero' || Boolean(asistenteDelCurso(slug));
+const tieneHerramienta = (slug) => slug === CURSO_HABANERO || Boolean(asistenteDelCurso(slug));
+// Temario publicado en /habanero/. Las grabaciones y el avance siempre provienen del Campus.
+const TEMARIO_HABANERO = [
+  'Fundamentos del cultivo',
+  'Plántula y establecimiento del cultivo',
+  'Nutrición y riego tecnificado',
+  'Manejo integrado de plagas y enfermedades',
+  'Cosecha, postcosecha y comercialización'
+];
 let quitarHerramienta;
 
 export function desmontarHerramientaCurso() {
@@ -112,6 +121,13 @@ export function desmontarHerramientaCurso() {
 }
 
 function pestanas(c) {
+  if (c.slug === CURSO_HABANERO) return [
+    TABS[0],
+    { id: 'clases', t: 'Curso', lado: 'Curso', i: 'clases' },
+    { id: 'herramienta', t: 'Herramienta', lado: 'Mesa de Habanero', i: 'herramienta' },
+    { id: 'brote', t: 'Asistente', lado: 'Asistente Brote', i: 'brote' },
+    { id: 'cuenta', t: 'Cuenta', lado: 'Mi cuenta', i: 'user' }
+  ];
   const asistente = asistenteDelCurso(c.slug);
   if (!tieneHerramienta(c.slug)) return TABS;
   const herramienta = c.slug === CURSO_SOFTWARE ? 'Software' : 'Herramienta';
@@ -129,6 +145,7 @@ function seccionesDelCurso(c, activa) {
   return `<nav class="mc__subcurso" aria-label="Contenido del curso">
     <a href="${base(c.slug)}/clases" ${activa === 'clases' ? 'aria-current="page"' : ''}>${I.clases}Clases</a>
     <a href="${base(c.slug)}/materiales" ${activa === 'materiales' ? 'aria-current="page"' : ''}>${I.doc}Materiales</a>
+    ${c.slug === CURSO_HABANERO ? `<a href="${base(c.slug)}/certificado" ${activa === 'certificado' ? 'aria-current="page"' : ''}>${I.cert}Certificado</a>` : ''}
   </nav>`;
 }
 
@@ -165,7 +182,8 @@ function marco(c, activa) {
     <div class="mc__shell">
       <aside class="mc__side" id="mc-side" aria-label="Menú del curso">
         <div class="mc__glabel">Aprendizaje</div>
-        ${tabs.map((t) => `<a class="mc__ni ${t.id === activa ? 'on' : ''}" href="${href(t)}" ${t.id === activa ? 'aria-current="page"' : ''}>${I[t.i]}${t.lado}</a>`).join('')}
+        ${tabs.filter(t => t.id !== 'cuenta').map((t) => `<a class="mc__ni ${t.id === activa ? 'on' : ''}" href="${href(t)}" ${t.id === activa ? 'aria-current="page"' : ''}>${I[t.i]}${t.lado}</a>`).join('')}
+        ${c.slug === CURSO_HABANERO ? `<a class="mc__ni" href="${base(c.slug)}/certificado">${I.cert}Mi certificado</a>` : ''}
         <div class="mc__glabel">Campus Sinergia</div>
         <a class="mc__ni" href="#/cursos">${I.clases}Mis cursos</a>
         <a class="mc__ni${activa === 'cuenta' ? ' on' : ''}" href="${base(c.slug)}/cuenta"${activa === 'cuenta' ? ' aria-current="page"' : ''}>${I.user}Mi cuenta</a>
@@ -206,7 +224,14 @@ function bloqueTemario(c) {
     return grupo + m.clases.map((x) => filaClase(c, x, n++, sig)).join('');
   }).join('');
   const temario = filas ? `<div class="mc__tem">${filas}</div>`
-    : '<div class="mc__card mc__empty"><h2>Las grabaciones aún no están publicadas</h2><p>Tu curso ya está en tu cuenta. En cuanto el equipo publique las clases aparecerán aquí, sin que hagas nada más.</p></div>';
+    : c.slug === CURSO_HABANERO
+      ? '<div class="mc__card mc__grabaciones-en-preparacion"><h3>Las grabaciones aún no están publicadas</h3><p>Podrás verlas aquí cuando se publiquen.</p></div>'
+      : '<div class="mc__card mc__empty"><h2>Las grabaciones aún no están publicadas</h2><p>Tu curso ya está en tu cuenta. En cuanto el equipo publique las clases aparecerán aquí, sin que hagas nada más.</p></div>';
+  if (c.slug === CURSO_HABANERO && !c.modulos.length && !c.enPreparacion.length) {
+    return `${temario}<ol class="mc__temario-previo" aria-label="Módulos previstos">
+      ${TEMARIO_HABANERO.map((titulo, i) => `<li><span aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><strong>${titulo}</strong></li>`).join('')}
+    </ol>`;
+  }
   const programa = c.modulos.length ? `<details class="mc__programa">
     <summary>Contenido por módulo</summary>
     <ol>${c.modulos.map((m) => `<li><strong>${esc(m.titulo)}</strong>${m.descripcion ? `<p>${esc(m.descripcion)}</p>` : ''}</li>`).join('')}</ol>
@@ -377,18 +402,22 @@ function vistaInicio(c) {
   const dur = minTot ? (minTot >= 90 ? (Math.round(minTot / 6) / 10) + ' horas' : minTot + ' min') : '—';
   const estado = !c.contenidoListo ? 'En preparación' : p.porcentaje >= 100 ? 'Completado' : p.completadas.length ? 'En progreso' : 'Por empezar';
   const port = portadaCurso(c);
+  const habanero = c.slug === CURSO_HABANERO;
+  const totalModulos = c.modulos.length + c.enPreparacion.length;
+  const descripcion = c.descripcion || (habanero ? 'Del semillero a la cosecha, con práctica para planificar tus cortes, empaque y venta.' : '');
   const regalo = X.E.datos.cursos.find(x => x.origen === 'regalo' && x.regaloDe === c.slug && x.slug === CURSO_RIEGO);
   $('#mc-view').innerHTML = `<section class="mc__hero" aria-labelledby="mc-curso-nombre">
     <div class="mc__head">
       <span class="mc__eyebrow">${I.escudo} Aula del curso</span>
       <h1 id="mc-curso-nombre">${esc(c.titulo)}</h1>
-      ${c.descripcion ? `<p class="mc__desc">${esc(c.descripcion)}</p>` : ''}
+      ${descripcion ? `<p class="mc__desc">${esc(descripcion)}</p>` : ''}
       <div class="mc__meta">
         ${c.ponente ? `<span>${I.user} ${esc(c.ponente)}</span>` : ''}
-        <span>${I.clases} ${contar(c.modulos.length + c.enPreparacion.length, 'módulo')}</span>
+        <span>${I.clases} ${habanero && !totalModulos ? contar(TEMARIO_HABANERO.length, 'módulo') + ' en el temario' : contar(totalModulos, 'módulo')}</span>
       </div>
       <div class="mc__ctafila">
-        ${sig ? `<a class="mc__btn mc__btn--p" href="${base(c.slug)}/clase/${esc(sig.id)}">${p.completadas.length || c.progreso.ultimaClase ? 'Continuar curso' : 'Comenzar curso'} ${I.flecha}</a>` : ''}
+        ${sig ? `<a class="mc__btn mc__btn--p" href="${base(c.slug)}/clase/${esc(sig.id)}">${p.completadas.length || c.progreso.ultimaClase ? 'Continuar curso' : 'Comenzar curso'} ${I.flecha}</a>`
+          : habanero ? `<a class="mc__btn mc__btn--p" href="${base(c.slug)}/herramienta">Abrir Mesa de Habanero ${I.flecha}</a>` : ''}
         <span class="mc__chip ${p.completadas.length ? 'mc__chip--ok' : ''}">${p.completadas.length ? I.play : I.reloj} ${estado}</span>
         ${c.origen === 'regalo' ? '<span class="mc__chip mc__chip--gold">Regalo incluido</span>' : ''}
       </div>
@@ -396,13 +425,14 @@ function vistaInicio(c) {
     </div>
     <div class="mc__banner">${arte(c.slug, '')}${port ? `<img src="${esc(port)}" alt="">` : ''}</div>
   </section>
+  ${habanero && sig ? accesosPractica(c) : ''}
   <div class="instalar-aula" id="instalar-aula-invitacion"></div>
   <section class="mc__card mc__cert-inicio" aria-label="Certificado del curso">
     <div><span class="mc__chip ${c.solicitudCertificado?.estado === 'emitido' ? 'mc__chip--ok' : 'mc__chip--gold'}">${I.cert} Certificado · ${estadoCertTexto(c)}</span>
     <p>${c.solicitudCertificado ? 'Consulta el estado de tu solicitud.' : 'Solicítalo con tus datos y te lo enviamos por correo.'}</p></div>
     <a class="mc__btn mc__btn--p" href="${base(c.slug)}/certificado">Ir a mi certificado</a>
   </section>
-  ${accesosPractica(c)}
+  ${habanero ? '' : accesosPractica(c)}
   <div class="mc__cols"><div>
     <div class="mc__stats">
       <div>${I.reloj}<small>Duración</small><b>${esc(dur)}</b></div>
@@ -483,7 +513,7 @@ function vistaMateriales(c) {
     </section>
     ${n ? `<div class="mc__mgrid mc__sec">${c.materiales.map((m, i) => matCard(c, m, i)).join('')}</div>
       <div class="mc__mnote">${I.escudo}<span>Cada archivo se prepara al momento y solo para tu cuenta. Puedes abrirlo las veces que quieras.</span></div>`
-    : '<div class="mc__card mc__empty"><h2>Sin materiales por ahora</h2><p>Cuando el equipo publique las guías y herramientas del curso, aparecerán aquí.</p></div>'}`;
+    : `<div class="mc__card mc__empty"><h2>Sin materiales por ahora</h2><p>${c.slug === CURSO_HABANERO ? 'Las guías y formatos aparecerán aquí en cuanto se publiquen.' : 'Cuando el equipo publique las guías y herramientas del curso, aparecerán aquí.'}</p></div>`}`;
   ligar(c);
 }
 function vistaCertificado(c) {
@@ -534,7 +564,7 @@ function vistaCertificado(c) {
         </div>
       </form>`;
   }
-  $('#mc-view').innerHTML = `<section class="mc__cert" aria-labelledby="mc-cert-titulo">
+  $('#mc-view').innerHTML = `${c.slug === CURSO_HABANERO ? seccionesDelCurso(c, 'certificado') : ''}<section class="mc__cert" aria-labelledby="mc-cert-titulo">
     <header class="mc__cert-titulo"><h1 id="mc-cert-titulo">Mi certificado</h1><span class="mc__chip${emitido ? ' mc__chip--ok' : ''}">${estadoCertTexto(c)}</span></header>
     <div class="mc__cf"><div class="mc__card mc__cert-card">${cuerpo}</div>${pasos}</div>
   </section>`;
@@ -746,7 +776,8 @@ export function pintarAula(ctx, c, partes) {
   X = ctx; cerrarVisor();
   const sub = partes[2] || '';
   const conHerramienta = tieneHerramienta(c.slug);
-  const activa = sub === 'clase' || (conHerramienta && sub === 'materiales') ? 'clases' :
+  const activa = sub === 'clase' || (conHerramienta && sub === 'materiales') ||
+    (c.slug === CURSO_HABANERO && sub === 'certificado') ? 'clases' :
     (sub === 'cuenta' || pestanas(c).some((t) => t.id === sub) ? sub : '');
   ctx.app.innerHTML = marco(c, activa);
   pintarAvatar($('#mc-me'), ctx.E.usuario, ctx.E.datos.alumno);

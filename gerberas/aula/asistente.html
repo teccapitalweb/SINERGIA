@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#421a2e">
+  <title>Asistente · Aula Gerberas | Sinergia Agrícola</title>
+  <link rel="icon" href="/img/logo-sinergia-256.png" type="image/png">
+  <link rel="stylesheet" href="styles.css?v=mesa-gerberas-1">
+  <link rel="stylesheet" href="/campus/brote.css?v=2">
+  <link rel="stylesheet" href="panel.css?v=1">
+  <script src="guard.js"></script>
+  <script type="module" src="panel.js?v=1"></script>
+  <script type="module" src="asistente.js?v=1"></script>
+</head>
+<body data-gerberas-panel="asistente">
+  <header class="aula-header">
+    <div class="header-container">
+      <a class="header-logo" href="index.html">
+        <img src="/img/logo-sinergia-256.png" alt="" width="38" height="38">
+        <span class="logo-text"><strong>Cultivo y Manejo de Gerberas</strong><span>Sinergia Agrícola · Aula</span></span>
+      </a>
+      <div class="header-user">
+        <a class="user-avatar" href="cuenta.html" aria-label="Mi cuenta"></a>
+        <button class="btn-salir" type="button">Salir</button>
+      </div>
+    </div>
+  </header>
+  <main class="section-container gerberas-asistente">
+    <section class="mesa-gerberas-estado" id="gerberas-asistente-estado">
+      <h1>Asistente de Gerberas</h1>
+      <p role="status">Verificando tu acceso al curso…</p>
+      <div class="mesa-gerberas-acciones">
+        <a class="mesa-gerberas-boton" href="acceso.html" hidden>Entrar a mi curso</a>
+        <button class="mesa-gerberas-boton" type="button" hidden>Reintentar</button>
+      </div>
+    </section>
+    <div id="gerberas-brote" hidden></div>
+  </main>
+</body>
+</html>

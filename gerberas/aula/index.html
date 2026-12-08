@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <script src="guard.js"></script>
   <script src="progreso.js?v=6"></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#AD1457">
   <title>Aula · Cultivo de Gerberas | Sinergia Agrícola</title>
@@ -13,9 +13,11 @@
   <link rel="stylesheet" href="styles.css?v=mesa-gerberas-1">
   <link rel="stylesheet" href="../../componentes/certificado-aula.css?v=1">
   <link rel="stylesheet" href="../../componentes/instalar-aula.css?v=instalar-perfil-1">
+  <link rel="stylesheet" href="panel.css?v=1">
   <script type="module" src="certificado.js?v=certificados-2"></script>
+  <script type="module" src="panel.js?v=1"></script>
 </head>
-<body>
+<body data-gerberas-panel="inicio">
 
 <!-- ═══════ HEADER ═══════ -->
 <header class="aula-header">
@@ -58,9 +60,11 @@
   </div>
 </header>
 
+<main data-gerberas-inicio>
 <!-- ═══════ HERO — lo pinta progreso.js según el avance real ═══════ -->
 <section class="curso-hero">
   <div class="curso-hero-container">
+    <img class="gerberas-portada" src="/campus/portadas/gerberas.webp" width="1040" height="585" alt="">
     <div class="curso-hero-info" id="heroInfo">
       <div class="skeleton sk-bloque" style="height: 260px;" aria-hidden="true"></div>
     </div>
@@ -84,17 +88,6 @@
       <p>Consulta los requisitos y el estado de tu solicitud.</p>
     </div>
     <a class="cert-aula__boton" href="certificado.html">Ir a mi certificado</a>
-  </div>
-</section>
-
-<!-- ═══════ MÓDULOS ═══════ -->
-<section class="modulos-section">
-  <div class="section-container">
-    <div class="section-header">
-      <h2>Módulos del curso</h2>
-      <p>Todos los módulos están desbloqueados. Puedes verlos en el orden que prefieras.</p>
-    </div>
-    <div class="modulos-grid-v2" id="gridModulos"></div>
   </div>
 </section>
 
@@ -136,8 +129,6 @@
         </span>
       </a>
 
-      <!-- TODO: falta el enlace REAL del grupo (chat.whatsapp.com/…).
-           Hoy esto abre un chat 1-a-1 con el 222 103 5842, no un grupo. -->
       <a href="https://wa.me/522221035842?text=Hola%2C%20soy%20alumno%20del%20curso%20de%20Gerberas" target="_blank" rel="noopener" class="recurso-card acento-whatsapp">
         <span class="recurso-icono">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -145,8 +136,8 @@
           </svg>
         </span>
         <div class="recurso-info">
-          <h3>Grupo VIP de WhatsApp</h3>
-          <p>Resuelve dudas con otros productores</p>
+          <h3>Consultas por WhatsApp</h3>
+          <p>Escríbenos sobre el curso</p>
         </div>
         <span class="recurso-arrow">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
@@ -173,6 +164,18 @@
     </div>
   </div>
 </section>
+</main>
+
+<!-- ═══════ CURSO ═══════ -->
+<main class="modulos-section" id="clases" data-gerberas-clases>
+  <div class="section-container">
+    <div class="section-header">
+      <h1 tabindex="-1">Clases del curso</h1>
+      <p>Puedes ver los cinco módulos en el orden que prefieras.</p>
+    </div>
+    <div class="modulos-grid-v2" id="gridModulos"></div>
+  </div>
+</main>
 
 <!-- ═══════ FOOTER ═══════ -->
 <footer class="aula-footer">
@@ -181,8 +184,8 @@
       <strong>Sinergia Agrícola</strong>
     </div>
     <div class="footer-links">
-      <a href="#">Ayuda</a>
-      <a href="#">Contacto</a>
+      <a href="asistente.html">Asistente</a>
+      <a href="https://wa.me/522221035842?text=Necesito%20soporte%20del%20aula%20de%20Gerberas" target="_blank" rel="noopener">Soporte</a>
       <a href="../index.html">Página del curso</a>
     </div>
   </div>
@@ -285,6 +288,12 @@
         '<div class="curso-meta"><span class="badge-estado progreso"><span class="dot-live"></span>En progreso</span></div>' +
         '<h1 class="curso-titulo">' + tituloCurso + '</h1>' +
         ponente +
+        '<a href="modulo-' + siguiente + '.html" class="btn-hero">' + SVG.play +
+          '<span class="btn-hero-txt">' +
+            '<span class="btn-hero-titulo">Continuar</span>' +
+            '<span class="btn-hero-sub">Módulo ' + siguiente + ' · ' + metaSig.titulo + '</span>' +
+          '</span>' +
+        '</a>' +
         '<div class="progreso-container">' +
           '<div class="progreso-header">' +
             '<span>Tu progreso</span>' +
@@ -297,12 +306,6 @@
             '<span class="tnum">' + P.formatoTiempo(restantes) + ' restantes</span>' +
           '</div>' +
         '</div>' +
-        '<a href="modulo-' + siguiente + '.html" class="btn-hero">' + SVG.play +
-          '<span class="btn-hero-txt">' +
-            '<span class="btn-hero-titulo">Continuar</span>' +
-            '<span class="btn-hero-sub">Módulo ' + siguiente + ' · ' + metaSig.titulo + '</span>' +
-          '</span>' +
-        '</a>' +
       '</div>';
 
     heroVisual.innerHTML = anillo(pct, false);
