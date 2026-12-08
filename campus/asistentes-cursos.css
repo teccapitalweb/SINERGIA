@@ -19,6 +19,14 @@
   --especialidad-suave: #eaf6f2;
 }
 
+.mc__accesos-practica[data-tema-asistente="habanero"] {
+  --especialidad-tinta: #42271b;
+  --especialidad-acento: #873b20;
+  --especialidad-borde: #ead9c9;
+  --especialidad-suave: #fff3e6;
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .mc__accesos-practica {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

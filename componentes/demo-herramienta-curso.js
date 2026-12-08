@@ -83,7 +83,7 @@ function prepararDemo() {
     const actual = ++intento;
     estado('Cargando herramienta…');
     try {
-      const ruta = new URL('./herramientas-agricolas.js?v=2', import.meta.url);
+      const ruta = new URL('./herramientas-agricolas.js?v=3', import.meta.url);
       if (fallos) ruta.searchParams.set('reintento', String(fallos));
       const { montarHerramienta } = await import(ruta.href);
       if (actual !== intento || !dialogo.open) return;

@@ -103,6 +103,7 @@ const TABS = [
 ];
 const CURSO_SOFTWARE = 'soluciones-nutritivas';
 const TITULO_SIMULADOR = 'Simulador de soluciones nutritivas';
+const tieneHerramienta = (slug) => slug === 'habanero' || Boolean(asistenteDelCurso(slug));
 let quitarHerramienta;
 
 export function desmontarHerramientaCurso() {
@@ -112,19 +113,19 @@ export function desmontarHerramientaCurso() {
 
 function pestanas(c) {
   const asistente = asistenteDelCurso(c.slug);
-  if (!asistente) return TABS;
+  if (!tieneHerramienta(c.slug)) return TABS;
   const herramienta = c.slug === CURSO_SOFTWARE ? 'Software' : 'Herramienta';
   return [
     TABS[0],
     { id: 'clases', t: 'Curso', lado: 'Curso', i: 'clases' },
     { id: 'herramienta', t: herramienta, lado: herramienta, i: 'herramienta' },
-    { id: 'brote', t: 'Asistente', lado: asistente.nombre, i: 'brote' },
+    asistente ? { id: 'brote', t: 'Asistente', lado: asistente.nombre, i: 'brote' } : TABS[3],
     TABS[4]
   ];
 }
 
 function seccionesDelCurso(c, activa) {
-  if (!asistenteDelCurso(c.slug)) return '';
+  if (!tieneHerramienta(c.slug)) return '';
   return `<nav class="mc__subcurso" aria-label="Contenido del curso">
     <a href="${base(c.slug)}/clases" ${activa === 'clases' ? 'aria-current="page"' : ''}>${I.clases}Clases</a>
     <a href="${base(c.slug)}/materiales" ${activa === 'materiales' ? 'aria-current="page"' : ''}>${I.doc}Materiales</a>
@@ -154,7 +155,7 @@ function marco(c, activa) {
   const href = (t) => base(c.slug) + (t.id ? '/' + t.id : '');
   const pend = !c.solicitudCertificado;
   const wa = `https://wa.me/${X.WHATSAPP}?text=${encodeURIComponent('Hola, soy alumno de ' + c.titulo + ' en el Campus Sinergia y necesito ayuda')}`;
-  return `<div class="mc" id="mi-curso" data-curso="${esc(c.slug)}"${asistenteDelCurso(c.slug) ? ' data-recursos-curso' : ''}>
+  return `<div class="mc" id="mi-curso" data-curso="${esc(c.slug)}"${tieneHerramienta(c.slug) ? ' data-recursos-curso' : ''}>
     ${d.alumno.esAdmin ? '<div class="mc__equipo">Vista del equipo: ves todo el curso. Tu avance, valoración y solicitudes no se guardan.</div>' : ''}
     <header class="mc__top">
       <div class="mc__brand"><img src="/img/logo-sinergia-256.png" alt=""><div><small>Campus Sinergia · Aula</small><b id="mc-titulo">${esc(c.titulo)}</b></div></div>
@@ -318,19 +319,22 @@ function ligar(c) {
 // ── Vistas ─────────────────────────────────────────────────
 function accesosPractica(c) {
   const perfil = asistenteDelCurso(c.slug);
-  if (!perfil) return '';
+  if (!tieneHerramienta(c.slug)) return '';
   const software = c.slug === CURSO_SOFTWARE;
-  return `<div class="mc__accesos-practica" data-tema-asistente="${perfil.tema}">
+  const titulo = software ? TITULO_SIMULADOR : perfil?.herramienta || 'Mesa de Habanero';
+  const resumen = software ? 'Practica la formulación o abre la Mesa de Riego.'
+    : perfil?.resumen || 'Calcula los kilos vendibles, las cajas y el margen de la cosecha.';
+  return `<div class="mc__accesos-practica" data-tema-asistente="${perfil?.tema || 'habanero'}">
     <a class="mc__acceso-practica" href="${base(c.slug)}/herramienta">
       <span class="mc__practica-icono" aria-hidden="true">${I.herramienta}</span>
-      <span class="mc__practica-texto"><small>${software ? 'Software' : 'Herramienta'}</small><strong>${software ? TITULO_SIMULADOR : perfil.herramienta}</strong><span>${software ? 'Practica la formulación o abre la Mesa de Riego.' : perfil.resumen}</span></span>
+      <span class="mc__practica-texto"><small>${software ? 'Software' : 'Herramienta'}</small><strong>${titulo}</strong><span>${resumen}</span></span>
       <span class="mc__practica-flecha" aria-hidden="true">${I.flecha}</span>
     </a>
-    <a class="mc__acceso-practica" href="${base(c.slug)}/brote">
+    ${perfil ? `<a class="mc__acceso-practica" href="${base(c.slug)}/brote">
       <img src="${perfil.imagen}" alt="" width="68" height="68" loading="lazy">
       <span class="mc__practica-texto"><small>Asistente</small><strong>${perfil.nombre}</strong><span>Haz una pregunta sobre tu curso.</span></span>
       <span class="mc__practica-flecha" aria-hidden="true">${I.flecha}</span>
-    </a>
+    </a>` : ''}
   </div>`;
 }
 
@@ -341,7 +345,7 @@ async function abrirHerramienta(c, host, simulador = false) {
   try {
     const montar = simulador
       ? (await import('../componentes/simulador-soluciones.js?v=software-1')).montarSimuladorSoluciones
-      : (await import('../componentes/herramientas-agricolas.js?v=1')).montarHerramienta;
+      : (await import('../componentes/herramientas-agricolas.js?v=3')).montarHerramienta;
     if (host.isConnected) quitarHerramienta = montar(host, { slug: c.slug, cuenta });
   } catch (_) {
     if (!host.isConnected) return;
@@ -741,8 +745,8 @@ export function abrirVisor(c, id, api) {
 export function pintarAula(ctx, c, partes) {
   X = ctx; cerrarVisor();
   const sub = partes[2] || '';
-  const conAsistente = asistenteDelCurso(c.slug);
-  const activa = sub === 'clase' || (conAsistente && sub === 'materiales') ? 'clases' :
+  const conHerramienta = tieneHerramienta(c.slug);
+  const activa = sub === 'clase' || (conHerramienta && sub === 'materiales') ? 'clases' :
     (sub === 'cuenta' || pestanas(c).some((t) => t.id === sub) ? sub : '');
   ctx.app.innerHTML = marco(c, activa);
   pintarAvatar($('#mc-me'), ctx.E.usuario, ctx.E.datos.alumno);
@@ -751,7 +755,7 @@ export function pintarAula(ctx, c, partes) {
   if (sub === 'clase') return vistaClase(c, partes[3]);
   if (sub === 'clases') return vistaClases(c);
   if (sub === 'materiales') return vistaMateriales(c);
-  if (sub === 'herramienta' && conAsistente) return vistaHerramienta(c, partes[3]);
+  if (sub === 'herramienta' && conHerramienta) return vistaHerramienta(c, partes[3]);
   if (sub === 'brote') return ctx.brote.montar($('#mc-view'), c);
   if (sub === 'certificado') return vistaCertificado(c);
   if (sub === 'cuenta') { $('#mc-view').innerHTML = ctx.vistaCuenta(c); return; }

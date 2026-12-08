@@ -64,6 +64,23 @@ function gerberas(d) {
   };
 }
 
+function habanero(d) {
+  const cosechados = Math.round(d.cosecha * 1000);
+  const vendibles = Math.round(cosechados * (100 - d.merma) / 100);
+  const cajas = Math.ceil(vendibles / Math.round(d.capacidadCaja * 1000));
+  const ingresos = Math.round(vendibles * Math.round(d.precio * 100) / 1000);
+  const costo = Math.round(d.costoLote * 100) + cajas * Math.round(d.costoCaja * 100);
+  return {
+    vendibles: vendibles / 1000,
+    descartados: (cosechados - vendibles) / 1000,
+    cajas,
+    ingresos: ingresos / 100,
+    costo: costo / 100,
+    margen: (ingresos - costo) / 100,
+    precioEquilibrio: vendibles ? Math.ceil(costo * 1000 / vendibles) / 100 : null,
+  };
+}
+
 export const herramientasAgricolas = Object.freeze({
   biofertilizantes: {
     title: 'Bitácora de Aplicación',
@@ -182,6 +199,35 @@ export const herramientasAgricolas = Object.freeze({
       ['Tallos para cubrir costos', r.tallosEquilibrio === null
         ? 'Revisa el precio y el costo por tallo'
         : cantidad(r.tallosEquilibrio)],
+    ],
+  },
+  habanero: {
+    title: 'Mesa de Habanero',
+    description: 'Estima cuánto puedes vender de cada corte, cuántas cajas necesitas y cuánto te queda después de costos.',
+    course: 'Producción y Manejo de Chile Habanero',
+    theme: 'habanero',
+    example: { cosecha: 800, merma: 10, capacidadCaja: 20, precio: 42, costoLote: 16000, costoCaja: 30 },
+    formula: 'Kilos vendibles = cosecha menos la merma. Margen = ingresos − costo del corte − costo de las cajas.',
+    disclaimer: 'Usa datos de un mismo corte. Captura sus costos sin incluir las cajas. La última caja puede quedar incompleta.',
+    fields: [
+      p('cosecha', 'Peso cosechado (kg)', 0, 1000000, .001),
+      p('merma', 'Merma de la cosecha (%)', 0, 100),
+      p('capacidadCaja', 'Capacidad por caja (kg)', .1, 1000, .001),
+      p('precio', 'Precio de venta por kg (MXN)', 0, 10000, .01),
+      p('costoLote', 'Costo del corte sin cajas (MXN)', 0, 100000000, .01),
+      p('costoCaja', 'Costo por caja (MXN)', 0, 10000, .01),
+    ],
+    calculate: habanero,
+    metrics: r => [
+      ['Kilos vendibles', cantidad(r.vendibles, 'kg'), 'Después de la merma'],
+      ['Cajas necesarias', cantidad(r.cajas), 'Incluye la última caja parcial'],
+      ['Margen estimado', pesos(r.margen), 'Después de costos'],
+    ],
+    details: r => [
+      ['Peso descartado', cantidad(r.descartados, 'kg')],
+      ['Ingresos estimados', pesos(r.ingresos)],
+      ['Costo total del corte', pesos(r.costo)],
+      ['Precio mínimo por kg', r.precioEquilibrio === null ? 'Sin kilos vendibles' : pesos(r.precioEquilibrio)],
     ],
   },
 });
