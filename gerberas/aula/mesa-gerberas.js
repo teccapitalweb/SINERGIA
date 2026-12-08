@@ -1,7 +1,6 @@
-import { API_SINERGIA } from '../../componentes/cursos-individuales-config.js?v=2';
+import { CLAVE_SESION, leerSesion, verificarSesion } from './sesion-gerberas.js?v=1';
 
 const curso = 'gerberas';
-const claveSesion = 'sinergia_aula_token_' + curso;
 const estado = document.getElementById('mesa-gerberas-estado');
 const mensaje = document.getElementById('mesa-gerberas-mensaje');
 const acceso = document.getElementById('mesa-gerberas-acceso');
@@ -9,11 +8,6 @@ const reintentar = document.getElementById('mesa-gerberas-reintentar');
 const host = document.getElementById('mesa-gerberas-herramienta');
 let peticion;
 let desmontar;
-
-function leerSesion() {
-  try { return localStorage.getItem(claveSesion); }
-  catch { return null; }
-}
 
 function mostrarEstado(texto, accion) {
   host.hidden = true;
@@ -41,22 +35,12 @@ async function abrirMesa() {
   const limite = setTimeout(() => solicitud.abort(), 10000);
 
   try {
-    // Este recurso comprueba el JWT del aula, el curso de la sesión y el acceso vigente.
-    const respuesta = await fetch(API_SINERGIA + '/aula/gerberas/certificado', {
-      headers: { Authorization: 'Bearer ' + token },
-      cache: 'no-store',
-      signal: solicitud.signal
-    });
+    const email = await verificarSesion(token, solicitud.signal);
     if (solicitud !== peticion) return;
-    if (respuesta.status === 401 || respuesta.status === 403) {
+    if (!email) {
       mostrarEstado('Vuelve a entrar al aula con el correo de tu inscripción.', 'acceso');
       return;
     }
-    if (!respuesta.ok) throw new Error('Acceso temporalmente no disponible');
-
-    const datos = await respuesta.json();
-    const email = typeof datos?.alumno?.email === 'string' ? datos.alumno.email.trim().toLowerCase() : '';
-    if (datos?.ok !== true || !email) throw new Error('Respuesta de acceso incompleta');
 
     // Mismo identificador estable de la sesión del aula, sin guardar el correo en la bitácora.
     const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email));
@@ -82,7 +66,7 @@ async function abrirMesa() {
 
 reintentar.addEventListener('click', abrirMesa);
 window.addEventListener('storage', evento => {
-  if (evento.key === claveSesion || evento.key === null) abrirMesa();
+  if (evento.key === CLAVE_SESION || evento.key === null) abrirMesa();
 });
 window.addEventListener('pageshow', evento => {
   if (evento.persisted) abrirMesa();

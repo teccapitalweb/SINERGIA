@@ -12,14 +12,25 @@
   <link rel="apple-touch-icon" href="/img/pwa-192.png">
   <link rel="stylesheet" href="styles.css?v=13">
   <link rel="stylesheet" href="../../componentes/instalar-aula.css?v=instalar-perfil-1">
+  <link rel="stylesheet" href="panel.css?v=1">
+  <script type="module" src="panel.js?v=1"></script>
 </head>
-<body>
+<body data-gerberas-panel="cuenta">
+  <header class="aula-header">
+    <div class="header-container">
+      <a class="header-logo" href="index.html">
+        <img src="/img/logo-sinergia-256.png" alt="" width="38" height="38">
+        <span class="logo-text"><strong>Cultivo y Manejo de Gerberas</strong><span>Sinergia Agrícola · Aula</span></span>
+      </a>
+    </div>
+  </header>
   <main class="aula-perfil instalar-aula">
     <a class="aula-perfil__volver" href="index.html">← Volver al aula de Gerberas</a>
     <section class="aula-perfil__caja" aria-labelledby="titulo-cuenta">
       <h1 id="titulo-cuenta">Mi cuenta</h1>
       <p class="aula-perfil__nombre" data-alumno-nombre></p>
       <div id="instalar-aula-cuenta" class="instalar-aula instalar-aula--cuenta"></div>
+      <a class="aula-perfil__volver" href="certificado.html">Mi certificado</a>
       <button class="btn-salir" type="button">Cerrar sesión</button>
     </section>
   </main>

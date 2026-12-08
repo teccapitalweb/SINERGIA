@@ -813,6 +813,94 @@ svg.sx-art text{stroke:none}
   --t2: var(--dark);
   --t3: #73af63;
 }
+.mc[data-curso="habanero"] {
+  --a: #215847;
+  --a2: #133d33;
+  --dark: #0a2b23;
+  --gold: #ffb56e;
+  --gold2: #9d4a1f;
+  --bg: #f8f5ed;
+  --card: #fffdf8;
+  --ink: #19362d;
+  --soft: #445f52;
+  --mute: #576b60;
+  --tint: #e8efe7;
+  --halo: #d5e5d6;
+  --line: #e1dfd2;
+  --line2: #d6dccf;
+  --highlight: #f8d3ae;
+  --t1: #215847;
+  --t2: var(--dark);
+  --t3: #ffb56e;
+}
+.mc[data-curso="habanero"] .mc__side {
+  background: var(--a2);
+  border-inline-end-color: var(--dark);
+}
+.mc[data-curso="habanero"] .mc__side :is(.mc__glabel, .mc__ni) { color: #edf5eb; }
+.mc[data-curso="habanero"] .mc__side .mc__glabel { color: #bbd2c1; }
+.mc[data-curso="habanero"] .mc__side .mc__ni:hover { background: #ffffff19; }
+.mc[data-curso="habanero"] .mc__side .mc__ni.on { background: var(--gold); color: #422715; }
+.mc[data-curso="habanero"] .mc__side .mc__ni.on::before { display: none; }
+.mc[data-curso="habanero"] .mc__side .mc__ni:focus-visible { outline-color: var(--gold); }
+.mc[data-curso="habanero"] .mc__side-foot { border-color: #ffffff30; }
+.mc[data-curso="habanero"] .mc__hero {
+  background: linear-gradient(115deg, var(--card), #fff2e1);
+}
+.mc[data-curso="habanero"] .mc__hero .mc__banner img { object-position: center 46%; }
+.mc[data-curso="habanero"] .mc__subcurso a[aria-current="page"] {
+  background: var(--a2);
+  color: white;
+}
+.mc[data-curso="habanero"] .mc__grabaciones-en-preparacion { padding: 17px 16px; }
+.mc[data-curso="habanero"] .mc__grabaciones-en-preparacion h3 { font-size: 1rem; }
+.mc[data-curso="habanero"] .mc__grabaciones-en-preparacion p {
+  color: var(--soft);
+  font-size: .86rem;
+  line-height: 1.45;
+  margin-top: 4px;
+}
+.mc[data-curso="habanero"] .mc__temario-previo {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.mc[data-curso="habanero"] .mc__temario-previo li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: .86rem;
+}
+.mc[data-curso="habanero"] .mc__temario-previo span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #fce9d3;
+  color: #733a15;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 470px) {
+  .mc[data-curso="habanero"] .mc__subcurso {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .mc[data-curso="habanero"] .mc__subcurso a {
+    gap: 4px;
+    padding-inline: 3px;
+    font-size: .75rem;
+  }
+  .mc[data-curso="habanero"] .mc__subcurso svg { width: 15px; height: 15px; }
+}
 .mc [hidden] { display: none !important; }
 .mc__recomendados h2 { margin: 0 0 6px; font-size: clamp(1.15rem, 2vw, 1.45rem); }
 .mc__beneficio-alumno { margin: 0 0 16px; font-size: .9rem; color: var(--soft, #486354); line-height: 1.5; }
