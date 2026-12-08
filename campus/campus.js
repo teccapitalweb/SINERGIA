@@ -255,6 +255,7 @@ function tarjetaCurso(c) {
       ${c.contenidoListo ? `<div><div class="barra"><i style="width:${p.porcentaje}%"></i></div><div class="barra-txt" style="margin-top:6px"><span>${p.completadas.length} de ${p.total} clases vistas</span><b>${p.porcentaje}%</b></div></div>`
         : '<p class="sub" style="font-size:13.5px">Tu curso ya está en tu cuenta. Las grabaciones se publicarán aquí en cuanto estén listas.</p>'}
       ${accion}
+      ${c.slug === 'habanero' ? `<a class="btn btn-txt" href="${aula}/herramienta">${ICO.progreso} Abrir Mesa de Habanero</a>` : ''}
     </div>
   </article>`;
 }
