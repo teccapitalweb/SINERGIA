@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Curso: Producción y Manejo de Chile Habanero | Sinergia Agrícola</title>
-<meta name="description" content="Curso en vivo el 27 de julio con el Ing. Rodolfo Valentín Ávila (30+ años de experiencia). Cupo limitado. $550 MXN. Reconocimiento con QR y folio válido.">
+<meta name="description" content="Curso de producción y manejo de chile habanero con el Ing. Rodolfo Valentín Ávila. Cinco módulos grabados, materiales de campo y reconocimiento con QR.">
 
 <!-- Open Graph para Facebook Ads -->
 <meta property="og:title" content="Curso: Producción y Manejo de Chile Habanero">
-<meta property="og:description" content="En vivo · 27 de julio · $550 MXN · Cupo limitado · Reconocimiento institucional con QR">
+<meta property="og:description" content="Aprende a cultivar chile habanero a tu ritmo. Incluye materiales descargables y reconocimiento con QR.">
 <meta property="og:image" content="https://sinergiamexico.it.com/habanero/assets/promo-social.jpg">
 <meta property="og:url" content="https://sinergiamexico.it.com/habanero/">
 <meta property="og:type" content="website">
@@ -36,6 +36,12 @@
     --ink:#10201c;
     --ink-soft:#51665f;
     --line:rgba(16,32,28,.1);
+    --hab-gutter:clamp(23px,5.9vw,28px);
+    --hab-paper:#fff6e9;
+    --hab-ink:#133d33;
+    --hab-action:#ffb56e;
+    --hab-action-hover:#ffc58e;
+    --hab-action-ink:#422715;
   }
   *{box-sizing:border-box;margin:0;}
   html{scroll-behavior:smooth;}
@@ -47,88 +53,89 @@
   img{display:block;max-width:100%;}
   .wrap{max-width:1000px;margin:0 auto;padding:0 20px;}
 
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:10px;
-    padding:17px 32px;border-radius:14px;font-weight:800;font-size:1.05rem;
-    text-decoration:none;font-family:'Archivo';cursor:pointer;
-    transition:transform .15s ease, box-shadow .15s ease;
-  }
-  .btn-fire{
-    background:linear-gradient(180deg,var(--naranja),var(--naranja-osc));
-    color:#fff;
-    box-shadow:0 6px 0 #a83700, 0 16px 30px -8px rgba(255,92,0,.5);
-  }
-  .btn-fire:active{transform:translateY(4px);box-shadow:0 2px 0 #a83700;}
-  .btn-fire:hover{transform:translateY(-2px);}
-  .pulse{animation:pulse 2.2s infinite;}
-  @keyframes pulse{
-    0%,100%{box-shadow:0 6px 0 #a83700, 0 16px 30px -8px rgba(255,92,0,.5);}
-    50%{box-shadow:0 6px 0 #a83700, 0 16px 44px -4px rgba(255,92,0,.85);}
-  }
-
   /* ============ HERO ============ */
+  .hab-topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:9px;
+    min-height:61px;padding:7px max(var(--hab-gutter),calc((100% - 1164px) / 2));
+    color:var(--hab-ink);background:var(--hab-paper);border-bottom:1px solid #ebdcc8;
+  }
+  .hab-topbar__brand{
+    display:inline-flex;align-items:center;gap:6px;min-width:0;
+    font:800 .81rem/1.12 'Archivo','Inter',sans-serif;text-decoration:none;color:inherit;
+  }
+  .hab-topbar__brand img{width:26px;height:26px;flex:0 0 26px;object-fit:contain;}
+  .hab-topbar nav{display:flex;align-items:center;gap:8px;}
+  .hab-topbar nav a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;}
+  .hab-topbar .sgi-acceso-aula{color:inherit;font-size:.78rem;font-weight:750;text-underline-offset:3px;}
+  .hab-topbar__buy{
+    padding:8px 11px;border-radius:9px;background:var(--hab-action);color:var(--hab-action-ink);
+    text-decoration:none;font-size:.78rem;font-weight:800;
+  }
   .hero{
-    background:
-      radial-gradient(90% 90% at 100% 0%, rgba(255,92,0,.22), transparent 55%),
-      linear-gradient(170deg, #0d4b43 0%, var(--verde-osc) 45%, var(--verde-negro) 100%);
-    color:#fff;text-align:center;
-    padding:38px 0 46px;position:relative;overflow:hidden;
+    padding:18px var(--hab-gutter) 26px;color:var(--hab-paper);text-align:center;
+    background:radial-gradient(ellipse at 96% 0%,#465442,transparent 65%),var(--hab-ink);
   }
-  .live-pill{
-    display:inline-flex;align-items:center;gap:8px;
-    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
-    padding:7px 16px;border-radius:100px;font-size:.8rem;font-weight:700;
-    letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px;
+  .hab-grid{
+    max-width:560px;margin-inline:auto;display:grid;gap:14px;
+    grid-template-areas:'badges' 'video' 'content';
   }
-  .live-dot{width:8px;height:8px;border-radius:50%;background:#ff3b3b;animation:blink 1.4s infinite;}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .hab-grid > [data-sgi-venta]{grid-area:badges;justify-content:center;}
+  .hab-video{
+    grid-area:video;min-width:0;position:relative;aspect-ratio:16 / 9;
+    border:1px solid #799286;border-radius:15px;overflow:hidden;
+    background:#12261e url('assets/chiles-hero.jpg') center / cover no-repeat;
+    box-shadow:0 12px 32px -20px #082b1c;
+  }
+  .hab-video video{display:block;width:100%;height:100%;object-fit:contain;background:#12261e;}
+  .hab-video [hidden]{display:none !important;}
+  .hab-video__espera{position:absolute;inset:0;display:grid;place-items:center;padding:12px;background:#0d22183d;}
+  .hab-video__espera small{padding:6px 10px;border-radius:8px;color:var(--hab-paper);background:#12332b;}
+  .hab-contenido{grid-area:content;min-width:0;}
   .hero h1{
-    font-size:clamp(2rem,7.5vw,3.6rem);font-weight:900;text-transform:uppercase;
-    max-width:18ch;margin:0 auto 10px;
+    max-width:19ch;margin:0 auto 9px;color:var(--hab-paper);
+    font-size:clamp(1.72rem,7.1vw,3.1rem);font-weight:900;line-height:1.06;
+    letter-spacing:-.035em;text-wrap:balance;
   }
-  .hero h1 em{color:var(--amarillo);font-style:normal;}
+  .hero h1 em{color:var(--hab-action);font-style:normal;}
   .hero-sub{
-    color:rgba(255,255,255,.85);font-size:clamp(.98rem,3vw,1.12rem);
-    max-width:46ch;margin:0 auto 22px;line-height:1.55;
+    max-width:43ch;margin:0 auto 14px;color:#f3eee3;font-size:.94rem;line-height:1.5;text-wrap:pretty;
   }
-  .hero-sub b{color:#fff;}
-
-  .hero-img{
-    max-width:520px;margin:0 auto 24px;border-radius:18px;overflow:hidden;
-    border:3px solid rgba(255,255,255,.15);
-    box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
-    transform:rotate(-1.2deg);
-  }
-  .hero-img img{width:100%;}
-
-  /* Countdown */
-  .count-label{
-    font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--amarillo);font-weight:700;margin-bottom:10px;
-  }
-  .countdown{
-    display:flex;justify-content:center;gap:10px;margin-bottom:26px;
-  }
-  .count-box{
-    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
-    border-radius:12px;padding:10px 0;width:70px;
-  }
-  .count-box b{font-family:'Archivo';font-size:1.7rem;font-weight:800;display:block;}
-  .count-box span{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);}
-
   .hero-price-row{
-    display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:8px;
+    display:grid;justify-items:center;gap:6px;margin:0 0 13px;padding:11px 12px;
+    border:1px solid #ebdcc8;border-top:3px solid var(--hab-action);border-radius:14px;
+    color:var(--hab-ink);background:var(--hab-paper);text-align:center;
   }
-  .hero-price{
-    font-family:'Archivo';font-weight:900;font-size:clamp(2.4rem,9vw,3.4rem);color:var(--amarillo);
+  .hero-price{white-space:nowrap;font:900 clamp(1.8rem,8.1vw,2.72rem)/1 'Archivo',sans-serif;}
+  .hero-price small{font:800 .41em/1 'Inter',sans-serif;}
+  .hab-price-note{font-size:.78rem;font-weight:650;}
+  .hab-beneficios{
+    width:fit-content;max-width:100%;display:grid;gap:5px;margin:0 auto 13px;padding:0;
+    list-style:none;text-align:left;color:#f3eee3;font-size:.84rem;
   }
-  .hero-price small{font-size:.38em;font-weight:700;color:rgba(255,255,255,.7);vertical-align:middle;}
-  .cupo-tag{
-    background:var(--naranja);color:#fff;font-weight:800;font-size:.78rem;
-    padding:8px 14px;border-radius:8px;text-transform:uppercase;letter-spacing:.05em;
-    transform:rotate(2deg);
+  .hab-beneficios li{display:flex;gap:7px;align-items:flex-start;line-height:1.35;}
+  .hab-beneficios li span{color:var(--hab-action);font-weight:850;}
+  .hab-cta{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    width:100%;min-height:47px;padding:10px 12px;border:0;border-radius:11px;
+    background:var(--hab-action);color:var(--hab-action-ink);text-decoration:none;
+    font:850 clamp(.91rem,3.8vw,1.04rem)/1.3 'Archivo','Inter',sans-serif;
   }
-  .hero-note{font-size:.82rem;color:rgba(255,255,255,.6);margin-top:14px;}
+  .hab-cta__texto{white-space:nowrap;}
+  .hab-cta:hover,.hab-topbar__buy:hover{background:var(--hab-action-hover);}
+  .hab-topbar a:focus-visible,.hab-cta:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+  .hab-cta:focus-visible{outline-color:var(--hab-paper);}
+  .hero-note{margin:7px 0 0;color:#f3eee3;font-size:.75rem;line-height:1.45;}
+  @media (min-width:900px){
+    .hero{padding-block:35px 39px;text-align:left;}
+    .hab-grid{
+      max-width:1164px;grid-template-areas:'badges video' 'content video';
+      grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:16px clamp(24px,4vw,56px);
+    }
+    .hab-grid > [data-sgi-venta]{justify-content:flex-start;}
+    .hab-video{align-self:center;}
+    .hero :is(h1,.hero-sub,.hab-beneficios){margin-inline:0;}
+    .hero :is(.hero-price-row,.hab-cta,[data-sgi-regalo-card]){max-width:390px;margin-inline:0;}
+  }
 
   /* ============ LOGOS ============ */
   .trusted{background:var(--crema);padding:38px 0 34px;border-bottom:1px solid var(--line);}
@@ -151,31 +158,26 @@
   .track img:hover{filter:none;opacity:1;}
 
   /* ============ TABS ============ */
-  .tabs-section{padding:56px 0 30px;}
-  .tabs-head{text-align:center;margin-bottom:30px;}
+  .tabs-section{padding:clamp(38px,6vw,56px) 0 30px;}
+  .tabs-section .wrap{padding-inline:var(--hab-gutter);}
+  .tabs-head{text-align:center;margin-bottom:clamp(20px,4vw,30px);}
   .tabs-head h2{font-size:clamp(1.5rem,5vw,2.2rem);color:var(--verde-negro);font-weight:800;}
   .tabbar{
-    display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;
-    border-bottom:2px solid var(--line);margin-bottom:30px;
-    scrollbar-width:none;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(3px,1vw,8px);
+    margin-bottom:24px;padding:5px;border:1px solid #deebe0;border-radius:14px;background:#edf4ec;
   }
-  .tabbar::-webkit-scrollbar{display:none;}
   .tab-btn{
-    background:none;border:none;cursor:pointer;
-    font-family:'Archivo';font-weight:700;font-size:.98rem;color:var(--ink-soft);
-    padding:14px 18px;white-space:nowrap;position:relative;flex-shrink:0;
-    transition:color .2s;
+    min-height:49px;padding:6px 2px;border:none;border-radius:9px;cursor:pointer;
+    background:transparent;color:#345749;font:750 clamp(.66rem,2.65vw,.92rem)/1.2 'Inter',sans-serif;
+    text-wrap:balance;transition:background-color .16s ease,color .16s ease;
   }
-  .tab-btn::after{
-    content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;
-    background:var(--naranja);border-radius:3px 3px 0 0;
-    transform:scaleX(0);transition:transform .25s ease;
-  }
-  .tab-btn.active{color:var(--verde-negro);}
-  .tab-btn.active::after{transform:scaleX(1);}
+  .tab-btn:hover{background:#e1eee2;color:var(--hab-ink);}
+  .tab-btn.active{background:var(--hab-ink);color:var(--hab-paper);}
+  .tab-btn:focus-visible{outline:2px solid var(--hab-ink);outline-offset:2px;}
   .tab-panel{display:none;animation:fadeUp .35s ease;}
   .tab-panel.active{display:block;}
   @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  @media (prefers-reduced-motion:reduce){.track,.tab-panel{animation:none;}}
 
   /* Tab: Qué aprenderás */
   .learn-grid{display:grid;gap:12px;}
@@ -239,9 +241,10 @@
 
   /* ============ BLOQUE DE COMPRA ============ */
   .buy{padding:26px 0 60px;}
+  .buy .wrap{padding-inline:var(--hab-gutter);}
   .buy-card{
-    background:linear-gradient(160deg,#0d4b43,var(--verde-negro));
-    border-radius:26px;padding:40px 24px;text-align:center;color:#fff;
+    background:linear-gradient(160deg,#16483b,var(--verde-negro));
+    border-radius:24px;padding:clamp(27px,5vw,40px) clamp(15px,4vw,24px);text-align:center;color:#fff;
     position:relative;overflow:hidden;
   }
   .buy-card::before{
@@ -249,13 +252,8 @@
     background:radial-gradient(70% 60% at 85% 10%, rgba(255,92,0,.28), transparent 60%);
   }
   .buy-card > *{position:relative;}
-  .buy-tag{
-    display:inline-block;background:var(--amarillo);color:var(--verde-negro);
-    font-family:'Archivo';font-weight:800;font-size:.78rem;letter-spacing:.08em;
-    text-transform:uppercase;padding:8px 16px;border-radius:8px;margin-bottom:16px;
-    transform:rotate(-1.5deg);
-  }
-  .buy-price{font-family:'Archivo';font-weight:900;font-size:clamp(3rem,12vw,4.4rem);color:var(--amarillo);line-height:1;}
+  .buy-card > [data-sgi-venta]{margin-bottom:16px;}
+  .buy-price{font-family:'Archivo';font-weight:900;font-size:clamp(1.85rem,8.2vw,3.7rem);color:var(--hab-action);line-height:1;white-space:nowrap;}
   .buy-price small{font-size:.32em;color:rgba(255,255,255,.7);font-weight:700;}
   .buy-date{margin:8px 0 24px;font-size:.95rem;color:rgba(255,255,255,.8);font-weight:600;}
   .buy-includes{
@@ -263,6 +261,7 @@
   }
   .buy-includes div{display:flex;gap:10px;align-items:center;font-size:.92rem;font-weight:500;}
   .buy-includes svg{flex-shrink:0;color:var(--amarillo);}
+  .buy-card .hab-cta{max-width:340px;margin-inline:auto;}
   .garantia{margin-top:16px;font-size:.8rem;color:rgba(255,255,255,.55);}
 
   /* ============ FOOTER ============ */
@@ -280,14 +279,16 @@
   }
   .sticky-cta{
     position:fixed;left:0;right:0;bottom:0;z-index:55;
-    background:rgba(6,33,30,.97);backdrop-filter:blur(10px);
-    padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;
-    border-top:2px solid var(--naranja);transition:transform .3s ease;
+    background:var(--hab-paper);
+    padding:8px max(var(--hab-gutter),calc((100% - 1164px) / 2)) calc(8px + env(safe-area-inset-bottom));
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    border-top:1px solid #ebdcc8;transition:transform .3s ease;
   }
-  .sticky-price{color:#fff;line-height:1.2;}
-  .sticky-price b{font-family:'Archivo';font-size:1.2rem;color:var(--amarillo);}
-  .sticky-price span{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.6);}
-  .sticky-cta .btn{padding:12px 22px;font-size:.92rem;border-radius:11px;}
+  .sticky-price{color:var(--hab-ink);line-height:1.2;}
+  .sticky-price b{font-family:'Archivo';font-size:1.12rem;white-space:nowrap;}
+  .sticky-price span{display:block;font-size:.72rem;color:#466052;}
+  .sticky-cta .hab-cta{width:auto;min-height:44px;padding:9px 15px;font-size:.88rem;white-space:nowrap;}
+  .sticky-cta .hab-cta:focus-visible{outline-color:var(--hab-ink);}
 
   /* ============ MODAL CHECKOUT EMBEBIDO ============ */
   .pay-overlay{
@@ -339,26 +340,25 @@
     .inc-grid{grid-template-columns:1fr 1fr;}
     .buy-card{padding:52px 60px;}
     .learn-grid{grid-template-columns:1fr 1fr;}
-    .tabbar{justify-content:center;}
   }
 
   /* ============ MEJORAS DE CONVERSIÓN (stats · testimonios · garantía · FAQ) ============ */
   :root{ --brand-primary:var(--verde); --brand-soft:var(--crema); }
 
-  .stats-section { padding: 40px 20px; background: var(--brand-soft); }
-  .stats-grid { max-width: 1100px; margin: 0 auto; display: grid;
-                grid-template-columns: repeat(4, 1fr); gap: 24px;
-                text-align: center; }
-  .stat-item { padding: 16px; }
-  .stat-number { font-size: 48px; font-weight: 800;
-                 color: var(--brand-primary); line-height: 1;
-                 margin-bottom: 8px; }
-  .stat-decimal { font-size: 24px; font-weight: 600; opacity: 0.7; }
-  .stat-label { font-size: 14px; color: #555; font-weight: 500;
-                text-transform: uppercase; letter-spacing: 0.5px; }
-  @media (max-width: 768px) {
-    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .stat-number { font-size: 36px; }
+  .stats-section{padding:clamp(23px,5vw,42px) var(--hab-gutter);background:var(--hab-paper);}
+  .stats-grid{
+    max-width:1000px;margin-inline:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:clamp(3px,1vw,13px);text-align:center;
+  }
+  .stat-item{min-width:0;padding:8px 2px;}
+  .stat-number{
+    margin-bottom:5px;color:var(--hab-ink);white-space:nowrap;letter-spacing:-.035em;
+    font:850 clamp(.96rem,4.6vw,2.55rem)/1 'Archivo','Inter',sans-serif;
+  }
+  .stat-decimal{font-size:.65em;font-weight:700;}
+  .stat-label{
+    color:#466052;font-size:clamp(.6rem,2.5vw,.82rem);line-height:1.2;
+    font-weight:700;text-wrap:balance;overflow-wrap:anywhere;
   }
 
   .testimonials-section { padding: 60px 20px; background: #f9f9f9; }
@@ -425,57 +425,64 @@
   .faq-whatsapp-btn:hover { background: #1DA851; transform: translateY(-1px); }
 </style>
 <link rel="stylesheet" href="/componentes/curso-individual.css?v=6">
+<link rel="stylesheet" href="/componentes/lanzamiento-cursos.css?v=1">
 <link rel="stylesheet" href="/componentes/acceso-curso.css">
+<link rel="stylesheet" href="/componentes/video-promocional.css?v=1">
 <script src="/cookies.js?v=cursos-1" defer></script>
 </head>
 <body data-curso-individual="habanero">
 
 <!-- ============ HERO ============ -->
-<header class="hero">
-  <div class="wrap">
-    <div class="live-pill"><span class="live-dot"></span> Curso en vivo · Clases online</div>
-    <div><a href="/campus/#/cursos" class="sgi-campus-link sgi-acceso-aula">Ya compré · Entrar a mi curso</a></div>
-    <h1>Domina el cultivo de <em>chile habanero</em></h1>
-    <p class="hero-sub">De la plántula a la venta: nutrición, riego, plagas y comercialización con el <b>Ing. Rodolfo Valentín Ávila</b> — 30+ años de experiencia en campo.</p>
-
-    <div class="hero-img" style="position:relative;">
-      <video id="heroVideo" src="assets/video-curso.mp4" poster="assets/chiles-hero.jpg"
-             autoplay muted loop playsinline preload="metadata"
-             style="width:100%;display:block;"></video>
-      <button id="soundBtn" aria-label="Activar sonido"
-        style="position:absolute;bottom:12px;right:12px;z-index:2;cursor:pointer;
-               display:flex;align-items:center;gap:8px;
-               background:rgba(6,33,30,.85);backdrop-filter:blur(6px);
-               border:1px solid rgba(255,255,255,.3);border-radius:100px;
-               color:#fff;font-family:'Archivo';font-weight:700;font-size:.78rem;
-               padding:9px 16px;">
-        <svg id="icMuted" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3v6h3l5 4V5z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M22 9l-6 6M16 9l6 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <svg id="icSound" width="16" height="16" viewBox="0 0 24 24" fill="none" style="display:none;"><path d="M11 5L6 9H3v6h3l5 4V5z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span id="soundLabel">Activar sonido</span>
-      </button>
-    </div>
-
-    <p class="count-label">Iniciamos el 27 de julio · faltan</p>
-    <div class="countdown" id="countdown">
-      <div class="count-box"><b id="cd-d">--</b><span>días</span></div>
-      <div class="count-box"><b id="cd-h">--</b><span>hrs</span></div>
-      <div class="count-box"><b id="cd-m">--</b><span>min</span></div>
-      <div class="count-box"><b id="cd-s">--</b><span>seg</span></div>
-    </div>
-
-    <div class="hero-price-row">
-      <span class="hero-price">$<span data-precio="numero">550</span> <small>MXN</small></span>
-      <span class="cupo-tag">Cupo limitado</span>
-    </div>
-
-    <aside data-sgi-regalo-card aria-label="Promoción de Riego" hidden></aside>
-    <a class="btn btn-fire pulse js-buy" href="#" rel="noopener">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/></svg>
-      QUIERO MI LUGAR
-    </a>
-    <p class="hero-note">Pago seguro con tarjeta vía Stripe · Reconocimiento con QR y folio válido</p>
-  </div>
+<header class="hab-topbar">
+  <a class="hab-topbar__brand" href="/">
+    <img src="/img/logo-sinergia-256.png" alt="" width="26" height="26">
+    <span>Sinergia Agrícola</span>
+  </a>
+  <nav aria-label="Acceso al curso">
+    <a href="/campus/#/cursos" class="sgi-campus-link sgi-acceso-aula" aria-label="Ya compré. Entrar a mi aula">Mi aula</a>
+    <a href="#precio-habanero" class="hab-topbar__buy">Inscribirme</a>
+  </nav>
 </header>
+<section class="hero" aria-labelledby="habanero-title">
+  <div class="hab-grid">
+    <div class="sgi-venta-estado" data-sgi-venta>
+      <span class="sgi-venta-abierta">Inscripciones abiertas</span>
+      <span class="sgi-venta-cupos">15 cupos disponibles</span>
+    </div>
+
+    <div class="hab-video" data-sgi-video-promo>
+      <video id="heroVideo" aria-label="Video promocional del curso" poster="assets/chiles-hero.jpg"
+             controls autoplay muted loop playsinline preload="metadata" hidden>
+        <source src="assets/video-curso.mp4" type="video/mp4">
+      </video>
+      <button class="sgi-video-sonido" type="button" aria-controls="heroVideo" hidden>Activar sonido</button>
+      <div class="hab-video__espera" data-sgi-video-espera>
+        <small role="status">Cargando el video promocional…</small>
+      </div>
+    </div>
+
+    <div class="hab-contenido">
+      <h1 id="habanero-title">Domina el cultivo de <em>chile habanero</em></h1>
+      <p class="hero-sub">De la plántula a la venta con el <b>Ing. Rodolfo Valentín Ávila</b>.</p>
+
+      <div class="hero-price-row" id="precio-habanero">
+        <span class="hero-price">$<span data-precio="numero">550</span> <small>MXN</small></span>
+        <span class="hab-price-note">Pago único · Curso en línea</span>
+      </div>
+
+      <aside data-sgi-regalo-card aria-label="Promoción de Riego" hidden></aside>
+      <ul class="hab-beneficios">
+        <li><span aria-hidden="true">✓</span> 5 módulos grabados, a tu ritmo</li>
+        <li><span aria-hidden="true">✓</span> Manual, plantillas Excel y listas de campo</li>
+        <li><span aria-hidden="true">✓</span> Reconocimiento con QR y folio</li>
+      </ul>
+      <a class="hab-cta js-buy" href="#inscribete">
+        <span class="hab-cta__texto">Inscribirme por $<span data-precio="numero">550</span></span><span aria-hidden="true">&rarr;</span>
+      </a>
+      <p class="hero-note">Pago seguro con tarjeta vía Stripe</p>
+    </div>
+  </div>
+</section>
 
 <!-- ============ EMPRESAS QUE CONFÍAN ============ -->
 <section class="trusted">
@@ -550,15 +557,15 @@
       <h2>Todo sobre el curso</h2>
     </div>
 
-    <div class="tabbar" role="tablist">
-      <button class="tab-btn active" data-tab="aprenderas" role="tab">Qué aprenderás</button>
-      <button class="tab-btn" data-tab="incluye" role="tab">Qué incluye</button>
-      <button class="tab-btn" data-tab="temario" role="tab">Temario</button>
-      <button class="tab-btn" data-tab="ponente" role="tab">Ponente</button>
+    <div class="tabbar" role="tablist" aria-label="Contenido del curso">
+      <button type="button" class="tab-btn active" id="boton-aprenderas" aria-controls="tab-aprenderas" aria-selected="true" role="tab">Qué aprenderás</button>
+      <button type="button" class="tab-btn" id="boton-incluye" aria-controls="tab-incluye" aria-selected="false" tabindex="-1" role="tab">Qué incluye</button>
+      <button type="button" class="tab-btn" id="boton-temario" aria-controls="tab-temario" aria-selected="false" tabindex="-1" role="tab">Temario</button>
+      <button type="button" class="tab-btn" id="boton-ponente" aria-controls="tab-ponente" aria-selected="false" tabindex="-1" role="tab">Ponente</button>
     </div>
 
     <!-- TAB: QUÉ APRENDERÁS -->
-    <div class="tab-panel active" id="tab-aprenderas">
+    <div class="tab-panel active" id="tab-aprenderas" role="tabpanel" aria-labelledby="boton-aprenderas" tabindex="0">
       <div class="learn-grid">
         <div class="learn-item">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -580,7 +587,7 @@
     </div>
 
     <!-- TAB: QUÉ INCLUYE -->
-    <div class="tab-panel" id="tab-incluye">
+    <div class="tab-panel" id="tab-incluye" role="tabpanel" aria-labelledby="boton-incluye" tabindex="0">
       <div class="inc-grid">
         <div class="inc-card">
           <div class="inc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#fff" stroke-width="1.7"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></div>
@@ -600,7 +607,7 @@
         </div>
         <div class="inc-card">
           <div class="inc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="1.7"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><h4>Acceso a la grabación</h4><p>Si no puedes en vivo, la sesión queda disponible para que la veas después.</p></div>
+          <div><h4>Acceso a las grabaciones</h4><p>Estudia los módulos a tu ritmo y vuelve a consultarlos cuando lo necesites.</p></div>
         </div>
         <div class="inc-card inc-vip">
           <div class="inc-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M17 20a5 5 0 00-10 0" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="9" r="4" stroke="#fff" stroke-width="1.7"/><path d="M20 8v4M22 10h-4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></div>
@@ -610,7 +617,7 @@
     </div>
 
     <!-- TAB: TEMARIO -->
-    <div class="tab-panel" id="tab-temario">
+    <div class="tab-panel" id="tab-temario" role="tabpanel" aria-labelledby="boton-temario">
 
       <details class="mod" open>
         <summary><span class="mod-num">01</span><span class="t">Fundamentos del cultivo</span>
@@ -680,7 +687,7 @@
     </div>
 
     <!-- TAB: PONENTE -->
-    <div class="tab-panel" id="tab-ponente">
+    <div class="tab-panel" id="tab-ponente" role="tabpanel" aria-labelledby="boton-ponente" tabindex="0">
       <div class="speaker">
         <div class="speaker-photo">
           <img src="assets/instructor-retrato.jpg" alt="Ing. Rodolfo Valentín Ávila" loading="lazy">
@@ -777,13 +784,13 @@
       </details>
       <details class="faq-item">
         <summary>
-          <span>¿Y si no puedo conectarme en vivo el día del curso?</span>
+          <span>¿Puedo ver las clases a mi ritmo?</span>
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
         </summary>
         <div class="faq-answer">
-          <p>Todas las clases quedan grabadas y disponibles para ti. Puedes verlas cuando quieras, cuantas veces necesites. El acceso a las grabaciones no tiene fecha de caducidad.</p>
+          <p>Las clases están grabadas. Puedes verlas en el Campus cuando quieras y volver a consultarlas cuando las necesites. El acceso a las grabaciones no tiene fecha de caducidad.</p>
         </div>
       </details>
       <details class="faq-item">
@@ -869,22 +876,22 @@
 <section class="buy" id="inscribete">
   <div class="wrap">
     <div class="buy-card">
-      <span class="buy-tag">Inscripciones abiertas</span>
+      <div class="sgi-venta-estado" data-sgi-venta>
+        <span class="sgi-venta-abierta">Inscripciones abiertas</span>
+        <span class="sgi-venta-cupos">15 cupos disponibles</span>
+      </div>
       <div class="buy-price">$<span data-precio="numero">550</span> <small>MXN</small></div>
-      <p class="buy-date">Pago único · Iniciamos el 27 de julio</p>
+      <p class="buy-date">Pago único · Curso en línea</p>
       <aside data-sgi-regalo-card aria-label="Promoción de Riego" hidden></aside>
       <div class="buy-includes">
-        <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> 5 módulos en vivo + acceso a la grabación</div>
+        <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> 5 módulos grabados para estudiar a tu ritmo</div>
         <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Manual, plantillas Excel y checklists de campo</div>
         <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Certificado digital con QR y folio válido</div>
         <div><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Grupo VIP de WhatsApp con otros productores</div>
       </div>
-      <a class="btn btn-fire pulse js-buy" href="#" rel="noopener">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/></svg>
-        INSCRIBIRME AHORA
-      </a>
+      <a class="hab-cta js-buy" href="#inscribete">Inscribirme ahora</a>
       <a href="/campus/#/cursos" class="sgi-campus-link">Ya compré · Abrir mi Campus Sinergia</a>
-      <p class="garantia">Pago seguro procesado por Stripe · El cupo se asigna por orden de pago</p>
+      <p class="garantia">Pago seguro procesado por Stripe</p>
     </div>
   </div>
 </section>
@@ -910,8 +917,8 @@
 
 <!-- ============ STICKY CTA ============ -->
 <div class="sticky-cta" id="stickyCta">
-  <div class="sticky-price"><b data-precio="formato">$550 MXN</b><span>Inicia 27 de julio</span></div>
-  <a class="btn btn-fire js-buy" href="#" rel="noopener">Inscribirme</a>
+  <div class="sticky-price"><b data-precio="formato">$550 MXN</b><span>Pago único</span></div>
+  <a class="hab-cta js-buy" href="#inscribete">Inscribirme</a>
 </div>
 
 <!-- ============ MODAL DE PAGO EMBEBIDO ============ -->
@@ -1040,50 +1047,30 @@
     });
   });
 
-  // ===== Sonido del video del hero =====
-  var heroVid = document.getElementById('heroVideo');
-  var soundBtn = document.getElementById('soundBtn');
-  if (heroVid && soundBtn) {
-    soundBtn.addEventListener('click', function(){
-      heroVid.muted = !heroVid.muted;
-      var on = !heroVid.muted;
-      document.getElementById('icMuted').style.display = on ? 'none' : 'block';
-      document.getElementById('icSound').style.display = on ? 'block' : 'none';
-      document.getElementById('soundLabel').textContent = on ? 'Silenciar' : 'Activar sonido';
-      if (on) { heroVid.currentTime = 0; heroVid.play(); }
-    });
-  }
-
-  // ===== Countdown al 27 de julio 2026 =====
-  var target = new Date('2026-07-27T00:00:00-06:00').getTime();
-  function pad(n){return n<10?'0'+n:n;}
-  function tick(){
-    var diff = target - Date.now();
-    if(diff <= 0){
-      document.getElementById('cd-d').textContent='0';
-      document.getElementById('cd-h').textContent='00';
-      document.getElementById('cd-m').textContent='00';
-      document.getElementById('cd-s').textContent='00';
-      document.querySelector('.count-label').textContent='¡El curso ya comenzó! Pregunta por disponibilidad';
-      return;
-    }
-    document.getElementById('cd-d').textContent = Math.floor(diff/86400000);
-    document.getElementById('cd-h').textContent = pad(Math.floor(diff%86400000/3600000));
-    document.getElementById('cd-m').textContent = pad(Math.floor(diff%3600000/60000));
-    document.getElementById('cd-s').textContent = pad(Math.floor(diff%60000/1000));
-    setTimeout(tick, 1000);
-  }
-  tick();
-
   // ===== Tabs =====
   var tabBtns = document.querySelectorAll('.tab-btn');
-  var panels = document.querySelectorAll('.tab-panel');
-  tabBtns.forEach(function(btn){
+  tabBtns.forEach(function(btn, index){
     btn.addEventListener('click', function(){
-      tabBtns.forEach(function(b){b.classList.remove('active');});
-      panels.forEach(function(p){p.classList.remove('active');});
-      btn.classList.add('active');
-      document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+      tabBtns.forEach(function(tab){
+        var activa = tab === btn;
+        tab.classList.toggle('active', activa);
+        tab.setAttribute('aria-selected', String(activa));
+        tab.tabIndex = activa ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).classList.toggle('active', activa);
+      });
+    });
+    btn.addEventListener('keydown', function(event){
+      var destino;
+      switch(event.key){
+        case 'ArrowLeft': destino = (index + tabBtns.length - 1) % tabBtns.length; break;
+        case 'ArrowRight': destino = (index + 1) % tabBtns.length; break;
+        case 'Home': destino = 0; break;
+        case 'End': destino = tabBtns.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      tabBtns[destino].click();
+      tabBtns[destino].focus();
     });
   });
 
@@ -1110,5 +1097,6 @@
 <script>Precios.init('habanero');</script>
 
 <script type="module" src="/componentes/curso-individual.js?v=8"></script>
+<script type="module" src="/componentes/video-promocional.js?v=1"></script>
 </body>
 </html>
