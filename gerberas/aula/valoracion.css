@@ -1,0 +1,66 @@
+.gerberas-valoracion {
+  padding-block: 10px 36px;
+}
+.gerberas-valoracion [hidden] { display: none !important; }
+.gerberas-valoracion__tarjeta {
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid #ead4df;
+  border-radius: 16px;
+  background: #fffafd;
+  color: #48192f;
+}
+.gerberas-valoracion h2 { margin: 0 0 6px; font-size: 1.35rem; }
+.gerberas-valoracion p { margin: 8px 0; }
+.gerberas-valoracion fieldset { border: 0; padding: 0; margin: 14px 0; min-width: 0; }
+.gerberas-valoracion legend,
+.gerberas-valoracion__comentario { font-weight: 650; }
+.gerberas-valoracion__comentario small { font-size: .83em; font-weight: 400; }
+.gerberas-valoracion__estrellas {
+  display: flex;
+  gap: 5px;
+  max-width: 100%;
+  margin-top: 7px;
+}
+.gerberas-valoracion__estrellas label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 1 44px;
+  min-height: 44px;
+  font-size: 1.32rem;
+  border-radius: 8px;
+  border: 1px solid #ddc4cf;
+  color: #79596b;
+  background: #fff;
+  cursor: pointer;
+}
+.gerberas-valoracion__estrellas :is(input, .gerberas-valoracion__sr) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.gerberas-valoracion__estrellas label:has(input:checked),
+.gerberas-valoracion__estrellas label:has(~ label input:checked) {
+  color: #782148;
+  background: #ffe2ee;
+  border-color: #c586a2;
+}
+.gerberas-valoracion__estrellas label:focus-within {
+  outline: 2px solid #782148;
+  outline-offset: 2px;
+}
+.gerberas-valoracion textarea {
+  display: block;
+  width: 100%;
+  max-width: 45rem;
+  margin: 6px 0 12px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #cba9ba;
+  font: inherit;
+  resize: vertical;
+}
+.gerberas-valoracion button { min-height: 44px; }
+.gerberas-valoracion button:disabled { opacity: .7; cursor: wait; }

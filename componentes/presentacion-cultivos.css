@@ -1,0 +1,97 @@
+.sg-course-intro {
+  --sg-intro-bg: #13392e;
+  --sg-intro-shade: #102d26;
+  --sg-intro-accent: #ffc788;
+  --sg-intro-glow: #ffca8566;
+  background: radial-gradient(ellipse at 50% 0%, var(--sg-intro-bg), var(--sg-intro-shade) 90%);
+  color: #fff;
+}
+
+.sg-course-intro--gerberas {
+  --sg-intro-bg: #592947;
+  --sg-intro-shade: #32182a;
+  --sg-intro-accent: #ffc3df;
+  --sg-intro-glow: #ffb1d56b;
+}
+
+.sg-course-intro__layout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 32rem);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  padding: clamp(1.625rem, 3vw, 2.25rem) clamp(1.25rem, 5vw, 2.5rem);
+}
+
+.sg-course-intro__icon {
+  display: block;
+  width: clamp(7.5rem, 16vw, 10rem);
+  height: auto;
+  filter: drop-shadow(0 0 4px var(--sg-intro-glow)) drop-shadow(0 0 12px var(--sg-intro-glow));
+}
+
+.sg-course-intro h2 {
+  margin: 0;
+  font: 800 clamp(1.55rem, 3.1vw, 2.5rem)/1.13 'Archivo', 'Inter', sans-serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.sg-course-intro h2 strong {
+  color: var(--sg-intro-accent);
+  font-weight: inherit;
+}
+
+@media (max-width: 680px) {
+  .sg-course-intro__layout {
+    grid-template-columns: minmax(0, 26rem);
+    justify-items: center;
+    gap: .75rem;
+    text-align: center;
+    padding-block: 1.5rem 2.25rem;
+  }
+
+  .sg-course-intro h2 {
+    font-size: clamp(1.55rem, 6.8vw, 2.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sg-course-intro__icon {
+    animation: sg-course-intro-float 3.6s ease-in-out infinite;
+  }
+
+  @keyframes sg-course-intro-float {
+    50% { transform: translateY(-7px); }
+  }
+}
+
+.sg-course-reviews.vt {
+  --vt-accent: #245741;
+  --vt-bg: #f6f8f4;
+  --vt-ink: #172921;
+  --vt-soft: #4e6559;
+  --vt-font: 'Inter', sans-serif;
+}
+
+[data-curso-individual="gerberas"] .sg-course-reviews.vt {
+  --vt-accent: #782148;
+  --vt-bg: #fcf5f8;
+  --vt-ink: #36162b;
+  --vt-soft: #654755;
+}
+
+.sg-course-reviews .vt__head h2 {
+  color: var(--vt-ink);
+  font-size: clamp(1.5rem, 5.5vw, 2.15rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.sg-course-reviews .vt__head p {
+  max-width: 40ch;
+  margin: .6rem auto 0;
+  color: var(--vt-soft);
+  font-size: .94rem;
+  line-height: 1.5;
+}
