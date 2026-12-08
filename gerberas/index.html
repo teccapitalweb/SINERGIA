@@ -151,6 +151,33 @@
   .hero-cta:focus-visible, .gerberas-topbar a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   .hero-cta:focus-visible { outline-color: var(--hero-claro); }
   .hero-pago { margin: 8px 0 0; color: #f3dfe8; font-size: .77rem; line-height: 1.4; }
+  .hero-nuevo .sg-demo-hero-link { color: var(--hero-rosa); }
+  .hero-nuevo .sg-demo-hero-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+  .sg-demo-card.sg-demo-card--gerberas {
+    --sg-demo-accent: #782148;
+    --sg-demo-surface: #fff4f8;
+    --sg-demo-text: #36162b;
+    --sg-demo-muted: #654755;
+    --sg-demo-edge: #ebd2df;
+    width: min(calc(100% - clamp(32px, 10vw, 52px)), 62rem);
+  }
+  .sg-demo-card--gerberas .sg-demo-card__sample img { object-position: center 43%; }
+  .sg-demo-card--gerberas .sg-demo-card__sample figcaption {
+    max-width: min(14rem, calc(100% - 1.5rem)); background: #36162bf2;
+  }
+  .sg-demo-card--gerberas [data-gerberas-icono-flotante] {
+    position: absolute; inset-block-start: .7rem; inset-inline-end: .7rem; z-index: 1;
+  }
+  body[data-curso-individual="gerberas"] .sg-demo-dialog {
+    --sg-demo-accent: #782148;
+    background: #fff8fb; color: #36162b; border-color: #ebd2df;
+  }
+  body[data-curso-individual="gerberas"] .sg-demo-dialog::backdrop { background: #291522c9; }
+  body[data-curso-individual="gerberas"] .sg-demo-dialog__bar { border-color: #ebd2df; }
+  body[data-curso-individual="gerberas"] .sg-demo-dialog :is(.sg-demo-dialog__close, .sg-demo-dialog__time) {
+    color: #782148;
+  }
 
   @media (min-width: 900px) {
     .hero-nuevo { padding-block: 34px 42px; text-align: left; }
@@ -779,6 +806,8 @@
 <link rel="stylesheet" href="/componentes/lanzamiento-cursos.css?v=20261207">
 <link rel="stylesheet" href="/componentes/acceso-curso.css">
 <link rel="stylesheet" href="/componentes/video-promocional.css?v=1">
+<link rel="stylesheet" href="/componentes/demo-herramienta-curso.css?v=1">
+<link rel="stylesheet" href="/componentes/herramientas-agricolas.css?v=2">
 <script src="/cookies.js?v=cursos-1" defer></script>
 </head>
 <body data-curso-individual="gerberas">
@@ -841,6 +870,7 @@
         <span aria-hidden="true">→</span>
       </button>
       <p class="hero-pago">Pago seguro con Stripe</p>
+      <a class="sg-demo-hero-link" href="#herramienta">Ver Mesa de Gerberas <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
@@ -1073,6 +1103,30 @@
         222-103-5842
       </a>
     </div>
+  </div>
+</section>
+
+<section class="sg-demo-card sg-demo-card--gerberas" id="herramienta" data-sg-demo aria-labelledby="sg-demo-title">
+  <div class="sg-demo-card__copy">
+    <p class="sg-demo-card__tag">Incluida en el curso</p>
+    <h2 id="sg-demo-title">Mesa de Gerberas</h2>
+    <p class="sg-demo-card__description">Estima cuántos tallos podrás vender, cuánto ingresarías y cuántos necesitas vender para cubrir tus costos.</p>
+  </div>
+  <figure class="sg-demo-card__sample">
+    <img src="/campus/portadas/gerberas.webp" alt="" width="1040" height="585" loading="lazy" decoding="async">
+    <div data-gerberas-icono-flotante hidden></div>
+    <figcaption>
+      <span>Ejemplo semanal</span>
+      <strong>360 tallos vendibles</strong>
+      <span>200 plantas × 2 tallos × 90 % vendible</span>
+    </figcaption>
+  </figure>
+  <div class="sg-demo-card__actions">
+    <button type="button" class="sg-demo-card__button" data-sg-demo-abrir
+            aria-haspopup="dialog" aria-controls="sg-demo-dialog" aria-describedby="sg-demo-terms" disabled>
+      Probar gratis <span aria-hidden="true">→</span>
+    </button>
+    <small id="sg-demo-terms">3 min de prueba · Sin registro</small>
   </div>
 </section>
 
@@ -1371,5 +1425,6 @@
 
 <script type="module" src="/componentes/curso-individual.js?v=8"></script>
 <script type="module" src="/componentes/video-promocional.js?v=1"></script>
+<script type="module" src="/componentes/demo-herramienta-curso.js?v=3"></script>
 </body>
 </html>

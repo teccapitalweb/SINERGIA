@@ -34,6 +34,16 @@
   --sa-surface: #eff8f7;
 }
 
+.sa[data-tema="gerberas"] {
+  --sa-hero: #45182f;
+  --sa-accent: #ffd0df;
+  --sa-key: #83224e;
+  --sa-ink: #311829;
+  --sa-dim: #694559;
+  --sa-line: #ead8e3;
+  --sa-surface: #faf0f5;
+}
+
 .sa *, .sa *::before, .sa *::after { box-sizing: border-box; }
 .sa [hidden] { display: none !important; }
 .sa :is(p, h2, h3, dl, dd, ul) { margin: 0; }
