@@ -83,7 +83,7 @@
   .hab-video{
     grid-area:video;min-width:0;position:relative;aspect-ratio:16 / 9;
     border:1px solid #799286;border-radius:15px;overflow:hidden;
-    background:#12261e url('assets/chiles-hero.jpg') center / cover no-repeat;
+    background:#12261e url('assets/video-portada.webp') center / cover no-repeat;
     box-shadow:0 12px 32px -20px #082b1c;
   }
   .hab-video video{display:block;width:100%;height:100%;object-fit:contain;background:#12261e;}
@@ -453,9 +453,9 @@
     </div>
 
     <div class="hab-video" data-sgi-video-promo>
-      <video id="heroVideo" aria-label="Video promocional del curso" poster="assets/chiles-hero.jpg"
+      <video id="heroVideo" aria-label="Video promocional del curso" poster="assets/video-portada.webp"
              controls autoplay muted loop playsinline preload="metadata" hidden>
-        <source src="assets/video-curso.mp4" type="video/mp4">
+        <source src="assets/video-curso.mp4?v=promocional-dic" type="video/mp4">
       </video>
       <button class="sgi-video-sonido" type="button" aria-controls="heroVideo" hidden>Activar sonido</button>
       <div class="hab-video__espera" data-sgi-video-espera>
