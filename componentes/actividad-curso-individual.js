@@ -25,7 +25,7 @@ function videoReproducidoCompleto(video) {
   for (let i = 0; i < played.length; i++) segundos += played.end(i) - played.start(i);
   return segundos >= duration * .98;
 }
-+
+
 export function actividadCurso(destinoSlug, origenSlug, obtenerToken) {
   const uuid = () => globalThis.crypto?.randomUUID?.();
   const dispositivo = dispositivoActual();
