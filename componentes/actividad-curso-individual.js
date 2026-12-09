@@ -18,6 +18,14 @@ function permiteEstadisticas() {
     permiso?.estadisticas === true && permiso.cursosIndividuales === true;
 }
 
+function videoReproducidoCompleto(video) {
+  const { duration, played } = video;
+  if (!Number.isFinite(duration) || duration <= 0 || video.seeking) return false;
+  let segundos = 0;
+  for (let i = 0; i < played.length; i++) segundos += played.end(i) - played.start(i);
+  return segundos >= duration * .98;
+}
+
 export function actividadCurso(destinoSlug, origenSlug, obtenerToken) {
   const uuid = () => globalThis.crypto?.randomUUID?.();
   const dispositivo = dispositivoActual();
@@ -55,13 +63,19 @@ export function actividadCurso(destinoSlug, origenSlug, obtenerToken) {
         if (desde !== null) acumulado += ahora - desde;
         desde = activo ? ahora : null;
       },
-      actualizar() {
+      actualizar(completo = false) {
         const duracionSeg = Math.min(3600, Math.floor((acumulado + (desde === null ? 0 : performance.now() - desde)) / 1000));
-        if (duracionSeg <= enviado) return;
-        enviado = duracionSeg;
+        if (!duracionSeg || (!completo && duracionSeg <= enviado)) return;
+        enviado = Math.max(enviado, duracionSeg);
         registrado.then(ok => {
-          if (ok) return enviar(token, tiempo, eventoId, { duracionSeg, ...(datos.sessionId ? { sessionId: datos.sessionId } : {}) });
+          if (!ok) return;
+          const actualizacion = { duracionSeg, ...(completo ? { completo: true } : {}),
+            ...(datos.sessionId ? { sessionId: datos.sessionId } : {}) };
+          return enviar(token, tiempo, eventoId, actualizacion).then(enviado => {
+            if (!enviado && completo) return enviar(token, tiempo, eventoId, actualizacion);
+          });
         });
+        return true;
       },
       cerrar() {
         reloj.cambiar(false);
@@ -75,7 +89,13 @@ export function actividadCurso(destinoSlug, origenSlug, obtenerToken) {
 
   const video = document.querySelector('.hero-video-wrapper video, #heroVideo, #hn2-vid');
   let visible = false, reproduciendo = Boolean(video && !video.paused && video.readyState >= 3);
-  let intentoManual = -Infinity, modo = 'automatico';
+  let intentoManual = -Infinity, modo = 'automatico', finalizado = false;
+  function registrarFinalizacion() {
+    if (!finalizado && reproduccion && visible && !pagoAbierto && document.visibilityState !== 'hidden' &&
+        permiteEstadisticas() && videoReproducidoCompleto(video)) {
+      finalizado = reproduccion.actualizar(true) === true;
+    }
+  }
   function sincronizar() {
     const acepta = Boolean(datosCheckout().visitaId);
     const mirando = acepta && document.visibilityState !== 'hidden';
@@ -85,7 +105,9 @@ export function actividadCurso(destinoSlug, origenSlug, obtenerToken) {
     }
     const enLanding = mirando && !pagoAbierto;
     const videoActivo = enLanding && visible && reproduciendo;
-    if (videoActivo && !reproduccion) reproduccion = medir('video_reproducido', 'video_tiempo', uuid(), { modo });
+    if (videoActivo && !reproduccion) {
+      reproduccion = medir('video_reproducido', 'video_tiempo', uuid(), { modo, mideCompleto: !finalizado });
+    }
     pagina?.cambiar(enLanding);
     referido?.cambiar(enLanding);
     reproduccion?.cambiar(videoActivo);
@@ -107,7 +129,9 @@ export function actividadCurso(destinoSlug, origenSlug, obtenerToken) {
     });
     video.addEventListener('playing', () => { reproduciendo = true; sincronizar(); });
     video.addEventListener('waiting', () => { reproduciendo = false; sincronizar(); });
+    video.addEventListener('timeupdate', registrarFinalizacion);
     for (const evento of ['pause', 'ended', 'emptied']) video.addEventListener(evento, () => {
+      if (evento === 'ended') registrarFinalizacion();
       reproduciendo = false;
       reproduccion?.cerrar();
       reproduccion = null;
