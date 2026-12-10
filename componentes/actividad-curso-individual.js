@@ -1,5 +1,5 @@
 import { API_SINERGIA } from './cursos-individuales-config.js?v=1';
-import { recorridoCurso } from './recorrido-curso-individual.js?v=1';
+import { recorridoCurso } from './recorrido-curso-individual.js?v=2';
 
 function dispositivoActual() {
   const ua = navigator.userAgent || '';
