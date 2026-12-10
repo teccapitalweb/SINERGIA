@@ -1,4 +1,5 @@
 import { API_SINERGIA } from './cursos-individuales-config.js?v=1';
+import { recorridoCurso } from './recorrido-curso-individual.js?v=1';
 
 function dispositivoActual() {
   const ua = navigator.userAgent || '';
@@ -35,7 +36,7 @@ export function actividadCurso(destinoSlug, origenSlug, obtenerToken) {
   function datosCheckout() {
     if (!permiteEstadisticas()) return {};
     visitaId ||= uuid();
-    return visitaId ? { visitaId, dispositivo, ...(origenSlug ? { atribucionOrigen: origenSlug } : {}) } : {};
+    return visitaId ? { visitaId, dispositivo, ...(origenSlug ? { atribucionOrigen: origenSlug } : {}), ...recorrido.datosCheckout() } : {};
   }
 
   async function enviar(token, tipo, eventoId, datos = {}) {
@@ -88,6 +89,7 @@ export function actividadCurso(destinoSlug, origenSlug, obtenerToken) {
   }
 
   const video = document.querySelector('.hero-video-wrapper video, #heroVideo, #hn2-vid');
+  const recorrido = recorridoCurso(destinoSlug, dispositivo, video);
   let visible = false, reproduciendo = Boolean(video && !video.paused && video.readyState >= 3);
   let intentoManual = -Infinity, modo = 'automatico', finalizado = false;
   function registrarFinalizacion() {
@@ -107,12 +109,14 @@ export function actividadCurso(destinoSlug, origenSlug, obtenerToken) {
     const videoActivo = enLanding && visible && reproduciendo;
     if (videoActivo && !reproduccion) {
       reproduccion = medir('video_reproducido', 'video_tiempo', uuid(), { modo, mideCompleto: !finalizado });
+      recorrido.reproduccion(modo === 'manual');
     }
     pagina?.cambiar(enLanding);
     referido?.cambiar(enLanding);
     reproduccion?.cambiar(videoActivo);
     checkout?.cambiar(mirando && pagoAbierto);
     relojes.forEach(r => r.actualizar());
+    recorrido.sincronizar({ visitaId: acepta ? visitaId : null, enLanding, videoActivo, enPago: mirando && pagoAbierto });
   }
   if (video && 'IntersectionObserver' in window) {
     new IntersectionObserver(([entrada]) => {
@@ -152,7 +156,7 @@ export function actividadCurso(destinoSlug, origenSlug, obtenerToken) {
 
   return {
     datosCheckout,
-    abrirPago() { pagoAbierto = true; sincronizar(); },
+    abrirPago() { pagoAbierto = true; sincronizar(); recorrido.pago(); },
     montarPago(sessionId, visitaCheckout) {
       if (!sessionId || visitaCheckout !== visitaId || !permiteEstadisticas()) return;
       checkout?.cerrar();

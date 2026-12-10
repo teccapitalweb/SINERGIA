@@ -2,12 +2,15 @@
    Guarda la elección en este navegador (localStorage, clave "sinergia_cookies") y la expone para
    que cualquier herramienta de estadísticas futura solo se active si la persona la aceptó:
      window.sinergiaCookies.consentimiento()  -> { necesarias:true, preferencias:bool, estadisticas:bool, fecha, v } | null
+       (avisoCursos: versión del texto de estadísticas que la persona vio al elegir en la página de un curso)
      window.sinergiaCookies.abrir()           -> vuelve a mostrar el aviso para cambiar la elección
      evento "sinergia:cookies" en window      -> se dispara al guardar */
 (function () {
   'use strict';
   var KEY = 'sinergia_cookies';
   var VERSION = 1;
+  // Versión 2: el texto de estadísticas de los cursos ya explica el recorrido de la visita.
+  var AVISO_CURSOS = 2;
   var memoria = null;
   var landingCurso = function () { return !!document.body?.dataset.cursoIndividual; };
   var landingBiofertilizantes = function () { return document.body?.dataset.cursoIndividual === 'biofertilizantes'; };
@@ -25,6 +28,9 @@
     if (landingCurso() || typeof previo?.cursosIndividuales === 'boolean') {
       d.cursosIndividuales = !!est && (landingCurso() || previo.cursosIndividuales === true);
     }
+    // El recorrido solo se mide con una elección hecha frente al texto que lo explica.
+    if (landingCurso()) d.avisoCursos = AVISO_CURSOS;
+    else if (previo?.avisoCursos) d.avisoCursos = previo.avisoCursos;
     if (typeof publicidad === 'boolean') d.publicidadBiofertilizantes = publicidad;
     memoria = d;
     try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* sin almacenamiento */ }
@@ -102,7 +108,7 @@
         '<div class="ck-op"><div><b>Necesarias</b><span>Mantienen tu sesión y hacen funcionar el sitio y los pagos. Siempre activas.</span></div><label class="ck-sw"><input type="checkbox" checked disabled aria-label="Necesarias"><i></i></label></div>' +
         '<div class="ck-op"><div><b>Preferencias</b><span>Recuerdan cosas como tu ruta de cursos sugerida y el tema que elegiste.</span></div><label class="ck-sw"><input type="checkbox" id="ck-pref" aria-label="Preferencias"><i></i></label></div>' +
         '<div class="ck-op"><div><b>Estadísticas</b><span>' + (landingCurso()
-          ? 'Miden visitas, reproducciones, enlaces y pagos del curso. Si ya iniciaste sesión, se asocian a tu cuenta.' +
+          ? 'Miden visitas, reproducciones, enlaces y pagos del curso: por dónde llegaste, tu ciudad aproximada y el tiempo en cada sección. Se guardan con un código aleatorio de este navegador que, si compras, se une a tu compra. Si ya iniciaste sesión, se asocian a tu cuenta.' +
             (document.querySelector('[data-sg-demo]') ? ' El uso y la procedencia aproximada de la demo se registran con un código aleatorio.' : '')
           : 'Un conteo anónimo de visitas por día y página, para mejorar el sitio.') + '</span></div><label class="ck-sw"><input type="checkbox" id="ck-est" aria-label="Estadísticas"><i></i></label></div>' +
         (mostrarPublicidad ? '<div class="ck-op"><div><b>Publicidad de Biofertilizantes</b><span>Permite que Meta mida las visitas, los inicios de pago y las compras confirmadas del curso.</span></div><label class="ck-sw"><input type="checkbox" id="ck-pub" aria-label="Publicidad de Biofertilizantes"><i></i></label></div>' : '') +
