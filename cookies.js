@@ -15,7 +15,9 @@
   var landingCurso = function () { return !!document.body?.dataset.cursoIndividual; };
   var PUBLICIDAD_CURSOS = [
     { slug: 'biofertilizantes', clave: 'publicidadBiofertilizantes', id: 'ck-pub', etiqueta: 'Biofertilizantes' },
-    { slug: 'habanero', clave: 'publicidadHabanero', id: 'ck-pub-habanero', etiqueta: 'Chile Habanero' }
+    { slug: 'habanero', clave: 'publicidadHabanero', id: 'ck-pub-habanero', etiqueta: 'Chile Habanero' },
+    { slug: 'cana-de-azucar', clave: 'publicidadCanaDeAzucar', id: 'ck-pub-cana', etiqueta: 'Caña de Azúcar' },
+    { slug: 'soluciones-nutritivas', clave: 'publicidadSolucionesNutritivas', id: 'ck-pub-soluciones', etiqueta: 'Soluciones Nutritivas' }
   ];
 
   function leer() {
