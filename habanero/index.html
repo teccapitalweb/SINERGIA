@@ -473,7 +473,7 @@
         <span class="hab-cta__texto">Inscribirme por $<span data-precio="numero">550</span></span><span aria-hidden="true">&rarr;</span>
       </a>
       <p class="hero-note">Pago seguro con tarjeta vía Stripe</p>
-      <a class="sg-demo-hero-link" href="/habanero/herramienta/">Ver Mesa de Habanero <span aria-hidden="true">→</span></a>
+      <a class="sg-demo-hero-link" href="/habanero/herramienta/" data-sg-demo-contexto>Ver Mesa de Habanero <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -736,7 +736,7 @@
     </figcaption>
   </figure>
   <div class="sg-demo-card__actions">
-    <a class="sg-demo-card__button" href="/habanero/herramienta/" aria-describedby="sg-demo-terms">
+    <a class="sg-demo-card__button" href="/habanero/herramienta/" data-sg-demo-contexto aria-describedby="sg-demo-terms">
       Probar gratis <span aria-hidden="true">→</span>
     </a>
     <small id="sg-demo-terms">3 min de prueba · Sin registro</small>
@@ -1075,6 +1075,7 @@
 <script src="../precios.js"></script>
 <script>Precios.init('habanero');</script>
 
+<script type="module" src="/componentes/enlaces-demo-pagina.js?v=1"></script>
 <script type="module" src="/componentes/curso-individual.js?v=11"></script>
 <script type="module" src="/componentes/video-promocional.js?v=1"></script>
 <script defer src="/componentes/testimonios-carrusel.js?v=1"></script>

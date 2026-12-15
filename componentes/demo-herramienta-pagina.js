@@ -1,3 +1,5 @@
+import './enlaces-demo-pagina.js?v=1';
+
 const duration = 3 * 60_000;
 const slug = document.body.dataset.curso;
 const key = 'sinergia:demo-herramienta:' + slug;
