@@ -132,7 +132,7 @@
 }
 .sg-demo-dialog {
   inset: 0;
-  width: min(100% - 2rem, 65rem);
+  width: min(100% - 2rem, 72rem);
   max-width: none;
   max-height: calc(100dvh - 2rem);
   margin: auto;
@@ -152,17 +152,19 @@ body:has(.sg-demo-dialog[open]) { overflow: hidden; }
   position: sticky;
   top: 0;
   z-index: 2;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  justify-content: space-between;
-  gap: .5rem;
+  gap: .5rem .75rem;
   min-height: 56px;
   padding: .375rem clamp(.75rem, 3vw, 1.5rem);
   border-bottom: 1px solid #dbe5dc;
   background: #fff;
 }
 .sg-demo-dialog__close {
+  justify-self: start;
   min-height: 44px;
+  min-width: 0;
   margin: 0;
   padding: .45rem .25rem;
   border: 0;
@@ -173,6 +175,7 @@ body:has(.sg-demo-dialog[open]) { overflow: hidden; }
   cursor: pointer;
 }
 .sg-demo-dialog__close:hover { text-decoration: underline; }
+.sg-demo-dialog__enroll--bar { white-space: nowrap; }
 .sg-demo-dialog__time {
   white-space: nowrap;
   color: #285f44;
@@ -212,7 +215,15 @@ body:has(.sg-demo-dialog[open]) { overflow: hidden; }
     border: 0;
     border-radius: 0;
   }
-  .sg-demo-dialog__bar { padding-top: max(.375rem, env(safe-area-inset-top)); }
+  .sg-demo-dialog__bar {
+    gap: .4rem;
+    padding-top: max(.375rem, env(safe-area-inset-top));
+    padding-left: max(.65rem, env(safe-area-inset-left));
+    padding-right: max(.65rem, env(safe-area-inset-right));
+  }
+  .sg-demo-dialog__time { font-size: .75rem; }
+  .sg-demo-dialog__enroll--bar { padding-inline: .55rem; font-size: .78rem; }
+  .sg-demo-dialog__close { font-size: .78rem; }
   .sg-demo-dialog__content, .sg-demo-dialog__expired {
     padding-bottom: max(.75rem, env(safe-area-inset-bottom));
   }

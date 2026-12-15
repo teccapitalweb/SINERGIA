@@ -188,7 +188,7 @@
 .sa .sa__ejemplo:hover { color: var(--sa-ink); border-color: transparent; }
 .sa .sa__guardar { background: var(--sa-key); color: #fff; border-color: var(--sa-key); }
 .sa .sa__guardar:not(:disabled):hover { background: var(--sa-hero); }
-.sa .sa__ver-resultados { display: none; }
+.sa .sa__ver-resultados-form { display: none; }
 
 .sa .sa__indicadores {
   display: grid;
@@ -277,7 +277,7 @@
 
 @container (max-width: 675px) {
   .sa__cuerpo { grid-template-columns: minmax(0, 1fr); }
-  .sa .sa__ver-resultados { display: flex; margin-top: 10px; }
+  .sa .sa__ver-resultados-form { display: flex; margin-top: 10px; }
 }
 
 @container (max-width: 390px) {
@@ -291,5 +291,209 @@
 
 @media (max-width: 720px) {
   .sa__cuerpo { grid-template-columns: minmax(0, 1fr); }
-  .sa .sa__ver-resultados { display: flex; margin-top: 10px; }
+  .sa .sa__ver-resultados-form { display: flex; margin-top: 10px; }
+}
+
+/* La navegación y los resúmenes nuevos no ocupan espacio en otras herramientas. */
+.sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) {
+  --sa-radio: 18px;
+}
+
+.sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) .sa__cabecera {
+  padding: clamp(16px, 4cqi, 31px);
+  border-radius: var(--sa-radio);
+  background: linear-gradient(115deg, var(--sa-hero), color-mix(in srgb, var(--sa-hero) 85%, var(--sa-key)));
+}
+
+.sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) .sa__cabecera h2 {
+  max-width: 28ch;
+  font-size: clamp(1.45rem, 4.8cqi, 2.45rem);
+}
+
+.sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) .sa__intro {
+  color: #fffffff2;
+  font-size: .96rem;
+}
+
+.sa__vista-rapida {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding: clamp(12px, 2.6cqi, 20px);
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radio, 18px);
+  background: var(--sa-surface);
+  min-width: 0;
+}
+
+.sa__vista-rapida-metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.6rem), 1fr));
+  gap: 8px;
+}
+
+.sa__vista-rapida-metricas > div,
+.sa__vista-rapida-metricas > div:first-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  grid-column: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--sa-line);
+  border-radius: 12px;
+  background: var(--sa-paper);
+  color: var(--sa-ink);
+}
+
+.sa__vista-rapida-metricas > div:first-child {
+  border-color: var(--sa-hero);
+  background: var(--sa-hero);
+  color: white;
+}
+
+.sa__vista-rapida-metricas dt {
+  font-weight: 760;
+  font-size: .85rem;
+  line-height: 1.25;
+}
+
+.sa__vista-rapida-metricas > div:first-child dt { color: var(--sa-accent); }
+
+.sa__vista-rapida-metricas dd,
+.sa__vista-rapida-metricas > div:first-child dd {
+  margin: 0;
+  font: 800 clamp(1.1rem, 4cqi, 1.65rem)/1.13 'Archivo', 'Inter', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.sa__vista-rapida-metricas > div:only-child { grid-column: 1 / -1; }
+
+.sa__vista-rapida-acciones,
+.sa__paginas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sa .sa__vista-rapida-acciones button,
+.sa .sa__paginas button {
+  min-height: 44px;
+  padding-inline: 12px;
+  font-size: .88rem;
+}
+
+.sa .sa__vista-rapida-acciones .sa__ver-resultados { display: inline-flex; margin-top: 0; }
+
+.sa .sa__ir-datos {
+  background: var(--sa-key);
+  border-color: var(--sa-key);
+  color: #fff;
+}
+
+.sa .sa__ir-datos:hover { background: var(--sa-hero); }
+
+.sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) :is(.sa__form, .sa__salida, .sa__registros) {
+  border-radius: var(--sa-radio);
+  scroll-margin-block: 12px;
+}
+
+.sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) .sa__cuerpo h3,
+.sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) .sa__registros h3 {
+  font-size: 1.12rem;
+  letter-spacing: -.015em;
+}
+
+.sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) .sa__campo {
+  font-size: .9rem;
+  color: var(--sa-ink);
+}
+
+.sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) .sa__campo :is(input, select) {
+  min-height: 46px;
+  border-color: color-mix(in srgb, var(--sa-key) 48%, white);
+}
+
+.sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) .sa__campo [aria-invalid="true"] {
+  border-color: #a83529;
+}
+
+.sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) :is(.sa__nota, .sa__formula, .sa__estado, .sa__error) {
+  font-size: .87rem;
+}
+
+.sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) .sa__detalle > div {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--sa-line);
+}
+
+.sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) .sa__detalle :is(dt, dd) { font-size: .87rem; }
+
+.sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) .sa__volver-datos { margin-top: 12px; }
+
+.sa[data-tema="zafra"] {
+  --sa-hero: #46320f;
+  --sa-key: #77501a;
+  --sa-accent: #ffdb88;
+  --sa-line: #eadabe;
+  --sa-surface: #f9f4e8;
+}
+
+.sa[data-tema="zafra"] .sa__comparacion { gap: 8px; }
+
+.sa[data-tema="zafra"] .sa__escenario {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  padding: 10px 11px;
+  border-radius: 12px;
+}
+
+.sa[data-tema="zafra"] .sa__escenario > strong {
+  font-family: 'Archivo', 'Inter', system-ui, sans-serif;
+  font-size: .92rem;
+}
+
+.sa[data-tema="zafra"] .sa__escenario[data-base] {
+  border-color: var(--sa-key);
+  background: #fff8e7;
+}
+
+.sa[data-tema="zafra"] .sa__escenario dl {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .65fr) minmax(0, 1.45fr);
+}
+
+.sa[data-tema="zafra"] .sa__escenario dt { font-size: .8rem; }
+.sa[data-tema="zafra"] .sa__escenario dd { font-size: .92rem; font-variant-numeric: tabular-nums; }
+.sa[data-tema="zafra"] .sa__escala { height: 5px; }
+
+.sa__paginas { margin-top: 8px; }
+.sa__pagina { font-size: .87rem; color: var(--sa-dim); }
+.sa__paginas button:disabled { border-color: var(--sa-line); }
+
+@container (max-width: 360px) {
+  .sa__vista-rapida-acciones > button { flex: 1 1 9rem; }
+  .sa__vista-rapida-metricas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sa__vista-rapida-metricas > div { padding-inline: 9px; }
+  .sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) .sa__registro {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 8px;
+  }
+  .sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) .sa__registro > :nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) .sa__registro > :last-child {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+}
+
+@container (max-width: 300px) {
+  .sa:is([data-tema="bio"], [data-tema="zafra"], [data-tema="riego"]) .sa__campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

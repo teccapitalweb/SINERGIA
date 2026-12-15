@@ -26,7 +26,7 @@ function crearProducto(datos = {}) {
   return fila;
 }
 
-function actualizarProductos(lista, agregar) {
+function actualizarProductos(lista, agregar, totalProductos) {
   const total = lista.children.length;
   Array.from(lista.children).forEach((fila, i) => {
     fila.querySelector('legend').textContent = `Producto ${i + 1}`;
@@ -35,6 +35,7 @@ function actualizarProductos(lista, agregar) {
     quitar.setAttribute('aria-label', `Quitar producto ${i + 1}`);
   });
   agregar.disabled = total >= MAX_PRODUCTOS;
+  totalProductos.textContent = total + (total === 1 ? ' producto' : ' productos');
 }
 
 function bloqueImporte(etiqueta, valor, unidad) {
@@ -83,9 +84,44 @@ function validarCampo(input, valido) {
   return !valido;
 }
 
+function almacenamientoLocal() {
+  try { return globalThis.localStorage; } catch { return null; }
+}
+
+export function leerRecetaGuardada(almacen, clave) {
+  let bruto;
+  try {
+    bruto = almacen.getItem(clave);
+  } catch {
+    return { estado: 'no-disponible' };
+  }
+  if (bruto === null) return { estado: 'sin-receta', bruto };
+  try {
+    const receta = JSON.parse(bruto);
+    if (escalarReceta(receta)) return { estado: 'guardada', bruto, receta };
+  } catch { /* El guardado ilegible se conserva. */ }
+  return { estado: 'ilegible', bruto };
+}
+
+export function guardarRecetaLocal(almacen, clave, revision, receta) {
+  const actual = leerRecetaGuardada(almacen, clave);
+  if (actual.estado === 'no-disponible' || actual.estado === 'ilegible') return actual;
+  if (actual.bruto !== revision.bruto) return { estado: 'conflicto' };
+  if (!escalarReceta(receta)) return { estado: 'ilegible' };
+  const bruto = JSON.stringify({ ...actual.receta, ...receta });
+  try {
+    almacen.setItem(clave, bruto);
+    return { estado: 'guardada', bruto };
+  } catch {
+    return { estado: 'no-disponible' };
+  }
+}
+
 export function montarSimuladorSoluciones(contenedor, { cuenta } = {}) {
   const instancia = `sst-${++siguienteInstancia}`;
   const clave = typeof cuenta === 'string' && cuenta.trim() ? `sinergia:soluciones:v1:${encodeURIComponent(cuenta)}` : '';
+  const almacen = clave ? almacenamientoLocal() : null;
+  let revision = clave ? leerRecetaGuardada(almacen, clave) : null;
   const control = new AbortController();
   const escucha = { signal: control.signal };
   const raiz = document.createElement('section');
@@ -103,12 +139,12 @@ export function montarSimuladorSoluciones(contenedor, { cuenta } = {}) {
     <section class="sst__panel" id="${instancia}-panel-receta" role="tabpanel" aria-labelledby="${instancia}-receta">
       <form class="sst__form" data-form-receta novalidate>
         <fieldset class="sst__grupo">
-          <legend>Tu receta</legend>
+          <legend>Volúmenes de la receta</legend>
           <div class="sst__grid sst__grid--volumen">
             ${decimal('volumenBase', 'Volumen original (L)')}
             ${decimal('volumenFinal', 'Volumen final (L)')}
           </div>
-          <details class="sst__datos">
+          <details class="sst__datos" data-datos-receta>
             <summary>Datos de la receta <span>(opcionales)</span></summary>
             <div class="sst__grid">
               ${campo('nombre', 'Nombre de la receta', 'maxlength="70" autocomplete="off"')}
@@ -118,22 +154,27 @@ export function montarSimuladorSoluciones(contenedor, { cuenta } = {}) {
           </details>
           <p class="sst__ayuda">Usa punto o coma decimal y escribe los miles sin separador.</p>
         </fieldset>
+        <div class="sst__encabezado-insumos">
+          <h3>Productos</h3><span data-total-productos></span>
+        </div>
         <div class="sst__insumos" data-insumos></div>
         <div class="sst__acciones">
           <button type="button" class="sst__secundario" data-agregar>Añadir producto</button>
-          <button type="submit" class="sst__principal">Calcular receta</button>
+          <button type="submit" class="sst__principal">Ver receta ajustada</button>
         </div>
         <p class="sst__error" data-error role="alert" hidden></p>
         <div class="sst__guardar" ${clave ? '' : 'hidden'}>
           <button type="button" class="sst__secundario" data-guardar>Guardar receta</button>
-          <p>Se conserva una receta por cuenta en este dispositivo.</p>
+          <p>Tu cuenta conserva una receta en este navegador.</p>
           <p data-guardado role="status"></p>
+          <button type="button" class="sst__secundario" data-recuperar hidden>Abrir guardado reciente</button>
         </div>
       </form>
-      <div class="sst__salida" tabindex="-1">
-        <h3>Receta ajustada</h3>
+      <section class="sst__salida" aria-labelledby="${instancia}-resultado-receta" tabindex="-1">
+        <h3 id="${instancia}-resultado-receta">Receta ajustada</h3>
         <div data-resultado role="status"><p>Ingresa los volúmenes y los productos de la receta original.</p></div>
-      </div>
+        <button type="button" class="sst__secundario sst__editar" data-editar>Volver a los datos</button>
+      </section>
     </section>
     <section class="sst__panel" id="${instancia}-panel-aporte" role="tabpanel" aria-labelledby="${instancia}-aporte" hidden>
       <form class="sst__form" data-form-aporte novalidate>
@@ -154,13 +195,14 @@ export function montarSimuladorSoluciones(contenedor, { cuenta } = {}) {
             <p>La masa total del producto se calcula con el porcentaje en peso del elemento. <a href="https://www.soiltest.vt.edu/content/pubs_ext_vt_edu/en/430/430-100/430-100.html#fertilizer-analysis" target="_blank" rel="noopener noreferrer">Guía de Virginia Tech</a>.</p>
           </details>
         </fieldset>
-        <div class="sst__acciones"><button type="submit" class="sst__principal">Calcular aporte</button></div>
+        <div class="sst__acciones"><button type="submit" class="sst__principal">Ver aporte calculado</button></div>
         <p class="sst__error" data-error role="alert" hidden></p>
       </form>
-      <div class="sst__salida" tabindex="-1">
-        <h3>Aporte calculado</h3>
+      <section class="sst__salida" aria-labelledby="${instancia}-resultado-aporte" tabindex="-1">
+        <h3 id="${instancia}-resultado-aporte">Aporte calculado</h3>
         <div data-resultado role="status"><p>Ingresa el volumen, el objetivo y el porcentaje del elemento.</p></div>
-      </div>
+        <button type="button" class="sst__secundario sst__editar" data-editar>Volver a los datos</button>
+      </section>
     </section>`;
   contenedor.replaceChildren(raiz);
 
@@ -168,7 +210,10 @@ export function montarSimuladorSoluciones(contenedor, { cuenta } = {}) {
   const [receta, aporte] = forms;
   const insumos = receta.querySelector('[data-insumos]');
   const agregar = receta.querySelector('[data-agregar]');
+  const totalProductos = receta.querySelector('[data-total-productos]');
   const estadoGuardado = receta.querySelector('[data-guardado]');
+  const recuperar = receta.querySelector('[data-recuperar]');
+  const guardar = receta.querySelector('[data-guardar]');
 
   function obtenerReceta() {
     const { nombre, cultivo, etapa, volumenBase, volumenFinal } = receta.elements;
@@ -223,24 +268,24 @@ export function montarSimuladorSoluciones(contenedor, { cuenta } = {}) {
     return resultado;
   }
 
-  function cargarReceta() {
-    if (!clave) return false;
-    try {
-      const guardada = JSON.parse(localStorage.getItem(clave));
-      if (!guardada || !Array.isArray(guardada.insumos) || guardada.insumos.length > MAX_PRODUCTOS || !escalarReceta(guardada)) return false;
-      for (const nombre of ['nombre', 'cultivo', 'etapa', 'volumenBase', 'volumenFinal']) {
-        const input = receta.elements[nombre];
-        input.value = String(guardada[nombre] ?? '').slice(0, input.maxLength);
-      }
-      insumos.append(...guardada.insumos.map(crearProducto));
-      estadoGuardado.textContent = 'Cargamos tu receta guardada en este dispositivo.';
-      return true;
-    } catch { return false; }
+  function cargarReceta(guardada) {
+    for (const nombre of ['nombre', 'cultivo', 'etapa', 'volumenBase', 'volumenFinal']) {
+      const input = receta.elements[nombre];
+      input.value = String(guardada[nombre] ?? '');
+    }
+    receta.querySelector('[data-datos-receta]').open = Boolean(guardada.nombre || guardada.cultivo || guardada.etapa);
+    insumos.replaceChildren(...guardada.insumos.map(crearProducto));
+    actualizarProductos(insumos, agregar, totalProductos);
+    calcular(receta);
+    estadoGuardado.textContent = 'Receta guardada recuperada en este navegador.';
   }
 
-  if (!cargarReceta()) insumos.append(crearProducto());
-  actualizarProductos(insumos, agregar);
-  if (receta.elements.volumenBase.value) calcular(receta);
+  if (revision?.receta) cargarReceta(revision.receta);
+  else {
+    insumos.append(crearProducto());
+    actualizarProductos(insumos, agregar, totalProductos);
+    if (revision?.estado === 'ilegible') estadoGuardado.textContent = 'No se pudo abrir el guardado anterior. Tus datos siguen en este navegador.';
+  }
 
   const tabs = [...raiz.querySelectorAll('[role="tab"]')];
   function cambiarTab(nuevo) {
@@ -268,7 +313,7 @@ export function montarSimuladorSoluciones(contenedor, { cuenta } = {}) {
     form.addEventListener('input', evento => {
       evento.target.removeAttribute('aria-invalid');
       form.querySelector('[data-error]').hidden = true;
-      if (form === receta) estadoGuardado.textContent = '';
+      if (form === receta && recuperar.hidden) estadoGuardado.textContent = '';
       if (!['nombre', 'cultivo', 'etapa'].includes(evento.target.name)) calcular(form);
     }, escucha);
     form.addEventListener('submit', evento => {
@@ -276,7 +321,12 @@ export function montarSimuladorSoluciones(contenedor, { cuenta } = {}) {
       if (!calcular(form, true)) return;
       const salida = form.parentElement.querySelector('.sst__salida');
       salida.focus({ preventScroll: true });
-      salida.scrollIntoView({ block: 'nearest' });
+      salida.scrollIntoView({ block: 'start' });
+    }, escucha);
+    form.parentElement.querySelector('[data-editar]').addEventListener('click', () => {
+      const campo = form.querySelector('input');
+      campo.focus({ preventScroll: true });
+      form.scrollIntoView({ block: 'start' });
     }, escucha);
   }
 
@@ -284,7 +334,7 @@ export function montarSimuladorSoluciones(contenedor, { cuenta } = {}) {
     if (insumos.children.length >= MAX_PRODUCTOS) return;
     const fila = crearProducto();
     insumos.append(fila);
-    actualizarProductos(insumos, agregar);
+    actualizarProductos(insumos, agregar, totalProductos);
     calcular(receta);
     fila.querySelector('input').focus();
   }, escucha);
@@ -294,25 +344,61 @@ export function montarSimuladorSoluciones(contenedor, { cuenta } = {}) {
     const fila = quitar.closest('fieldset');
     const contigua = fila.nextElementSibling || fila.previousElementSibling;
     fila.remove();
-    actualizarProductos(insumos, agregar);
+    actualizarProductos(insumos, agregar, totalProductos);
     receta.querySelector('[data-error]').hidden = true;
-    estadoGuardado.textContent = '';
+    if (recuperar.hidden) estadoGuardado.textContent = '';
     calcular(receta);
     contigua.querySelector('input').focus();
   }, escucha);
-  receta.querySelector('[data-guardar]').addEventListener('click', () => {
+  recuperar.addEventListener('click', () => {
+    const reciente = leerRecetaGuardada(almacen, clave);
+    if (reciente.estado !== 'guardada' && reciente.estado !== 'sin-receta') {
+      estadoGuardado.textContent = 'El guardado no pudo abrirse. Los datos de esta pestaña siguen en el formulario.';
+      return;
+    }
+    revision = reciente;
+    recuperar.hidden = true;
+    if (reciente.receta) {
+      cargarReceta(reciente.receta);
+      receta.elements.volumenBase.focus();
+    } else {
+      estadoGuardado.textContent = 'La otra pestaña quitó el guardado. Puedes guardar los datos de esta pestaña.';
+      guardar.focus();
+    }
+  }, escucha);
+  guardar.addEventListener('click', async () => {
     if (!clave || !calcular(receta, true)) return;
     const datos = obtenerReceta();
     if (!datos.nombre) {
       estadoGuardado.textContent = 'Escribe un nombre para guardar la receta.';
-      receta.querySelector('details').open = true;
+      receta.querySelector('[data-datos-receta]').open = true;
       receta.elements.nombre.focus();
       return;
     }
+    const escribir = () => control.signal.aborted ? null : guardarRecetaLocal(almacen, clave, revision, datos);
+    guardar.disabled = true;
+    recuperar.disabled = true;
+    let respuesta;
     try {
-      localStorage.setItem(clave, JSON.stringify(datos));
-      estadoGuardado.textContent = 'Receta guardada en este dispositivo.';
-    } catch { estadoGuardado.textContent = 'Este navegador no pudo guardar la receta.'; }
+      respuesta = navigator.locks ? await navigator.locks.request(clave, escribir) : escribir();
+    } catch {
+      respuesta = escribir();
+    } finally {
+      guardar.disabled = false;
+      recuperar.disabled = false;
+    }
+    if (!respuesta || control.signal.aborted) return;
+    recuperar.hidden = respuesta.estado !== 'conflicto';
+    if (respuesta.estado === 'guardada') {
+      revision = respuesta;
+      estadoGuardado.textContent = 'Receta guardada en este navegador.';
+    } else if (respuesta.estado === 'conflicto') {
+      estadoGuardado.textContent = 'Otra pestaña cambió el guardado. Tu borrador sigue aquí. Abrir el guardado reciente reemplaza el borrador del formulario.';
+    } else if (respuesta.estado === 'ilegible') {
+      estadoGuardado.textContent = 'No se pudo leer el guardado anterior. Sus datos siguen en este navegador.';
+    } else {
+      estadoGuardado.textContent = 'Este navegador no pudo guardar la receta.';
+    }
   }, escucha);
 
   return () => {
