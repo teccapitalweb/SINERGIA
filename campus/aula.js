@@ -369,8 +369,8 @@ async function abrirHerramienta(c, host, simulador = false) {
   host.innerHTML = `<p class="mc__card mc__empty" role="status">Abriendo ${nombre}…</p>`;
   try {
     const montar = simulador
-      ? (await import('../componentes/simulador-soluciones.js?v=software-1')).montarSimuladorSoluciones
-      : (await import('../componentes/herramientas-agricolas.js?v=3')).montarHerramienta;
+      ? (await import('../componentes/simulador-soluciones.js?v=software-2')).montarSimuladorSoluciones
+      : (await import('../componentes/herramientas-agricolas.js?v=4')).montarHerramienta;
     if (host.isConnected) quitarHerramienta = montar(host, { slug: c.slug, cuenta });
   } catch (_) {
     if (!host.isConnected) return;

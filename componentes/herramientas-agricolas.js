@@ -1,3 +1,5 @@
+import { guardarRegistro, leerBitacora } from './bitacora-agricola.js?v=1';
+
 const formatoNumero = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 3 });
 const formatoPesos = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
 const cantidad = (valor, unidad) => formatoNumero.format(valor) + (unidad ? ' ' + unidad : '');
@@ -296,16 +298,6 @@ function fechaEnTexto(valor) {
   return dia + '/' + mes + '/' + año;
 }
 
-function leerBitacora(clave) {
-  if (!clave) return [];
-  try {
-    const guardado = JSON.parse(localStorage.getItem(clave));
-    return Array.isArray(guardado) ? guardado.filter(registro => registro?.datos && typeof registro.datos === 'object').slice(0, 15) : [];
-  } catch {
-    return [];
-  }
-}
-
 function par(dato, clase = '') {
   const bloque = nodo('div', clase);
   const valor = nodo('dd', '', dato[1]);
@@ -351,17 +343,36 @@ export function montarHerramienta(contenedor, { slug, demo = false, cuenta } = {
   const clave = !demo && typeof cuenta === 'string' && cuenta.trim() ? 'sinergia:herramientas:v1:' + cuenta + ':' + slug : '';
   const eventos = new AbortController();
   const escuchar = (el, evento, accion) => el.addEventListener(evento, accion, { signal: eventos.signal });
-  let bitacora = leerBitacora(clave).filter(registro => calcularHerramienta(slug, registro.datos));
+  const lecturaInicial = leerBitacora(clave);
+  let bitacora = lecturaInicial.registros;
+  let pagina = 0;
+  let guardando = false;
+  const porPagina = 6;
+  const indicesVistaRapida = {
+    'cana-de-azucar': [0, 2],
+    'soluciones-nutritivas': [1, 2],
+  }[slug];
+  const tieneNavegacion = slug === 'biofertilizantes' || Boolean(indicesVistaRapida);
   const raiz = nodo('div', 'sa');
   raiz.dataset.tema = herramienta.theme;
+  raiz.dataset.slug = slug;
   raiz.innerHTML = `
     <header class="sa__cabecera">
       <p class="sa__curso"></p>
       <h2></h2>
       <p class="sa__intro"></p>
     </header>
+    <section class="sa__vista-rapida" hidden aria-label="Navegación de la herramienta">
+      <h3 hidden>Resumen del cálculo</h3>
+      <dl class="sa__vista-rapida-metricas" hidden></dl>
+      <div class="sa__vista-rapida-acciones">
+        <button type="button" class="sa__ir-datos">Editar datos</button>
+        <button type="button" class="sa__ver-resultados">Ver resultados</button>
+        <button type="button" class="sa__ir-registros" hidden>Mi bitácora</button>
+      </div>
+    </section>
     <div class="sa__cuerpo">
-      <form class="sa__form" novalidate>
+      <form class="sa__form" aria-label="Datos del cálculo" tabindex="-1" novalidate>
         <div class="sa__titulo-linea">
           <h3>Datos del cálculo</h3>
           <button type="button" class="sa__ejemplo">Cargar ejemplo</button>
@@ -369,7 +380,7 @@ export function montarHerramienta(contenedor, { slug, demo = false, cuenta } = {
         <div class="sa__campos"></div>
         <p class="sa__nota"></p>
         <p class="sa__error" role="status"></p>
-        <button type="button" class="sa__ver-resultados">Ver resultados</button>
+        <button type="button" class="sa__ver-resultados-form">Ver resultados</button>
       </form>
       <section class="sa__salida" aria-label="Resultados del cálculo" tabindex="-1">
         <h3>Resultados</h3>
@@ -380,9 +391,10 @@ export function montarHerramienta(contenedor, { slug, demo = false, cuenta } = {
           <div class="sa__comparacion"></div>
         </section>
         <p class="sa__formula"></p>
+        <button type="button" class="sa__volver-datos" hidden>Volver a los datos</button>
       </section>
     </div>
-    <section class="sa__registros" hidden aria-label="Registros guardados">
+    <section class="sa__registros" hidden aria-label="Mi bitácora" tabindex="-1">
       <h3>Guardar en mi bitácora</h3>
       <div class="sa__registro-campos">
         <label class="sa__campo"><span>Fecha</span><input type="date" name="fecha"></label>
@@ -393,7 +405,15 @@ export function montarHerramienta(contenedor, { slug, demo = false, cuenta } = {
         <button type="button" class="sa__descargar">Descargar CSV</button>
       </div>
       <p class="sa__estado" role="status"></p>
-      <div class="sa__historial" hidden><h3>Últimos registros</h3><ul></ul></div>
+      <div class="sa__historial" hidden>
+        <h3>Registros guardados</h3>
+        <ul></ul>
+        <nav class="sa__paginas" hidden aria-label="Páginas de la bitácora">
+          <button type="button" class="sa__anterior">Anterior</button>
+          <span class="sa__pagina" role="status" tabindex="-1"></span>
+          <button type="button" class="sa__siguiente">Siguiente</button>
+        </nav>
+      </div>
     </section>`;
   const $ = selector => raiz.querySelector(selector);
   $('.sa__curso').textContent = herramienta.course;
@@ -413,7 +433,19 @@ export function montarHerramienta(contenedor, { slug, demo = false, cuenta } = {
   const indicadores = $('.sa__indicadores');
   const detalle = $('.sa__detalle');
   const escenarios = $('.sa__escenarios');
-  const verResultados = $('.sa__ver-resultados');
+  const botonesResultados = raiz.querySelectorAll('.sa__ver-resultados, .sa__ver-resultados-form');
+  const resumen = $('.sa__vista-rapida-metricas');
+  const salida = $('.sa__salida');
+  const historial = $('.sa__historial');
+  const paginas = $('.sa__paginas');
+  const anterior = $('.sa__anterior');
+  const siguiente = $('.sa__siguiente');
+  const paginaActual = $('.sa__pagina');
+  $('.sa__vista-rapida').hidden = !tieneNavegacion;
+  $('.sa__vista-rapida h3').hidden = !indicesVistaRapida;
+  resumen.hidden = !indicesVistaRapida;
+  $('.sa__ir-registros').hidden = !clave;
+  $('.sa__volver-datos').hidden = !tieneNavegacion;
   let resultado;
   let datos;
 
@@ -431,36 +463,66 @@ export function montarHerramienta(contenedor, { slug, demo = false, cuenta } = {
       return [campo.nombre, campo.tipo === 'number' ? (valor === '' ? null : Number(valor)) : valor];
     }));
     resultado = invalido ? null : calcularHerramienta(slug, datos);
-    guardar.disabled = descargar.disabled = verResultados.disabled = !resultado;
+    guardar.disabled = !resultado || guardando;
+    descargar.disabled = !resultado;
+    for (const boton of botonesResultados) boton.disabled = !resultado;
     $('.sa__error').textContent = resultado ? '' :
       (invalido ? 'Revisa el campo «' + invalido.etiqueta + '».' : 'Revisa los campos de datos.');
-    indicadores.replaceChildren(...(resultado
-      ? herramienta.metrics(resultado, datos).map(dato => par(dato, 'sa__indicador'))
-      : [par(['Cálculo pendiente', '—'], 'sa__indicador')]));
+    const metricas = resultado ? herramienta.metrics(resultado, datos) : [['Cálculo pendiente', '—']];
+    indicadores.replaceChildren(...metricas.map(dato => par(dato, 'sa__indicador')));
+    if (indicesVistaRapida) {
+      const visibles = resultado ? indicesVistaRapida.map(indice => metricas[indice]) : metricas;
+      resumen.replaceChildren(...visibles.map(dato => par(dato.slice(0, 2), 'sa__indicador')));
+    }
     detalle.replaceChildren(...(resultado ? herramienta.details(resultado, datos).map(dato => par(dato)) : []));
     escenarios.hidden = !resultado?.escenarios;
     $('.sa__comparacion').replaceChildren(...(resultado?.escenarios ? compararEscenarios(resultado.escenarios) : []));
   }
 
   function cargar(valores, fechaRegistro = fechaLocal(), notaRegistro = '') {
-    for (const campo of herramienta.fields) form.elements.namedItem(campo.nombre).value = valores[campo.nombre] ?? '';
-    fecha.value = fechaRegistro;
-    nota.value = notaRegistro;
+    for (const campo of herramienta.fields) {
+      const valor = valores[campo.nombre];
+      form.elements.namedItem(campo.nombre).value = typeof valor === 'string' || typeof valor === 'number' ? valor : '';
+    }
+    fecha.value = typeof fechaRegistro === 'string' ? fechaRegistro : fechaLocal();
+    nota.value = typeof notaRegistro === 'string' ? notaRegistro : '';
     actualizar();
   }
 
+  function registrosLegibles() {
+    return bitacora.filter(registro => registro?.datos && typeof registro.datos === 'object' && !Array.isArray(registro.datos));
+  }
+
+  function irA(elemento) {
+    elemento.scrollIntoView({ block: 'start' });
+    elemento.focus({ preventScroll: true });
+  }
+
   function mostrarRegistros() {
-    $('.sa__historial').hidden = !bitacora.length;
-    $('.sa__historial ul').replaceChildren(...bitacora.map(registro => {
+    const legibles = registrosLegibles();
+    const totalPaginas = Math.max(1, Math.ceil(legibles.length / porPagina));
+    pagina = Math.min(pagina, totalPaginas - 1);
+    historial.hidden = legibles.length === 0;
+    paginas.hidden = totalPaginas < 2;
+    anterior.disabled = pagina === 0;
+    siguiente.disabled = pagina === totalPaginas - 1;
+    const inicio = pagina * porPagina;
+    paginaActual.textContent = legibles.length
+      ? (inicio + 1) + '–' + Math.min(inicio + porPagina, legibles.length) + ' de ' + legibles.length
+      : '';
+    $('.sa__historial ul').replaceChildren(...legibles.slice(inicio, inicio + porPagina).map(registro => {
       const item = nodo('li');
       const boton = nodo('button', 'sa__registro');
       boton.type = 'button';
       const titulo = typeof registro.nota === 'string' && registro.nota.trim() ? registro.nota : herramienta.title;
-      boton.append(nodo('strong', '', titulo), nodo('time', '', fechaEnTexto(registro.fecha)), nodo('span', '', 'Abrir'));
-      escuchar(boton, 'click', () => {
+      const dia = fechaEnTexto(registro.fecha);
+      const registroFecha = dia === 'Sin fecha' ? nodo('span', '', dia) : nodo('time', '', dia);
+      if (registroFecha.tagName === 'TIME') registroFecha.dateTime = registro.fecha;
+      boton.append(nodo('strong', '', titulo), registroFecha, nodo('span', '', 'Abrir'));
+      boton.addEventListener('click', () => {
         cargar(registro.datos, registro.fecha, registro.nota);
         estado.textContent = 'Registro abierto.';
-        form.querySelector('input,select').focus();
+        irA(form);
       });
       item.append(boton);
       return item;
@@ -480,24 +542,46 @@ export function montarHerramienta(contenedor, { slug, demo = false, cuenta } = {
     estado.textContent = 'Ejemplo cargado.';
     form.querySelector('input,select').focus();
   });
-  escuchar(verResultados, 'click', () => {
-    const salida = $('.sa__salida');
-    salida.scrollIntoView({ block: 'start' });
-    salida.focus({ preventScroll: true });
-  });
+  for (const boton of botonesResultados) escuchar(boton, 'click', () => irA(salida));
+  escuchar($('.sa__ir-datos'), 'click', () => irA(form));
+  escuchar($('.sa__volver-datos'), 'click', () => irA(form));
   if (clave) {
+    escuchar($('.sa__ir-registros'), 'click', () => irA(registros));
+    escuchar(anterior, 'click', () => {
+      pagina -= 1;
+      mostrarRegistros();
+      if (anterior.disabled) paginaActual.focus({ preventScroll: true });
+    });
+    escuchar(siguiente, 'click', () => {
+      pagina += 1;
+      mostrarRegistros();
+      if (siguiente.disabled) paginaActual.focus({ preventScroll: true });
+    });
+    escuchar(window, 'storage', evento => {
+      if (evento.key !== clave && evento.key !== null) return;
+      const lectura = leerBitacora(clave);
+      if (!lectura.disponible) return;
+      bitacora = lectura.registros;
+      mostrarRegistros();
+    });
     escuchar(registros, 'input', () => { estado.textContent = ''; });
-    escuchar(guardar, 'click', () => {
-      if (!resultado) return;
+    escuchar(guardar, 'click', async () => {
+      if (!resultado || guardando) return;
       const registro = { datos, fecha: fecha.value || fechaLocal(), nota: nota.value.trim() };
-      const nuevos = [registro, ...bitacora.filter(item => JSON.stringify(item) !== JSON.stringify(registro))].slice(0, 15);
+      guardando = true;
+      guardar.disabled = true;
       try {
-        localStorage.setItem(clave, JSON.stringify(nuevos));
-        bitacora = nuevos;
+        bitacora = await guardarRegistro(clave, registro);
+        if (eventos.signal.aborted) return;
+        pagina = 0;
         mostrarRegistros();
         estado.textContent = 'Cálculo guardado en este navegador.';
       } catch {
-        estado.textContent = 'El navegador no permitió guardar el cálculo.';
+        if (eventos.signal.aborted) return;
+        estado.textContent = 'No se pudo guardar. Los registros existentes se conservaron.';
+      } finally {
+        guardando = false;
+        guardar.disabled = !resultado;
       }
     });
     escuchar(descargar, 'click', () => {
@@ -509,9 +593,11 @@ export function montarHerramienta(contenedor, { slug, demo = false, cuenta } = {
       exportarCSV(slug, filas);
     });
   }
-  const ultimo = bitacora[0];
+  const legibles = registrosLegibles();
+  const ultimo = legibles[0];
   cargar(ultimo?.datos || herramienta.example, ultimo?.fecha, ultimo?.nota);
   mostrarRegistros();
+  if (!lecturaInicial.disponible) estado.textContent = 'No se pudo leer la bitácora guardada en este navegador.';
   contenedor.replaceChildren(raiz);
   return () => {
     eventos.abort();

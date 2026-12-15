@@ -16,8 +16,9 @@ function prepararDemo() {
   dialogo.setAttribute('aria-label', tarjeta.querySelector('h2').textContent.trim());
   dialogo.innerHTML = `
     <header class="sg-demo-dialog__bar">
-      <button type="button" class="sg-demo-dialog__close" data-sg-demo-volver autofocus>← Volver al curso</button>
+      <button type="button" class="sg-demo-dialog__close" data-sg-demo-volver autofocus><span aria-hidden="true">←</span> Volver al curso</button>
       <span class="sg-demo-dialog__time" role="timer" data-sg-demo-tiempo hidden></span>
+      <a class="sg-demo-dialog__enroll sg-demo-dialog__enroll--bar" href="#inscribete" data-sg-demo-inscripcion hidden>Ver inscripción</a>
     </header>
     <div class="sg-demo-dialog__content" data-sg-demo-contenido></div>
     <div class="sg-demo-dialog__expired" data-sg-demo-final hidden>
@@ -31,6 +32,7 @@ function prepararDemo() {
   const contenido = dialogo.querySelector('[data-sg-demo-contenido]');
   const tiempo = dialogo.querySelector('[data-sg-demo-tiempo]');
   const finDemo = dialogo.querySelector('[data-sg-demo-final]');
+  const inscripcion = dialogo.querySelector('[data-sg-demo-inscripcion]');
   const clave = 'sinergia:demo-herramienta:' + slug;
   const medicion = medirDemoAgricola(slug, DURACION);
   let vence = 0;
@@ -56,7 +58,7 @@ function prepararDemo() {
   function terminar() {
     medicion.cerrar(true);
     detener();
-    tiempo.hidden = true;
+    tiempo.hidden = inscripcion.hidden = true;
     contenido.hidden = true;
     finDemo.hidden = false;
     finDemo.querySelector('h2').focus();
@@ -83,7 +85,7 @@ function prepararDemo() {
     const actual = ++intento;
     estado('Cargando herramienta…');
     try {
-      const ruta = new URL('./herramientas-agricolas.js?v=3', import.meta.url);
+      const ruta = new URL('./herramientas-agricolas.js?v=4', import.meta.url);
       if (fallos) ruta.searchParams.set('reintento', String(fallos));
       const { montarHerramienta } = await import(ruta.href);
       if (actual !== intento || !dialogo.open) return;
@@ -112,7 +114,7 @@ function prepararDemo() {
       try { localStorage.setItem(clave, String(vence)); } catch {}
     }
     medicion.reanudar(vence);
-    tiempo.hidden = false;
+    tiempo.hidden = inscripcion.hidden = false;
     intervalo = setInterval(actualizarTiempo, 1000);
     actualizarTiempo();
   }
@@ -120,7 +122,7 @@ function prepararDemo() {
   abrir.addEventListener('click', () => {
     if (dialogo.open) return;
     detener();
-    tiempo.hidden = true;
+    tiempo.hidden = inscripcion.hidden = true;
     contenido.hidden = false;
     finDemo.hidden = true;
     dialogo.showModal();
@@ -151,7 +153,14 @@ function prepararDemo() {
     if (desmontar) medicion.reanudar(vence);
   });
   volver.addEventListener('click', () => dialogo.close());
-  finDemo.querySelector('a').addEventListener('click', () => dialogo.close());
+  for (const enlace of dialogo.querySelectorAll('a[href="#inscribete"]')) {
+    enlace.addEventListener('click', event => {
+      dialogo.close();
+      if (location.hash !== '#inscribete') return;
+      event.preventDefault();
+      document.getElementById('inscribete')?.scrollIntoView({ block: 'start' });
+    });
+  }
   dialogo.addEventListener('close', () => {
     if (dialogo.open) return;
     medicion.cerrar(Boolean(vence && vence <= Date.now()));
