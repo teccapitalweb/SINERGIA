@@ -188,9 +188,16 @@ body:has(.sinergia-exit-offer[open]) { overflow: hidden; }
   line-height: 1.03;
 }
 
-.sinergia-exit-offer__reduced strong {
+.sinergia-exit-offer__amount {
+  display: inline-flex;
   max-width: 100%;
-  font-size: clamp(2.65rem, 10vw, 4.1rem);
+  align-items: baseline;
+  gap: .32rem;
+}
+
+.sinergia-exit-offer__reduced strong {
+  min-width: 0;
+  font-size: clamp(2.65rem, 10vw, 3.8rem);
   font-weight: 880;
   letter-spacing: -.07em;
   overflow-wrap: anywhere;

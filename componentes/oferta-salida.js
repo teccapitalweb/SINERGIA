@@ -45,7 +45,7 @@ export function createCheckoutExitOffer({ course, onAccept }) {
         <h2 id="sinergia-exit-title" tabindex="-1" autofocus>¡Solo por hoy!</h2>
         <div id="sinergia-exit-prices" class="sinergia-exit-offer__prices">
           <p class="sinergia-exit-offer__listed">De <del data-exit-before></del></p>
-          <p class="sinergia-exit-offer__reduced"><span>A solo</span><strong data-exit-price></strong><span>MXN</span></p>
+          <p class="sinergia-exit-offer__reduced"><span>A solo</span><span class="sinergia-exit-offer__amount"><strong data-exit-price></strong> MXN</span></p>
         </div>
         <p id="sinergia-exit-deadline" class="sinergia-exit-offer__deadline" aria-live="polite"></p>
         <button type="button" class="sinergia-exit-offer__accept" data-exit-accept>Aprovechar promoción <span aria-hidden="true">→</span></button>
