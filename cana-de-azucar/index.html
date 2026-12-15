@@ -590,6 +590,7 @@ body :is(a, button, summary):focus-visible { outline: 2px solid var(--base); out
 .sticky-cta .btn:focus-visible { outline-color: var(--cana-ink,#243a25); }
 </style>
 <link rel="stylesheet" href="/componentes/curso-individual.css?v=6">
+<link rel="stylesheet" href="/componentes/oferta-salida.css">
 <link rel="stylesheet" href="/componentes/acceso-curso.css">
 <link rel="stylesheet" href="/componentes/video-promocional.css?v=1">
 <link rel="stylesheet" href="/componentes/demo-herramienta-curso.css?v=2">
@@ -1154,10 +1155,10 @@ body :is(a, button, summary):focus-visible { outline: 2px solid var(--base); out
 </div>
 
 <!-- ============ MODAL DE PAGO EMBEBIDO ============ -->
-<div class="pay-overlay" id="payOverlay" role="dialog" aria-modal="true" aria-label="Pago del curso">
+<div class="pay-overlay" id="payOverlay" role="dialog" aria-modal="true" aria-label="Pago del curso" data-curso="cana-de-azucar" data-enlace-pago="https://buy.stripe.com/aFacN54mh7PG9Q1aDJ5c403" data-whatsapp="https://wa.me/522221035842?text=Hola%2C%20quiero%20inscribirme%20al%20curso%20de%20Ca%C3%B1a%20de%20Az%C3%BAcar" data-pixel-pago="true">
   <div class="pay-modal">
     <div class="pay-head">
-      <b>Inscripción · <span data-precio="formato">$550 MXN</span></b>
+      <b>Inscripción<span data-precio-pago-normal> · <span data-precio="formato">$550 MXN</span></span><span data-precio-pago-oferta hidden></span></b>
       <button class="pay-close" id="payClose" aria-label="Cerrar">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
@@ -1172,114 +1173,8 @@ body :is(a, button, summary):focus-visible { outline: 2px solid var(--base); out
   </div>
 </div>
 
+<script type="module" src="/componentes/pago-curso-individual.js"></script>
 <script>
-  /* ═══════════════════════════════════════════════════════
-     CONFIGURACIÓN DE PAGO
-     BACKEND_URL: URL del sinergia-webhook en Railway (sin / final).
-     Si está configurada, el pago se abre EMBEBIDO en esta página.
-     Si está vacía o el backend falla, cae al Payment Link (redirect)
-     y en último caso a WhatsApp. Nunca se rompe.
-     ═══════════════════════════════════════════════════════ */
-  var BACKEND_URL = 'https://sinergia-webhook-production.up.railway.app';
-  const STRIPE_LINK = "https://buy.stripe.com/aFacN54mh7PG9Q1aDJ5c403";
-  var WA_FALLBACK = 'https://wa.me/522221035842?text=Hola%2C%20quiero%20inscribirme%20al%20curso%20de%20Ca%C3%B1a%20de%20Az%C3%BAcar';
-
-  var overlay = document.getElementById('payOverlay');
-  var payLoading = document.getElementById('payLoading');
-  var mountEl = document.getElementById('stripeCheckoutMount');
-  var stripeJsLoaded = false, checkoutInstance = null, opening = false;
-
-  function loadStripeJs(){
-    return new Promise(function(resolve, reject){
-      if (stripeJsLoaded || window.Stripe) { stripeJsLoaded = true; return resolve(); }
-      var s = document.createElement('script');
-      s.src = 'https://js.stripe.com/v3/';
-      s.onload = function(){ stripeJsLoaded = true; resolve(); };
-      s.onerror = reject;
-      document.head.appendChild(s);
-    });
-  }
-
-  function fallbackRedirect(){
-    closeModal();
-    window.open(STRIPE_LINK || WA_FALLBACK, '_blank');
-  }
-
-  function closeModal(){
-    overlay.classList.remove('open');
-    window.SinergiaCurso?.cerrarPago();
-    document.body.style.overflow = '';
-    if (checkoutInstance) { try { checkoutInstance.destroy(); } catch(e){} checkoutInstance = null; }
-    mountEl.innerHTML = '';
-    payLoading.style.display = 'flex';
-  }
-
-  async function openEmbeddedCheckout(){
-    if (opening) return;
-    // Sin backend configurado → redirect clásico
-    if (!BACKEND_URL || BACKEND_URL.indexOf('https://') !== 0) return fallbackRedirect();
-    opening = true;
-    overlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    payLoading.style.display = 'flex';
-    window.SinergiaCurso?.abrirPago();
-    var intento;
-    try {
-      var stripeListo = loadStripeJs();
-      // Promise.all recoge el error después de preparar el contacto y la oferta.
-      stripeListo.catch(function(){});
-      intento = await window.SinergiaCurso?.datosPago();
-      if (!overlay.classList.contains('open')) return;
-      var results = await Promise.all([
-        fetch(BACKEND_URL + '/stripe/cana-de-azucar/checkout-session', {
-          method: 'POST',
-          headers: intento?.headers || { 'Content-Type': 'application/json' },
-          body: JSON.stringify(intento?.body || {})
-        }).then(function(r){ if(!r.ok) throw new Error('backend ' + r.status); return r.json(); }),
-        stripeListo
-      ]);
-      var data = results[0];
-      if (!data.clientSecret || !data.publishableKey) throw new Error('respuesta incompleta');
-      if (!overlay.classList.contains('open')) return;
-      var stripeClient = Stripe(data.publishableKey);
-      checkoutInstance = await stripeClient.initEmbeddedCheckout({ clientSecret: data.clientSecret });
-      if (!overlay.classList.contains('open')) {
-        checkoutInstance.destroy();
-        checkoutInstance = null;
-        return;
-      }
-      payLoading.style.display = 'none';
-      checkoutInstance.mount('#stripeCheckoutMount');
-      window.SinergiaCurso?.montarPago(data, intento);
-    } catch (err) {
-      if (!overlay.classList.contains('open')) return;
-      console.error('No se pudo abrir el pago integrado:', err);
-      if (window.SinergiaCurso?.errorPago(intento, openEmbeddedCheckout, fallbackRedirect)) {
-        payLoading.style.display = 'none';
-      } else {
-        fallbackRedirect();
-      }
-    } finally {
-      opening = false;
-    }
-  }
-
-  document.getElementById('payClose').addEventListener('click', closeModal);
-  overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(); });
-
-  document.querySelectorAll('.js-buy').forEach(function(a){
-    a.href = '#';
-    a.addEventListener('click', function(ev){
-      ev.preventDefault();
-      // El 550 es el respaldo: si precios.json no cargó, el píxel sigue
-      // reportando el valor correcto en vez de undefined.
-      var valorPixel = (window.Precios && Precios.precio()) || 550;
-      if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', {value: valorPixel, currency:'MXN'});
-      openEmbeddedCheckout();
-    });
-  });
-
-
   // ===== Tabs =====
   var tabBtns = document.querySelectorAll('.tab-btn');
   var panels = document.querySelectorAll('.tab-panel');
@@ -1701,7 +1596,7 @@ body :is(a, button, summary):focus-visible { outline: 2px solid var(--base); out
 
 </script>
 <!-- TESTIMONIOS-VT:FIN -->
-<script type="module" src="/componentes/curso-individual.js?v=11"></script>
+<script type="module" src="/componentes/curso-individual.js?v=12"></script>
 <script type="module" src="/componentes/video-promocional.js?v=1"></script>
 <script type="module" src="/componentes/demo-herramienta-curso.js?v=3"></script>
 </body>

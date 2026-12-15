@@ -268,7 +268,8 @@ export function regaloCurso(slug) {
       aplicar(estado);
       pintar();
     }
-    if (!dialogoNativo || !listo || presentado || reserva || !disponible || pagoAbierto() || document.visibilityState === 'hidden') return;
+    if (!dialogoNativo || !listo || presentado || reserva || !disponible || pagoAbierto() || document.visibilityState === 'hidden' ||
+        document.querySelector('#payOverlay[data-oferta-pendiente], dialog.sinergia-exit-offer[open]')) return;
     const demoAbierta = document.querySelector('#sg-demo-dialog[open]');
     if (demoAbierta) {
       demoAbierta.addEventListener('close', presentar, { once: true });
@@ -305,6 +306,10 @@ export function regaloCurso(slug) {
   dialogo.addEventListener('click', e => { if (e.target === dialogo) dialogo.close(); });
   cinta.querySelector('button').addEventListener('click', abrirPago);
   document.addEventListener('visibilitychange', sincronizar);
+  document.addEventListener('sinergia:cambio-oferta-salida', sincronizar);
+  document.addEventListener('close', evento => {
+    if (evento.target.matches?.('dialog.sinergia-exit-offer')) sincronizar();
+  }, true);
   window.addEventListener('pageshow', sincronizar);
   window.addEventListener('resize', medirCinta);
   if (typeof ResizeObserver === 'function') new ResizeObserver(medirCinta).observe(cinta);
