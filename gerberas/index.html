@@ -163,19 +163,10 @@
     width: min(calc(100% - clamp(32px, 10vw, 52px)), 62rem);
   }
   .sg-demo-card--gerberas .sg-demo-card__sample img { object-position: center 43%; }
+  .sg-demo-card--gerberas .sg-demo-card__button:focus-visible { outline: 2px solid var(--sg-demo-accent); outline-offset: 3px; }
   .sg-demo-card--gerberas .sg-demo-card__sample figcaption {
     max-width: min(14rem, calc(100% - 1.5rem)); background: #36162bf2;
   }
-  body[data-curso-individual="gerberas"] .sg-demo-dialog {
-    --sg-demo-accent: #782148;
-    background: #fff8fb; color: #36162b; border-color: #ebd2df;
-  }
-  body[data-curso-individual="gerberas"] .sg-demo-dialog::backdrop { background: #291522c9; }
-  body[data-curso-individual="gerberas"] .sg-demo-dialog__bar { border-color: #ebd2df; }
-  body[data-curso-individual="gerberas"] .sg-demo-dialog :is(.sg-demo-dialog__close, .sg-demo-dialog__time) {
-    color: #782148;
-  }
-
   @media (min-width: 900px) {
     .hero-nuevo { padding-block: 34px 42px; text-align: left; }
     .hero-container {
@@ -793,7 +784,6 @@
 <link rel="stylesheet" href="/componentes/acceso-curso.css">
 <link rel="stylesheet" href="/componentes/video-promocional.css?v=1">
 <link rel="stylesheet" href="/componentes/demo-herramienta-curso.css?v=1">
-<link rel="stylesheet" href="/componentes/herramientas-agricolas.css?v=2">
 <script src="/cookies.js?v=cursos-3" defer></script>
 <link rel="stylesheet" href="/componentes/testimonios-carrusel.css?v=1">
 <link rel="stylesheet" href="/componentes/presentacion-cultivos.css?v=1">
@@ -858,7 +848,7 @@
         <span aria-hidden="true">→</span>
       </button>
       <p class="hero-pago">Pago seguro con Stripe</p>
-      <a class="sg-demo-hero-link" href="#herramienta">Ver Mesa de Gerberas <span aria-hidden="true">↓</span></a>
+      <a class="sg-demo-hero-link" href="/gerberas/herramienta/">Ver Mesa de Gerberas <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -1112,7 +1102,7 @@
   <div class="vt__rows"></div>
 </section>
 
-<section class="sg-demo-card sg-demo-card--gerberas" id="herramienta" data-sg-demo aria-labelledby="sg-demo-title">
+<section class="sg-demo-card sg-demo-card--gerberas" id="herramienta" aria-labelledby="sg-demo-title">
   <div class="sg-demo-card__copy">
     <p class="sg-demo-card__tag">Incluida en el curso</p>
     <h2 id="sg-demo-title">Mesa de Gerberas</h2>
@@ -1127,10 +1117,9 @@
     </figcaption>
   </figure>
   <div class="sg-demo-card__actions">
-    <button type="button" class="sg-demo-card__button" data-sg-demo-abrir
-            aria-haspopup="dialog" aria-controls="sg-demo-dialog" aria-describedby="sg-demo-terms" disabled>
+    <a class="sg-demo-card__button" href="/gerberas/herramienta/" aria-describedby="sg-demo-terms">
       Probar gratis <span aria-hidden="true">→</span>
-    </button>
+    </a>
     <small id="sg-demo-terms">3 min de prueba · Sin registro</small>
   </div>
 </section>
@@ -1430,7 +1419,6 @@
 
 <script type="module" src="/componentes/curso-individual.js?v=11"></script>
 <script type="module" src="/componentes/video-promocional.js?v=1"></script>
-<script type="module" src="/componentes/demo-herramienta-curso.js?v=3"></script>
 <script defer src="/componentes/testimonios-carrusel.js?v=1"></script>
 </body>
 </html>

@@ -337,7 +337,7 @@ function exportarCSV(slug, filas) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function montarHerramienta(contenedor, { slug, demo = false, cuenta } = {}) {
+export function montarHerramienta(contenedor, { slug, demo = false, cuenta, tituloPrincipal = false } = {}) {
   const herramienta = Object.hasOwn(herramientasAgricolas, slug) ? herramientasAgricolas[slug] : null;
   if (!herramienta) throw new RangeError('Herramienta desconocida');
   const clave = !demo && typeof cuenta === 'string' && cuenta.trim() ? 'sinergia:herramientas:v1:' + cuenta + ':' + slug : '';
@@ -351,15 +351,18 @@ export function montarHerramienta(contenedor, { slug, demo = false, cuenta } = {
   const indicesVistaRapida = {
     'cana-de-azucar': [0, 2],
     'soluciones-nutritivas': [1, 2],
+    gerberas: [0, 2],
+    habanero: [1, 2],
   }[slug];
   const tieneNavegacion = slug === 'biofertilizantes' || Boolean(indicesVistaRapida);
   const raiz = nodo('div', 'sa');
   raiz.dataset.tema = herramienta.theme;
   raiz.dataset.slug = slug;
+  const etiquetaTitulo = tituloPrincipal ? 'h1' : 'h2';
   raiz.innerHTML = `
     <header class="sa__cabecera">
       <p class="sa__curso"></p>
-      <h2></h2>
+      <${etiquetaTitulo} class="sa__titulo"></${etiquetaTitulo}>
       <p class="sa__intro"></p>
     </header>
     <section class="sa__vista-rapida" hidden aria-label="Navegación de la herramienta">
@@ -417,7 +420,7 @@ export function montarHerramienta(contenedor, { slug, demo = false, cuenta } = {
     </section>`;
   const $ = selector => raiz.querySelector(selector);
   $('.sa__curso').textContent = herramienta.course;
-  $('.sa__cabecera h2').textContent = herramienta.title;
+  $('.sa__titulo').textContent = herramienta.title;
   $('.sa__intro').textContent = herramienta.description;
   $('.sa__nota').textContent = herramienta.disclaimer;
   $('.sa__formula').textContent = herramienta.formula;
