@@ -1,6 +1,6 @@
 import { API_SINERGIA, CURSOS_INDIVIDUALES, REFERIDO, esCursoIndividual, mxn, validarOferta } from './cursos-individuales-config.js?v=1';
 import { actividadCurso } from './actividad-curso-individual.js?v=4';
-import { regaloCurso } from './regalo-curso-individual.js?v=7';
+import { regaloCurso } from './regalo-curso-individual.js?v=8';
 
 const ESPERA_AUTH_MS = 1700;
 const ESPERA_CORREO_MS = 1200;

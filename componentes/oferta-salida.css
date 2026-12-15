@@ -1,0 +1,276 @@
+.sinergia-exit-offer {
+  --offer-ink: #263426;
+  --offer-muted: #4d5b49;
+  --offer-accent: #255c36;
+  --offer-hover: #19462a;
+  --offer-paper: #fbfcf4;
+  --offer-tint: #eef4db;
+  --offer-edge: #d7e1c6;
+  --offer-badge: #dbecb6;
+  --offer-badge-ink: #284a21;
+  --offer-inline-gap: max(12px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --offer-block-gap: max(12px, env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px));
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(660px, calc(100% - 2 * var(--offer-inline-gap)));
+  max-width: none;
+  max-height: calc(100vh - 2 * var(--offer-block-gap));
+  max-height: calc(100dvh - 2 * var(--offer-block-gap));
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--offer-edge);
+  border-radius: 22px;
+  background: var(--offer-paper);
+  box-shadow: 0 22px 70px rgb(14 27 20 / .34);
+  color: var(--offer-ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+  text-align: start;
+}
+
+.sinergia-exit-offer * { box-sizing: border-box; }
+.sinergia-exit-offer::backdrop { background: rgb(14 26 20 / .64); }
+body:has(.sinergia-exit-offer[open]) { overflow: hidden; }
+
+.sinergia-exit-offer[data-course="biofertilizantes"] {
+  --offer-photo: url('/campus/portadas/biofertilizantes-1.jpg');
+  --offer-photo-position: 36% center;
+}
+
+.sinergia-exit-offer[data-course="cana-de-azucar"] {
+  --offer-photo: url('/campus/portadas/cana-de-azucar-1.jpg');
+  --offer-accent: #825310;
+  --offer-hover: #663e07;
+  --offer-paper: #fffbef;
+  --offer-tint: #f6e9c9;
+  --offer-edge: #ead8ab;
+  --offer-badge: #ffe1a0;
+  --offer-badge-ink: #543507;
+}
+
+.sinergia-exit-offer[data-course="soluciones-nutritivas"] {
+  --offer-photo: url('/campus/portadas/soluciones-nutritivas-1.jpg');
+  --offer-accent: #185e50;
+  --offer-hover: #10493e;
+  --offer-paper: #f7fcf6;
+  --offer-tint: #e0f2e8;
+  --offer-edge: #c6e0d2;
+  --offer-badge: #c9ead9;
+  --offer-badge-ink: #18483a;
+}
+
+.sinergia-exit-offer[data-course="gerberas"] {
+  --offer-photo: url('/campus/portadas/gerberas.webp');
+  --offer-accent: #873e2e;
+  --offer-hover: #6e2d20;
+  --offer-paper: #fffaf2;
+  --offer-tint: #fae9d9;
+  --offer-edge: #eed7be;
+  --offer-badge: #ffd9b6;
+  --offer-badge-ink: #5a331e;
+}
+
+.sinergia-exit-offer[data-course="habanero"] {
+  --offer-photo: url('/campus/portadas/habanero-aula.webp');
+  --offer-accent: #97390d;
+  --offer-hover: #762907;
+  --offer-paper: #fffbf1;
+  --offer-tint: #fdefd7;
+  --offer-edge: #efdbb5;
+  --offer-badge: #ffd78a;
+  --offer-badge-ink: #57300d;
+}
+
+.sinergia-exit-offer__layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+}
+
+.sinergia-exit-offer__cover {
+  display: flex;
+  align-items: end;
+  min-width: 0;
+  padding: clamp(17px, 4vw, 28px);
+  border-inline-end: 3px solid var(--offer-badge);
+  background-color: #28381f;
+  background-position: center, var(--offer-photo-position, center);
+  background-size: cover;
+  color: #fffdf3;
+}
+
+.sinergia-exit-offer[open] .sinergia-exit-offer__cover {
+  background-image: linear-gradient(to top, #14221a 1%, rgb(15 27 19 / .83) 28%, transparent 75%), var(--offer-photo);
+}
+
+.sinergia-exit-offer__course span {
+  color: var(--offer-badge);
+  font-size: .75rem;
+  font-weight: 770;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.sinergia-exit-offer__course p {
+  margin: .3rem 0 0;
+  color: inherit;
+  font-size: clamp(1.35rem, 2.9vw, 1.95rem);
+  font-weight: 780;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.sinergia-exit-offer__content {
+  min-width: 0;
+  padding: clamp(20px, 4.5vw, 33px);
+  background: radial-gradient(ellipse at 100% 0, var(--offer-tint) 0, var(--offer-paper) 64%);
+}
+
+.sinergia-exit-offer__close { margin: 0; }
+
+.sinergia-exit-offer__close button {
+  position: absolute;
+  inset-block-start: 9px;
+  inset-inline-end: 9px;
+  display: grid;
+  width: 44px;
+  min-height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--offer-edge);
+  border-radius: 50%;
+  background: var(--offer-paper);
+  color: var(--offer-ink);
+  cursor: pointer;
+  font: 1.65rem/1 system-ui, sans-serif;
+}
+
+.sinergia-exit-offer__saving {
+  display: inline-block;
+  margin: 0 36px .55rem 0;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--offer-badge);
+  color: var(--offer-badge-ink);
+  font-size: .84rem;
+  font-weight: 770;
+}
+
+.sinergia-exit-offer h2 {
+  margin: 0 0 .7rem;
+  color: var(--offer-ink);
+  font: 820 clamp(1.9rem, 5vw, 2.65rem)/1.02 system-ui, sans-serif;
+  letter-spacing: -.06em;
+}
+
+.sinergia-exit-offer h2:focus { outline: none; }
+.sinergia-exit-offer__prices { font-variant-numeric: tabular-nums; }
+
+.sinergia-exit-offer__listed {
+  margin: 0 0 .15rem;
+  color: var(--offer-muted);
+  font-size: 1rem;
+}
+
+.sinergia-exit-offer__listed del { font-weight: 670; }
+
+.sinergia-exit-offer__reduced {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem .4rem;
+  margin: 0;
+  color: var(--offer-accent);
+  font-size: .875rem;
+  font-weight: 780;
+  line-height: 1.03;
+}
+
+.sinergia-exit-offer__reduced strong {
+  max-width: 100%;
+  font-size: clamp(2.65rem, 10vw, 4.1rem);
+  font-weight: 880;
+  letter-spacing: -.07em;
+  overflow-wrap: anywhere;
+}
+
+.sinergia-exit-offer__deadline {
+  margin: .8rem 0 1rem;
+  color: var(--offer-muted);
+  font-size: .86rem;
+  line-height: 1.38;
+}
+
+.sinergia-exit-offer__accept {
+  display: flex;
+  width: 100%;
+  min-height: 49px;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .55rem .8rem;
+  border: 0;
+  border-radius: 11px;
+  background: var(--offer-accent);
+  color: #fffefa;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.sinergia-exit-offer__accept span { color: var(--offer-badge); font-size: 1.22em; }
+.sinergia-exit-offer__accept:hover:not(:disabled) { background: var(--offer-hover); }
+.sinergia-exit-offer__accept:disabled { opacity: .6; cursor: default; }
+.sinergia-exit-offer__dismiss { margin: .2rem 0 -.32rem; text-align: center; }
+
+.sinergia-exit-offer__dismiss button {
+  min-height: 44px;
+  padding: 0 .85rem;
+  border: 0;
+  background: transparent;
+  color: var(--offer-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 670;
+}
+
+.sinergia-exit-offer__dismiss button:hover { text-decoration: underline; }
+.sinergia-exit-offer button:focus-visible { outline: 3px solid var(--offer-ink); outline-offset: 3px; }
+
+@media (max-width: 520px) {
+  .sinergia-exit-offer { width: min(410px, calc(100% - 2 * var(--offer-inline-gap))); }
+  .sinergia-exit-offer__layout { grid-template-columns: 1fr; }
+  .sinergia-exit-offer__cover {
+    min-height: clamp(118px, 31vw, 148px);
+    padding-inline-end: 62px;
+    border-inline-end: 0;
+    border-block-end: 3px solid var(--offer-badge);
+  }
+  .sinergia-exit-offer__course p { text-wrap: initial; }
+  .sinergia-exit-offer__saving { margin-inline-end: 0; }
+  .sinergia-exit-offer__close button:focus-visible { outline-color: white; }
+}
+
+@media (max-height: 450px) {
+  .sinergia-exit-offer__content { padding-block: 15px 11px; }
+  .sinergia-exit-offer__cover { min-height: 84px; }
+  .sinergia-exit-offer h2 { margin-block-end: .45rem; font-size: 1.85rem; }
+  .sinergia-exit-offer__reduced strong { font-size: 2.7rem; }
+  .sinergia-exit-offer__deadline { margin-block: .55rem .65rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sinergia-exit-offer[open] { animation: sinergia-exit-enter 210ms ease-out both; }
+  .sinergia-exit-offer__accept { transition: background-color 160ms ease, transform 160ms ease; }
+  .sinergia-exit-offer__accept:active:not(:disabled) { transform: translateY(1px); }
+
+  @keyframes sinergia-exit-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
