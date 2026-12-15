@@ -45,7 +45,7 @@ async function abrirMesa() {
     // Mismo identificador estable de la sesión del aula, sin guardar el correo en la bitácora.
     const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email));
     const cuenta = 'aula-' + Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
-    const { montarHerramienta } = await import('../../componentes/herramientas-agricolas.js?v=2');
+    const { montarHerramienta } = await import('../../componentes/herramientas-agricolas.js?v=5');
     if (solicitud !== peticion) return;
     if (solicitud.signal.aborted) throw new Error('La verificación tardó demasiado');
     if (leerSesion() !== token) {

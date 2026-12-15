@@ -56,7 +56,7 @@
 
 .sa *, .sa *::before, .sa *::after { box-sizing: border-box; }
 .sa [hidden] { display: none !important; }
-.sa :is(p, h2, h3, dl, dd, ul) { margin: 0; }
+.sa :is(p, h1, h2, h3, dl, dd, ul) { margin: 0; }
 .sa ul { padding: 0; list-style: none; }
 
 .sa__cabecera {
@@ -87,7 +87,7 @@
   text-transform: uppercase;
 }
 
-.sa .sa__cabecera h2 {
+.sa .sa__cabecera :is(h1, h2) {
   margin-top: 7px;
   color: #fff;
   font: 850 clamp(1.5rem, 4.8cqi, 2.6rem)/1.1 'Archivo', 'Inter', system-ui, sans-serif;
