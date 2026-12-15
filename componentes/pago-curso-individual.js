@@ -67,7 +67,7 @@ function iniciarPagoCurso() {
       if (!respuesta.ok) return;
       const precio = await respuesta.json();
       if (precio.disponible !== true || consulta.signal.aborted || !sePuedeMostrar()) return;
-      const { createCheckoutExitOffer } = await import('./oferta-salida.js');
+      const { createCheckoutExitOffer } = await import('./oferta-salida.js?v=1');
       if (consulta.signal.aborted || !sePuedeMostrar()) return;
       const dialogo = createCheckoutExitOffer({
         course: curso,
