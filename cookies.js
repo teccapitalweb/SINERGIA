@@ -13,7 +13,10 @@
   var AVISO_CURSOS = 2;
   var memoria = null;
   var landingCurso = function () { return !!document.body?.dataset.cursoIndividual; };
-  var landingBiofertilizantes = function () { return document.body?.dataset.cursoIndividual === 'biofertilizantes'; };
+  var PUBLICIDAD_CURSOS = [
+    { slug: 'biofertilizantes', clave: 'publicidadBiofertilizantes', id: 'ck-pub', etiqueta: 'Biofertilizantes' },
+    { slug: 'habanero', clave: 'publicidadHabanero', id: 'ck-pub-habanero', etiqueta: 'Chile Habanero' }
+  ];
 
   function leer() {
     try {
@@ -31,7 +34,11 @@
     // El recorrido solo se mide con una elección hecha frente al texto que lo explica.
     if (landingCurso()) d.avisoCursos = AVISO_CURSOS;
     else if (previo?.avisoCursos) d.avisoCursos = previo.avisoCursos;
-    if (typeof publicidad === 'boolean') d.publicidadBiofertilizantes = publicidad;
+    PUBLICIDAD_CURSOS.forEach(function (curso) {
+      var eleccion = publicidad[curso.clave];
+      if (typeof eleccion === 'boolean') d[curso.clave] = eleccion;
+      else if (typeof previo?.[curso.clave] === 'boolean') d[curso.clave] = previo[curso.clave];
+    });
     memoria = d;
     try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* sin almacenamiento */ }
     try { window.dispatchEvent(new CustomEvent('sinergia:cookies', { detail: d })); } catch (e) { /* navegador antiguo */ }
@@ -89,8 +96,10 @@
   function abrir() {
     if (caja) return;
     var actual = leer();
-    var mostrarPublicidad = landingBiofertilizantes() || document.body.hasAttribute('data-cookies-publicidad') ||
-      typeof actual?.publicidadBiofertilizantes === 'boolean';
+    var publicidadVisible = PUBLICIDAD_CURSOS.filter(function (curso) {
+      return curso.slug === document.body.dataset.cursoIndividual || document.body.hasAttribute('data-cookies-publicidad') ||
+        typeof actual?.[curso.clave] === 'boolean';
+    });
     if (!document.getElementById('ck-estilos')) {
       var st = document.createElement('style'); st.id = 'ck-estilos'; st.textContent = CSS; document.head.appendChild(st);
     }
@@ -102,7 +111,7 @@
     el.innerHTML =
       '<h2 id="ck-tit">Cookies en Sinergia</h2>' +
       '<p id="ck-txt">Usamos cookies y almacenamiento del navegador para que el sitio funcione, recordar tus preferencias y, si lo permites, entender cómo se usa para mejorarlo.' +
-        (mostrarPublicidad ? ' En Biofertilizantes también puedes permitir el píxel de Meta para medir la publicidad del curso.' : '') + '</p>' +
+        (publicidadVisible.length ? ' También puedes permitir el píxel de Meta para medir la publicidad de cada curso que elijas.' : '') + '</p>' +
       '<p class="ck-links"><a href="/terminos.html">Términos y condiciones</a> · <a href="/privacidad.html">Aviso de privacidad</a></p>' +
       '<div class="ck-prefs" id="ck-prefs" hidden>' +
         '<div class="ck-op"><div><b>Necesarias</b><span>Mantienen tu sesión y hacen funcionar el sitio y los pagos. Siempre activas.</span></div><label class="ck-sw"><input type="checkbox" checked disabled aria-label="Necesarias"><i></i></label></div>' +
@@ -111,7 +120,11 @@
           ? 'Miden visitas, reproducciones, enlaces y pagos del curso: por dónde llegaste, tu ciudad aproximada y el tiempo en cada sección. Se guardan con un código aleatorio de este navegador que, si compras, se une a tu compra. Si ya iniciaste sesión, se asocian a tu cuenta.' +
             (document.querySelector('[data-sg-demo]') ? ' El uso y la procedencia aproximada de la demo se registran con un código aleatorio.' : '')
           : 'Un conteo anónimo de visitas por día y página, para mejorar el sitio.') + '</span></div><label class="ck-sw"><input type="checkbox" id="ck-est" aria-label="Estadísticas"><i></i></label></div>' +
-        (mostrarPublicidad ? '<div class="ck-op"><div><b>Publicidad de Biofertilizantes</b><span>Permite que Meta mida las visitas, los inicios de pago y las compras confirmadas del curso.</span></div><label class="ck-sw"><input type="checkbox" id="ck-pub" aria-label="Publicidad de Biofertilizantes"><i></i></label></div>' : '') +
+        publicidadVisible.map(function (curso) {
+          var nombre = 'Publicidad de ' + curso.etiqueta;
+          return '<div class="ck-op"><div><b>' + nombre + '</b><span>Permite que Meta mida las visitas, los inicios de pago y las compras confirmadas del curso.</span></div>' +
+            '<label class="ck-sw"><input type="checkbox" id="' + curso.id + '" aria-label="' + nombre + '"><i></i></label></div>';
+        }).join('') +
       '</div>' +
       '<div class="ck-acc">' +
         '<button type="button" class="ck-b main" id="ck-todo">Aceptar todo</button>' +
@@ -124,15 +137,23 @@
     var prefs = el.querySelector('#ck-prefs');
     var pref = el.querySelector('#ck-pref');
     var est = el.querySelector('#ck-est');
-    var pub = el.querySelector('#ck-pub');
+    var publicidad = publicidadVisible.map(function (curso) {
+      var control = el.querySelector('#' + curso.id);
+      control.checked = actual?.[curso.clave] === true;
+      return { clave: curso.clave, control: control };
+    });
     var pers = el.querySelector('#ck-pers');
     var acc = el.querySelector('.ck-acc');
     if (actual) { pref.checked = actual.preferencias; est.checked = landingCurso() ? actual.cursosIndividuales === true : actual.estadisticas; }
-    if (pub) pub.checked = actual?.publicidadBiofertilizantes === true;
-
-    function decidir(p, e, m) { guardar(p, e, m); cerrar(); }
-    el.querySelector('#ck-todo').addEventListener('click', function () { decidir(true, true, pub ? true : undefined); });
-    el.querySelector('#ck-nec').addEventListener('click', function () { decidir(false, false, pub ? false : undefined); });
+    function decidir(p, e, seleccionarPublicidad) {
+      var elecciones = Object.fromEntries(publicidad.map(function (opcion) {
+        return [opcion.clave, seleccionarPublicidad ?? opcion.control.checked];
+      }));
+      guardar(p, e, elecciones);
+      cerrar();
+    }
+    el.querySelector('#ck-todo').addEventListener('click', function () { decidir(true, true, true); });
+    el.querySelector('#ck-nec').addEventListener('click', function () { decidir(false, false, false); });
     pers.addEventListener('click', function () {
       var abierto = !prefs.hidden;
       if (abierto) { prefs.hidden = true; pers.textContent = 'Personalizar'; pers.setAttribute('aria-expanded', 'false'); var g = el.querySelector('#ck-guardar'); if (g) g.parentNode.removeChild(g); return; }
@@ -140,7 +161,7 @@
       if (!el.querySelector('#ck-guardar')) {
         var b = document.createElement('button');
         b.type = 'button'; b.id = 'ck-guardar'; b.className = 'ck-b'; b.textContent = 'Guardar mi selección';
-        b.addEventListener('click', function () { decidir(pref.checked, est.checked, pub?.checked); });
+        b.addEventListener('click', function () { decidir(pref.checked, est.checked); });
         acc.appendChild(b);
       }
     });
@@ -161,8 +182,10 @@
       if (t) { e.preventDefault(); abrir(); }
     });
     var actual = leer();
-    if (!actual || (landingCurso() && typeof actual.cursosIndividuales !== 'boolean') ||
-        (landingBiofertilizantes() && typeof actual.publicidadBiofertilizantes !== 'boolean')) setTimeout(abrir, 600);
+    var faltaPublicidad = PUBLICIDAD_CURSOS.some(function (curso) {
+      return curso.slug === document.body.dataset.cursoIndividual && typeof actual?.[curso.clave] !== 'boolean';
+    });
+    if (!actual || (landingCurso() && typeof actual.cursosIndividuales !== 'boolean') || faltaPublicidad) setTimeout(abrir, 600);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
