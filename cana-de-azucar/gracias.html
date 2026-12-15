@@ -97,7 +97,12 @@
   }
   async function entrar() {
     confeti();
-    const sid = new URLSearchParams(location.search).get('session_id') || '';
+    const url = new URL(location.href);
+    const sid = url.searchParams.get('session_id') || history.state?.sinergiaSesionPago || '';
+    if (url.searchParams.has('session_id')) {
+      url.searchParams.delete('session_id');
+      history.replaceState({ ...history.state, sinergiaSesionPago: sid }, '', url);
+    }
     if (!/^cs_[A-Za-z0-9_]+$/.test(sid)) return manual('Tu acceso al curso <b>Producción Rentable de Caña de Azúcar</b> ya está activo.');
     try {
       let d = null;
